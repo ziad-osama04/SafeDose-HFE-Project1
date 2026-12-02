@@ -1,0 +1,10 @@
+%% Task K1.3: KestrelDose K3 5-Component Distributed Boundary Diagram (Lead: R1 Mohamed | Rev: R3 Ziad)
+flowchart LR
+    PORTAL["Kestrel Clinic Portal (INSIDE)\nUploads Basal/CR/ISF/Target (NO unit field!)"] -->|Integration: User accepts '7 changes'| APP
+    APP["KestrelDose App (INSIDE)\nUnits, Remote Bolus 60s, Sync Quiet Hours"] <-->|BLE + OS Permissions/DND/Battery Opt (INTERFACE)| OS["Smartphone Hardware & OS (INTERFACE)"]
+    OS <-->|BLE ~6m| PUMP["K3 Insulin Pump (INSIDE)\n25U Cap, Swipe Wheel, Auto/Safe Basal/Manual"]
+    CGM["KS10 CGM Sensor (INSIDE)\n5-min glucose, 2h warm-up, BLE"] -->|BLE| PUMP
+    CGM -->|BLE| APP
+    PUMP -->|Tubing + Cannula + Fill Tubing 30U| SET["KestrelFlow Infusion Set (INSIDE)"]
+    APP -.->|Internet delayed| FOLLOW["Caregiver Follow App (INSIDE)"]
+    %% TODO: Refine styling & verify all 5 components + integration tasks per K1.3

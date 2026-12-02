@@ -1,0 +1,1 @@
+﻿Calculation Case,A (Wrong Rate),B|A (Check Fails),C (Wrong Unit/Ctx),D|C (Ctx Check Fails),P(U) = A * B|A,P(V) = C * D|C,Exact Union P(T),Rare-Event Sum,"Bounds [Lower, Upper]","P(Harm) & /10,000 Opps",Interpretation / Rank

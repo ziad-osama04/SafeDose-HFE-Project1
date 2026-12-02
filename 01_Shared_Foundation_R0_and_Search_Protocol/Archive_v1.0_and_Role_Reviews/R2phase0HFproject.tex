@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% ---------- Colours ----------
+\definecolor{accept}{HTML}{C6E0B4}
+\definecolor{reduce}{HTML}{FFE699}
+\definecolor{unacc}{HTML}{F4B183}
+\definecolor{headgray}{HTML}{D9D9D9}
+
+% ---------- Layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.5}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small HFE TEAM PROJECT 1 \textbar{} R0 RISK MANAGEMENT PLAN}
+\rfoot{\small R2 -- Design Principles Analyst \textbar{} Proposal for team review}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{hidelinks}
+
+% ---------- Cell shortcuts ----------
+\newcommand{\A}{\cellcolor{accept}Acceptable}
+\newcommand{\As}{\cellcolor{accept}Acceptable*}
+\newcommand{\F}{\cellcolor{reduce}Further reduction}
+\newcommand{\U}{\cellcolor{unacc}Unacceptable}
+
+\begin{document}
+
+{\centering
+{\Large\bfseries R2 -- RISK POLICY REVIEW}\par}
+\vspace{1em}
+This review evaluates the proposed $5 \times 5$ risk matrix, risk-acceptance rules, unknown-probability handling, severity override and use of the Risk Priority Number (RPN) from a design-safety perspective.
+
+%------------------------------------------------------------
+\section{Proposed $5 \times 5$ risk matrix}
+\textbf{Severity levels:} 1~Negligible, 2~Minor, 3~Serious, 4~Critical, 5~Catastrophic.
+\textbf{Probability levels:} 1~Improbable, 2~Remote, 3~Occasional, 4~Probable, 5~Frequent.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|>{\columncolor{headgray}\bfseries}l|*{5}{>{\centering\arraybackslash}X|}}
+\hline
+\rowcolor{headgray}
+\textbf{Severity $\downarrow$ / Probability $\rightarrow$} & \textbf{1 Improbable} & \textbf{2 Remote} & \textbf{3 Occasional} & \textbf{4 Probable} & \textbf{5 Frequent} \\
+\hline
+5 Catastrophic & \U & \U & \U & \U & \U \\
+\hline
+4 Critical     & \F & \F & \F & \U & \U \\
+\hline
+3 Serious      & \As & \F & \F & \F & \U \\
+\hline
+2 Minor        & \A & \A & \F & \F & \F \\
+\hline
+1 Negligible   & \A & \A & \A & \F & \F \\
+\hline
+\end{tabularx}
+\end{center}
+
+{\small\textbf{*}The original proposal marked Serious + Improbable as Acceptable. This review retains that cell provisionally, subject to adequate evidence, verified controls and documented residual-risk acceptance.}
+
+\subsection{R2 recommendation and rationale}
+\textbf{Recommended change:} classify every Catastrophic (Severity~5) cell as Unacceptable, including Improbable and Remote. The starting matrix labels these two cells ``Further reduction''; changing them to ``Unacceptable'' makes the matrix consistent with the policy that catastrophic harm is never accepted.
+
+The remaining cells are retained from the starting proposal. This keeps the matrix graduated: increasing probability moves lower-severity risks toward further reduction, while Critical harm is not acceptable at Probable or Frequent occurrence. Serious harm at Improbable probability remains a special boundary for team confirmation; it may only be accepted if the evidence and controls requirements below are met.
+
+\subsection{Rationale for the three risk regions}
+\textbf{Acceptable:} This region is limited to lower-severity outcomes at sufficiently low probability, plus the Serious/Improbable boundary proposed for team confirmation; acceptance still requires adequate evidence, verified controls and a documented residual-risk decision.
+
+\textbf{Further reduction required:} This region covers risks for which additional controls or a documented justification are needed before acceptance; it prevents meaningful harm or frequent events from being treated as acceptable.
+
+\textbf{Unacceptable:} This region covers catastrophic outcomes at every probability level and critical outcomes at Probable or Frequent levels; the current risk cannot be accepted and further risk reduction is required.
+
+%------------------------------------------------------------
+\section{Risk-policy questions}
+
+\textbf{1. Is any catastrophic risk ever acceptable?}\\
+No. A Catastrophic outcome is not acceptable at any probability level. Even when its probability is Improbable, the risk must remain Unacceptable and undergo further risk reduction.
+
+\textbf{2. Should critical harm need reduction even if improbable?}\\
+Yes. Critical harm should require further risk reduction even when its probability is Improbable, because the consequence remains severe. The proposed matrix therefore places all Critical/Improbable and Critical/Remote combinations in Further reduction required.
+
+\textbf{3. How is unknown probability treated?}\\
+Unknown probability is recorded as ``Unknown'', not assigned to Improbable or another numerical level by default. The team should seek relevant evidence, document any supported range or explicit assumption, and record a written decision. Unknown probability must never automatically make a risk acceptable.
+
+\textbf{4. What evidence is needed before calling a risk acceptable?}\\
+Acceptance requires traceable evidence supporting the severity and probability assessment, identification of the applicable exposure basis, evidence that required risk controls are implemented and verified, and a documented residual-risk decision against the approved matrix. Unsupported opinion or an unverified planned control is insufficient.
+
+\textbf{5. What if a control lowers probability but not severity?}\\
+Reassess probability to reflect the demonstrated effect of the control, but retain the original severity if the potential harm has not changed. A reduction in occurrence alone does not justify lowering severity; the residual risk must be re-evaluated using both factors.
+
+%------------------------------------------------------------
+\section{Rule for unknown or insufficient probability data}
+\begin{itemize}[leftmargin=*]
+  \item Record the probability input explicitly as ``Unknown'' when evidence is insufficient; do not silently assign a low probability level.
+  \item Investigate available sources and seek additional data where practical.
+  \item If evidence supports an interval, record the range and its source. If an estimate relies on judgement, label it clearly as an assumption and explain its basis.
+  \item Do not classify a risk as Acceptable solely because probability is unknown. Keep the decision open or apply a conservative, documented decision pending evidence.
+  \item List each unknown input and the decision taken in the risk record so it can be revisited when new evidence becomes available.
+\end{itemize}
+
+%------------------------------------------------------------
+\section{Severity override recommendation}
+\textbf{Recommended threshold:} FMEA Severity score $S \geq 9$. For any failure mode with $S \geq 9$, at least one design-level risk control is required regardless of its RPN. This is a proposed rule for team approval.
+
+For this policy, a design-level control means an inherent-safety design measure or a protective measure built into the device or system that prevents the hazardous situation or limits the harm. Examples may include a hard limit that technically prevents an unsafe setting, a physical feature that prevents an incorrect connection, or a built-in safety interlock.
+
+Warnings, labels and user training alone do not satisfy the design-level-control requirement because they depend on users noticing, understanding and following information or instructions. They may supplement stronger controls, but they are not sufficient on their own for an $S \geq 9$ failure mode.
+
+The $S \geq 9$ threshold refers to the 10-point FMEA Severity scale. It must not be confused with the 1--5 Severity levels used in the risk matrix. The detailed mapping and scoring definitions for the FMEA scale are to be coordinated with R5.
+%------------------------------------------------------------
+\section{RPN policy}
+$\mathrm{RPN} = S \times O \times D$ (Severity $\times$ Occurrence $\times$ Detection) is used to rank and prioritise risk-reduction work, not to decide by itself whether a risk is acceptable. A low RPN must never hide a severe hazard or override the severity-override rule; risk acceptability must be decided using the approved risk matrix, evidence and documented residual-risk assessment.
+
+\end{document}

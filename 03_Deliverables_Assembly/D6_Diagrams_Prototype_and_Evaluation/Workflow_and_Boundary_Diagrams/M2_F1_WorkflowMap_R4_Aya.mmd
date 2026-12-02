@@ -1,0 +1,7 @@
+%% Task F1.2: FormaFlow F200 >=12-Step Workflow Map (Lead: R4 Aya Emad | Rev: R6, R5)
+flowchart TD
+    S01["01. Read Prescription & Inspect Label"] --> S02["02. Select Pump & Inspect Enclosure/Mount"]
+    S02 --> S03["03. Verify F200 SET 01, Prime & Load Channel"]
+    S03 --> S04["04. Power On & Check Self-Test"]
+    S04 --> S05["05. Select NEW CASE (Warning: Retains Rate/Unit/Conc/Audio!)"]
+    %% TODO: Complete steps 06 through 12+ (Context/Unit/Conc -> Rate/VTBI -> Start Review -> Running/Interruption 20s timeout -> Alarm/Audio Silence -> Shift Handover -> Discontinue/Clean) with explicit [Decision] & [Feedback] nodes

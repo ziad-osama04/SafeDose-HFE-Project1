@@ -1,0 +1,20 @@
+%% Task PCA-4: TE-PCA Reconstructed Fault Tree (Lead: R1 Mohamed Badawy | Reviewer: R3 Ziad)
+%% Exposure basis: per PCA initiation (6,000/yr at Westbrook) | P2 = 0.25
+flowchart TD
+    TE["TE-PCA: Opioid Respiratory Arrest from Conc Mismatch (/initiation) [P2=0.25]"] --> AND_TOP{{"AND"}}
+    AND_TOP --> OR_PA{{"OR PA: Mismatch Initiating Events"}}
+    AND_TOP --> AND_PB{{"AND PB: Pre-Start Safeguards Fail"}}
+    AND_TOP --> OR_PC{{"OR PC: Resp Depression Undetected"}}
+
+    OR_PA --> PA1(("PA1: Wrong syringe from ADC [8.0e-4]"))
+    OR_PA --> PA2(("PA2: Pre-highlighted 1 mg/mL accepted [1.0e-3]"))
+    OR_PA --> PA3(("PA3: Pharmacy dispenses/labels wrong [1.0e-4]"))
+    OR_PA --> PA4(("PA4: Drug-library conc wrong [1.0e-5]"))
+
+    AND_PB --> PB1(("PB1: 2nd-nurse check fails [0.30]"))
+    AND_PB --> PB2(("PB2: Barcode absent/fails [1.0 base | 0.05 on]"))
+    AND_PB --> PB3(("PB3: Mass limits blind to conc [1.0]"))
+
+    OR_PC --> PC1(("PC1: SpO2 masked by O2 [0.35]"))
+    OR_PC --> PC2(("PC2: Monitor alarm missed/artefact [0.20]"))
+    OR_PC --> PC3(("PC3: Scheduled RR/sedation check missed [0.15]"))

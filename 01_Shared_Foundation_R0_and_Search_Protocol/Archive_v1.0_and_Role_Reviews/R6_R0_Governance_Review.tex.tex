@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{xltabular}   % tables that may break across pages (no big white gaps)
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{hfeblue}{RGB}{31,78,121}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{B}[1]{>{\raggedright\arraybackslash\bfseries}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\section}{\large\bfseries\color{hfeblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{hfeblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small HFE Team Project 1 \textperiodcentered{} R0 Governance Review (R6)}
+\fancyfoot[C]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{hfeblue} R6 R0 Governance Review}\\[6pt]
+{\large HFE Team Project 1 --- R0 Risk Management Plan: roles, evidence rules, verification checks, review points, feedback process and record-keeping}\\[6pt]
+Role: R6 Risk Control and Risk-File Coordinator \textperiodcentered{} For R3 to merge into R0 v0.2
+\end{center}
+
+\begin{tcolorbox}[colback=gray!6,colframe=gray!50,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+\small This file is a \textbf{proposal} for all six members to discuss and approve; it is not binding until R0 v1.0 is signed. It contains no hazard scores. Dates are relative to R3's kickoff message.
+\end{tcolorbox}
+
+%------------------------------------------------------------
+\section{Summary for R0 sections 7 and 8 (ready to paste)}
+
+\begin{tcolorbox}[breakable,colback=hfeblue!5,colframe=hfeblue,boxrule=0.6pt,title={\bfseries Paste-ready text for R0 sections 7 and 8 (about 15 lines)},fonttitle=\small\bfseries,left=4pt,right=4pt,top=2pt,bottom=2pt]
+\small
+\textbf{7 Roles and review points}
+\begin{itemize}
+\item \textbf{Roles:} R1 Use and Context Analyst (boundaries, units); R2 Design Principles Analyst (matrix, override); R3 Hazard Analyst (writes R0, collects signatures, coordinator); R4 Fault Tree Analyst (fault-tree rules); R5 Use-Related FMEA Analyst (S/O/D scales); R6 Risk Control and Risk-File Coordinator (governance, risk file). Each member approves R0 personally.
+\item \textbf{Reviews:} R0 sign-off; one cross-review per task; two Module~2 design reviews (before prototype evaluation, after the change card); a short review at the end of Modules~1 and~3; a weekly log signed by all. Each review rotates a challenge role.
+\end{itemize}
+\textbf{8 Evidence, verification and feedback}
+\begin{itemize}
+\item \textbf{Labels:} every risk claim is tagged documented behaviour (DOC), external evidence (EXT, ID E01\ldots) or team assumption (ASM, or ``simulated''), with source and section. If sources disagree, record both and say which one is used and why.
+\item \textbf{Verification} (checker never the author; recorded in the traceability matrix or review log): (a)~a control is in the design or prototype; (b)~every requirement links to a hazard; (c)~a test matches the use problem; (d)~the residual-risk decision follows the signed R0.
+\item \textbf{Feedback:} new information (D7, MAUDE, complaints) $\rightarrow$ record source and date $\rightarrow$ existing or new hazard? $\rightarrow$ update the hazard record if justified $\rightarrow$ reassess controls and residual risk using R0 $\rightarrow$ record the change and its reviewer; reviewed weekly. R0 changes only by a dated, signed revision.
+\end{itemize}
+\end{tcolorbox}
+
+The role titles are kept because the brief asks R0 to use them. If R3 must cut, the bracketed duties in the roles line go first. The record-keeping rule (Section~7) is proposed for R0 section 9, next to the approval table and change log.
+
+%------------------------------------------------------------
+\section{Role check}
+
+\begin{xltabular}{\textwidth}{B{2.9cm} Y P{4.4cm}}
+\toprule
+\rowcolor{hfeblue!15} Role & Duty in R0 & Leads in the project \\
+\midrule
+\endhead
+R1 Use and Context Analyst & Boundaries (inside / interface / outside) and the exposure unit (denominator) for each event type & K1, F2, PCA-4 \\
+R2 Design Principles Analyst & Risk matrix, unknown-probability rule, severity override & K2, F4b, PCA-5 \\
+R3 Hazard Analyst & Writes R0 (v0.1 to v1.0), merges the five files, collects the six approvals; \textbf{coordinator} & K3, F3, F4a, PCA-3 \\
+R4 Fault Tree Analyst & Checks that boundaries and probability rules work for the fault trees; conversion and unknown-data rules & K4, F1 (shared), PCA-2 \\
+R5 Use-Related FMEA Analyst & 10-point S, O and D scales, RPN explanation, FMEA versus FTA statement & K5, F5, F6, PCA-1 \\
+R6 Risk Control and Risk-File Coordinator & Governance: evidence rules, verification checks, review points, feedback process, record-keeping & K6 and K7, F1 (shared), traceability matrix, PCA-6, PCA-7 \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Result of the check.} All six duties exist and each has one owner; R3 is the named coordinator and every member takes part by sending a file and by approving v0.9 personally. Role names (R1--R6) and Module~2 requirement IDs (R01, R02\ldots) look alike; in every file write requirements with a leading zero and roles with their title on first use.
+
+%------------------------------------------------------------
+\section{Evidence rules}
+
+Three kinds of evidence are used. Every risk claim in every module carries exactly one label (or is split into two claims).
+
+\begin{xltabular}{\textwidth}{B{2.6cm} Y Y}
+\toprule
+\rowcolor{hfeblue!15} Label & What it covers & Rules \\
+\midrule
+\endhead
+Documented behaviour (DOC) & Supplied material: dossier D1--D8, K3 IFU, F200 IFU, brief tables, exhibits X1--X12. All of it is fictional. & Cite the item and section (``IFU \S6.4'', ``X7'', ``D8''). Treat it as evidence, not truth: the K3 IFU, D6, X10 and X11 contain deliberate errors or weaknesses to be audited, and the company claim in D4 is to be tested. Label fictional material as fictional. \\
+External evidence (EXT) & Real MAUDE reports, recalls and field safety notices, regulator or human-factors guidance, published literature. & One shared register (IDs E01 onward) with direct URL, access date and report identifier, built under the shared search protocol (R1 with R6), frozen before searching. Duplicates are removed by the rule fixed in the shared search protocol. Open the record, never cite a search snippet; never invent an identifier. Report counts show what can go wrong, not how often, so they are never used as fault-tree probabilities or O scores. \\
+Team assumption (ASM) & Team judgement, including all simulated or surrogate user input. & Write the value or range, the reason and the owner. Simulated input is labelled ``simulated input, not representative clinical evidence''. A missing input is recorded as \emph{Unknown}, never as zero and never as acceptable. \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Labelling rule.} Claim $=$ label $+$ source $+$ section. Example: ``Entered rate keeps its number when the unit is changed (DOC, F200 IFU \S5).''
+
+\textbf{Conflict rule.} If two sources disagree, record both, state which one the team uses and why, and keep the other visible. If the team guide and the brief disagree, the brief is the master.
+
+\textbf{Status words.} A control is \emph{verified} only after check (a) of Section~4; until then every revised score and every reduction is written \emph{projected} (consistent with R5's rule for S$'$, O$'$, D$'$).
+
+%------------------------------------------------------------
+\section{Four verification checks}
+
+\begin{xltabular}{\textwidth}{B{2.4cm} Y Y P{2.9cm}}
+\toprule
+\rowcolor{hfeblue!15} Check & How & Who (never the author) & Where recorded \\
+\midrule
+\endhead
+(a) Control is really in the design or prototype
+& Find the control by its C ID in the prototype screen, state-transition diagram, revised IFU or specification. Tick only if it is present and behaves as written; otherwise it stays \emph{projected}. A control record missing its principle, hierarchy level, verification method or new risk is returned to its owner.
+& The named reviewer of the task (for example R2 for K6, R4 for F5).
+& Verification column of the traceability matrix; reviewer's half-page review. \\
+(b) Every requirement links to a hazard
+& Trace each requirement, control and FMEA row back through the FTA event to the hazard H ID and evidence E ID. A requirement with no hazard is removed or justified. Every severe-harm chain appears in a fault tree or URRA/FMEA row, or is excluded with a written reason.
+& R3 (hazard owner). Not R6, who owns the matrix.
+& Traceability matrix (checker and date); review log. \\
+(c) A test matches the use problem
+& Compare each task card with the critical task and hazard it must test: same user, same condition (interruption, units carried over, alarm noise), acceptance criterion and observation rule written before the sessions. Surrogate users labelled.
+& R4 (reviewer of F5 and F6, not the author). In Modules~1 and~3, the task reviewer.
+& Evaluation script; review record; matrix column ``evaluation task T ID''. \\
+(d) Residual-risk decision follows R0
+& Check against the signed R0 version: matrix region, the R0 severity-override threshold, unknown-input rule, no acceptance on RPN alone, projected not presented as verified, every unresolved serious risk has an owner and a next action.
+& R2 with R3, or any member who did not draft the decision.
+& Dated decision log; the ``acceptance decision'' cell cites the R0 version. \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Why these checkers.} R6 owns K6, K7 and the traceability matrix, so R6 cannot verify its own entries; the checkers above match the reviewer pairs fixed by the brief for Modules~1 and~2. For whole-team items (F5, K7, F7, PCA-7) the checker is a member who did not draft the item, named in the review record. ``Traceability matrix'' means the Module~2 matrix, or the short traceability form in Modules~1 and~3.
+
+%------------------------------------------------------------
+\section{Review points}
+
+\begin{xltabular}{\textwidth}{B{3.1cm} Y Y}
+\toprule
+\rowcolor{hfeblue!15} Review point & When and who & Record \\
+\midrule
+\endhead
+R0 sign-off & Before any scoring (schedule week~1); all six approve personally & Signed v1.0 PDF (read-only), approval table \\
+Cross-review per task & Before each module is submitted. Modules~1 and~2: reviewer fixed by the brief. Module~3: pairs only suggested, confirm in week~1 & Half page per task: at least two substantive issues and how each was resolved (appendix) \\
+Module~2 design review~1 & After F3, F4a, F4b and before prototype evaluation (schedule week~6); whole team & Design-review record \\
+Module~2 design review~2 & After the F7 change card (schedule week~10); whole team & Design-review record \\
+Short review, end of Modules~1 and~3 & Before submission (schedule weeks~4 and~10); whole team & Short review record \\
+Weekly team log & Every week; signed by all & One page: decisions, dissent, task status \\
+\bottomrule
+\end{xltabular}
+
+In every review one member takes a rotating \emph{challenge role} whose job is to look for disconfirming evidence; at least one assumption revised because of a teammate's challenge is recorded. Schedule weeks follow the brief's 12-week plan and move if the TA confirms a shorter deadline.
+
+%------------------------------------------------------------
+\section{Feedback process (six steps)}
+
+\begin{xltabular}{\textwidth}{B{0.8cm} Y P{3.0cm} P{3.1cm}}
+\toprule
+\rowcolor{hfeblue!15} Step & Action & Owner & Record \\
+\midrule
+\endhead
+1 & \textbf{Receive new information}: dossier D7 post-market data, MAUDE records, complaints (including the fictional ones in a change card), and findings from reviews or tests. & Anyone; R1 and R6 for external searches & Feedback log \\
+2 & \textbf{Record source and date}: ID, source, date received, event date kept separate (for MAUDE, FDA received date versus event date), evidence label (DOC / EXT / ASM). Facts, findings, interpretation and open questions kept apart. & Person who logs it & Feedback log; evidence register \\
+3 & \textbf{Existing or new hazard?} Match the initiating event and hazardous situation to the hazard register. Related notices or duplicate reports count once. & R3 with the owner of the affected task & Hazard register \\
+4 & \textbf{Update the hazard record if justified}, with linked FTA event, URRA/FMEA row, requirement and control IDs. If not justified, write the reason. History is never deleted. Counts from MAUDE never become probabilities. & Owner of the affected record & Hazard register; matrix \\
+5 & \textbf{Reassess controls and residual risk using R0}: signed scales and matrix, the R0 severity override, unknown-input rule; revised values labelled \emph{projected} until verified. & Record owner; checked by R2 (check~d) & Risk table; decision log \\
+6 & \textbf{Record the change and who reviewed it}: date, R0 version used, owner, reviewer (not the author); update the traceability matrix; report in the weekly log. & R6 & Change log; weekly log \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Sources and reviewers per device.}
+
+\begin{xltabular}{\textwidth}{B{2.3cm} Y P{3.0cm}}
+\toprule
+\rowcolor{hfeblue!15} Device & Data sources & Reviewer \\
+\midrule
+\endhead
+K3 & Dossier D7 post-market data; literature and real records in the shared register & R3 with R1 \\
+F200 & Complaints in the chosen change card (for example G4); F2 evidence; F6 observations & R3 with R5 \\
+PCA-500 & Exhibit X12 (other sites); MAUDE and other records from PCA-6 & R3 with R1 \\
+\bottomrule
+\end{xltabular}
+
+Each source is reviewed weekly in the team log and at every design review.
+
+\textbf{Triggers to reopen an analysis:} any new report of severe harm (at or above the R0 severity-override threshold), a repeated pattern of complaints, a change card, or a change of software or IFU version.
+
+\textbf{Protecting R0.} The signed R0 is never edited. If new information shows that a criterion is wrong, the team issues a dated revision (v1.1\ldots) with the reason and signatures of all six, and re-reviews the rows already scored; old scores stay in the history. A criterion is never changed to make a score fit, because criteria set or adjusted after scoring lose marks.
+
+%------------------------------------------------------------
+\Needspace{16\baselineskip}
+\section{Record-keeping rule (five lines)}
+
+\begin{enumerate}
+\item \textbf{File names:} \texttt{Module\_TaskID\_Title\_vX.Y\_date}, in the shared folder layout 00--07 of the team guide; role files keep the fixed name (for example \texttt{R6\_R0\_Governance\_Review}).
+\item \textbf{Version log:} every file header states version, date, author, reviewer and the R0 version used; changes are added, never overwritten.
+\item \textbf{Signed copy:} R0 v1.0 SIGNED is saved as a read-only PDF with its editable copy; later changes are dated revisions (v1.1\ldots). The signing date and the search-protocol freeze date are recorded for the interim report.
+\item \textbf{Decisions dated:} each decision is logged with date, who agreed or dissented, reason and evidence ID; each instructor or TA clarification goes in the issues and clarifications log; the contribution log is updated weekly and the weekly log is signed by all.
+\item \textbf{One ID scheme:} the brief's IDs (HC, E, H, R01, C, T, U, TE-, PA/PB/PC\ldots), the same units and exposure basis in every document.
+\end{enumerate}
+
+\end{document}

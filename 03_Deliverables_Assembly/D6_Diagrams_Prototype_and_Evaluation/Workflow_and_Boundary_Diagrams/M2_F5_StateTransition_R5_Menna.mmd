@@ -1,0 +1,6 @@
+%% Task F5.5: FormaFlow F200 Redesigned State-Transition Diagram (Lead: R5 Menna | Partners: R4, R6)
+stateDiagram-v2
+    [*] --> PoweredOff
+    PoweredOff --> SelfTest : POWER 1s
+    SelfTest --> NewCaseCleared : Pass (Clear old Rate/Unit/Conc/AudioOff!)
+    %% TODO: Define all states (NewCase, ContextLock, NumericEntry, StartReview, Running, Paused/InterruptionRecovery, AlarmStopped, DemoMode, HandoverSummary) + allowed/blocked actions & saved vs draft values

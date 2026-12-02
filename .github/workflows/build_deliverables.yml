@@ -1,0 +1,50 @@
+name: Build SafeDose Deliverables
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "03_Deliverables_Assembly/**/*.md"
+      - "03_Deliverables_Assembly/**/*.csv"
+      - "03_Deliverables_Assembly/**/*.mmd"
+      - "03_Deliverables_Assembly/**/*.html"
+      - "scripts/build_all_deliverables.py"
+      - "!03_Deliverables_Assembly/**/*_COMPILED.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: python -m pip install --upgrade pip openpyxl
+
+      - name: Compile Markdown Reports and Rebuild Excel Workbooks
+        run: python scripts/build_all_deliverables.py
+
+      - name: Commit Updated Compiled Reports & Workbooks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 03_Deliverables_Assembly/*/*_COMPILED.md 03_Deliverables_Assembly/D5_Editable_Registers/*.xlsx
+          if git diff --cached --quiet; then
+            echo "No changes to compiled deliverables."
+          else
+            git commit -m "chore: auto-rebuild compiled reports and Excel workbooks [skip ci]"
+            git push
+          fi

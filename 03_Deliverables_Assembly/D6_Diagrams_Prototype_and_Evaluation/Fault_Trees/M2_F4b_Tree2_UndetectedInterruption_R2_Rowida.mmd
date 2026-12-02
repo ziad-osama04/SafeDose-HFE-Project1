@@ -1,0 +1,7 @@
+%% Task F4b Tree 2: Therapy Interruption Not Detected & Recovered Within 5 Min (Lead: R2 Rowida | Rev: R3 Ziad, R5 Menna)
+%% Exposure basis: per interruption event (>=6 distinct basic events + safeguard-failure branch)
+flowchart TD
+    TE["T2: Interruption Not Detected & Recovered Within 5 min (/interruption)"] --> AND_T2{{"AND"}}
+    AND_T2 --> INT_EV(("External/Conditioning: Delivery-Stopping Interruption Occurs [OCCL / AIR / DOOR / BAT END]"))
+    AND_T2 --> OR_REC{{"OR: Detection & Recovery Fail Within 5 min"}}
+    %% TODO: Expand >=6 distinct basic events (Audio Off persistent 3s SILENCE, 120s mute, Demo/READY mimicry, speaker covered, absent staff, delayed handover)

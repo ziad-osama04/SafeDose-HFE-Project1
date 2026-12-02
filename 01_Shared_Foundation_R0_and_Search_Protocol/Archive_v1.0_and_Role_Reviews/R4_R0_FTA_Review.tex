@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm,top=2.6cm,bottom=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours ----------
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{teal}{HTML}{16808D}
+\definecolor{softblue}{HTML}{EAF2FA}
+\definecolor{softgreen}{HTML}{E8F5EC}
+\definecolor{green}{HTML}{2E8B57}
+\definecolor{softorange}{HTML}{FFF3E0}
+\definecolor{orange}{HTML}{E08A00}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{red}{HTML}{C0392B}
+\definecolor{rowgrey}{HTML}{F3F6FA}
+
+% ---------- layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.25em,topsep=0.2em}
+
+% ---------- section headings ----------
+\titleformat{\section}
+  {\large\bfseries\color{navy}}
+  {\colorbox{navy}{\color{white}\,\thesection\,}}
+  {0.6em}
+  {}
+  [{\color{teal}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+
+% ---------- header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{navy}\textbf{HFE Team Project 1} \textbar{} R0}
+\fancyhead[R]{\small\color{navy}R4 Fault Tree Review}
+\fancyfoot[C]{\small\color{gray}Page \thepage}
+
+% ---------- boxes ----------
+\newtcolorbox{notebox}[2][]{
+  enhanced, breakable, colback=#2!6, colframe=#2, boxrule=0.6pt,
+  borderline west={3pt}{0pt}{#2}, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt, #1}
+
+\newcommand{\tabhead}[1]{{\color{white}\bfseries #1}}
+
+\begin{document}
+
+% ---------- title banner ----------
+\begin{tcolorbox}[enhanced, colback=navy, colframe=navy, arc=3pt,
+  left=14pt, right=14pt, top=12pt, bottom=12pt]
+  {\color{white}\LARGE\bfseries R4 Fault Tree Review of R0}\\[4pt]
+  {\color{white!85!navy}\large Boundaries, probability rules and unknown-data rules}\\[8pt]
+  {\color{white}\small R4 -- Fault Tree Analyst \quad\textbar\quad HFE Team Project 1 \quad\textbar\quad Task R0 \quad\textbar\quad Draft for team discussion}
+\end{tcolorbox}
+
+\begin{notebox}{teal}
+\textbf{Status.} This file is a \emph{proposal} from R4. It is to be merged by R3 into R0 and approved by all six members. It contains no hazard scores and no invented probabilities. Symbols ($p$, $n$) or the word \emph{Unknown} are used wherever a value would be needed.
+\end{notebox}
+
+%------------------------------------------------------------
+\section{Trees, top events, exposure basis, parts inside}
+
+Each tree has exactly one stated basis. A part is listed if the tree cannot be complete without it.
+
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{L{1.9cm} L{2.9cm} L{3.1cm} L{6.9cm}}
+\rowcolor{navy}\tabhead{Tree} & \tabhead{Top event} & \tabhead{Exposure basis} & \tabhead{Parts that must be inside the boundary}\\
+\endhead
+\textbf{K4} & TE-K1 & per user-year & Pump, infusion set, sensor, phone app, phone operating system, clinic portal, alerts\\
+\textbf{K4} & TE-K2 & qualitative (no probability is combined) & Same parts as TE-K1\\
+\textbf{F4b} (tree 1) & Programming-related top event & per programming opportunity & Pump interface, unit and concentration selection, alarms, power, set\\
+\textbf{F4b} (tree 2) & Interruption-related top event & per interruption & Pump interface, unit and concentration selection, alarms, power, set\\
+\textbf{PCA-4} & TE-PCA & per PCA initiation & Pump, drug library, automated dispensing cabinet, labelling, barcode check, monitoring equipment\\
+\end{longtable}
+\rowcolors{1}{}{}
+
+%------------------------------------------------------------
+\section{Boundary problems to check in R0}
+
+R4 has not seen R0 v0.1 yet. The points below are what each tree needs. R3 should compare them with R1's boundary review and mark each as \emph{resolved} or \emph{open}.
+
+\begin{itemize}
+  \item \textbf{\color{teal}K3, phone operating system.} Must be inside (as an interface). Without it, alerts that are silenced by the system cannot appear in TE-K1.
+  \item \textbf{\color{teal}K3, clinic portal.} Must be inside (as an interface). Without it, settings uploaded in the wrong unit cannot appear in the tree.
+  \item \textbf{\color{teal}K3, alerts.} Alert delivery (sound, vibration, notification) must be inside, not only the alert logic.
+  \item \textbf{\color{orange}F200, accessories and maintenance interfaces.} Must be inside if any branch of F4b uses them (for example a set change or a power source change).
+  \item \textbf{\color{orange}F200, interruptions.} The ``per interruption'' tree needs the events that cause an interruption (alarm, occlusion, set change, power loss) to be inside.
+  \item \textbf{\color{green}PCA-500, drug library, dispensing cabinet, barcode check, labelling, monitoring.} All six must be inside. A missing item cuts a whole branch from TE-PCA.
+  \item \textbf{\color{navy}Interactions between components.} If R0 analyses parts only one by one, interaction events (for example the phone app and the portal both holding a setting) cannot be drawn. R0 should say that interfaces between inside parts are inside.
+\end{itemize}
+
+%------------------------------------------------------------
+\section{What ``per use'' means for each device}
+
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{L{2.3cm} L{4.6cm} L{7.9cm}}
+\rowcolor{navy}\tabhead{Device} & \tabhead{Column used} & \tabhead{Meaning of ``use'' (to be confirmed with R1)}\\
+\endhead
+\textbf{K3} & TE-K1: per user-year column. TE-K2: none. & Events with a natural use (pump bolus, remote bolus, set change, settings upload) are converted to per user-year. Events with no use are time-based (Section 5).\\
+\textbf{F200} & Per use column, with two different uses & Tree 1: one programming opportunity. Tree 2: one interruption. The two are not interchangeable.\\
+\textbf{PCA-500} & Per use column & One PCA initiation, from order to start of the infusion.\\
+\end{longtable}
+\rowcolors{1}{}{}
+
+%------------------------------------------------------------
+\section{Conversion rule (proposed wording for R0)}
+
+\begin{notebox}{green}
+\begin{enumerate}
+  \item Convert every event to the \textbf{basis of the top event} before it is combined in any gate.
+  \item Never treat a per-initiation value as a per-year value.
+  \item A per-programming-opportunity value is not a per-infusion value, unless the team shows that they are equal.
+  \item To go from a per-use probability $p$ to a per-year probability with $n$ uses per year:
+  \[
+    P_{\text{year}} \approx n\,p \quad\text{when } n\,p \text{ is small},
+    \qquad
+    P_{\text{year}} = 1-(1-p)^{n} \quad\text{otherwise.}
+  \]
+  \item $n$ must itself be recorded as an input with a source and a quality label (Section 7).
+\end{enumerate}
+\end{notebox}
+
+%------------------------------------------------------------
+\section{Unclear points in the probability levels, with fixes}
+
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{L{5.6cm} L{9.2cm}}
+\rowcolor{navy}\tabhead{Unclear point} & \tabhead{Proposed fix}\\
+\endhead
+A value lies exactly on the border between two levels. & State which level takes the border value. Proposal: the \emph{higher} probability level (conservative).\\
+Events with no ``use'' (sensor fault, firmware fault, battery ageing). & Give them a time basis (per device-year), and convert to the top event basis with the rule in Section 4.\\
+``Per use'' is not defined per device. & Define it once per device in the annexes (see Section 3).\\
+Two events in one gate have different bases. & Not allowed. Convert first; if no conversion is possible, the event stays qualitative and is flagged.\\
+Events that are not independent (same cause, same user, same setting). & Do not multiply their probabilities as if independent. Flag them as dependent and treat them as one event or as a common cause.\\
+Unknown probability has no row in the scale. & Keep the separate row ``Unknown / insufficient data'' (R3 already plans this). It is never a level between 1 and 5.\\
+\end{longtable}
+\rowcolors{1}{}{}
+
+%------------------------------------------------------------
+\section{Rules for unknown data}
+
+\begin{notebox}{orange}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+  \item \textbf{Record} the input as \emph{Unknown}.
+  \item \textbf{Range or label.} Give a range with its source, or label the value as an \emph{assumption}.
+  \item \textbf{Three values.} Use low, central and high values. Do not use one invented number.
+  \item \textbf{Never acceptable by default.} A risk is never called acceptable because an input is unknown.
+  \item \textbf{List them.} Every unknown input is listed in the risk file.
+\end{enumerate}
+\end{notebox}
+
+%------------------------------------------------------------
+\section{Input record format}
+
+Every probability input in a fault tree is written in this form:
+
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{L{3.4cm} L{2.8cm} L{2.9cm} L{2.4cm} L{2.4cm}}
+\rowcolor{navy}\tabhead{Event} & \tabhead{Exposure basis} & \tabhead{Value or range} & \tabhead{Source} & \tabhead{Quality}\\
+\endhead
+\textit{Example (format only):} sensor alert not delivered & per user-year & Unknown & none yet & unknown\\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\textbf{Quality} takes one of four values:
+\begin{itemize}
+  \item \textcolor{green}{\textbf{given}} -- stated in the supplied material;
+  \item \textcolor{teal}{\textbf{reported}} -- real external evidence;
+  \item \textcolor{orange}{\textbf{assumed}} -- team assumption, labelled as such;
+  \item \textcolor{red}{\textbf{unknown}} -- no value or source yet.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,longtable,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\definecolor{navy}{HTML}{1F3A5F}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{2em}{}
+\newcommand{\In}{\textbf{Inside}}
+\newcommand{\If}{\textbf{Interface}}
+\newcommand{\Out}{\textbf{Outside}}
+\newcommand{\Pc}[2]{$P(\text{#1}\mid\text{#2})$}
+
+\begin{document}
+
+{\Large\bfseries\color{navy} R0 Contribution --- R1 Use and Context Analyst}\\
+{\large Boundary and Exposure-Unit Review: K3, F200, PCA-500}\\[2pt]
+\small Contribution for team approval; the final shared R0 is consolidated by R3. Boundaries and units only, no hazard scores.\normalsize
+
+\medskip
+\textbf{Key.} \In: included in the system being assessed. \If: external to the defined system, but its interaction with the system is analysed. \Out: excluded from the assessment, with a stated reason. \emph{Inclusion in the analysis does not imply ownership or control by the manufacturer.} Sources: IFU sections (\S), dossier items (D), exhibits (X).
+
+\section{Boundary assumptions}
+\begin{itemize}[leftmargin=*,nosep]
+\item The assessment concerns the intended use and the \emph{documented} configuration of each device.
+\item External hospital or home workflows are analysed where they affect safe use.
+\item Undocumented interfaces are not assumed to exist.
+\item A change to the intended user, environment, software or connected equipment triggers a boundary review.
+\item Current controls and proposed controls are kept separate (e.g.\ PCA barcode verification is currently disabled).
+\end{itemize}
+
+\section{Boundary tables}
+
+\subsection*{A1. KestrelDose K3 --- distributed-system boundary and user integration tasks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.6cm}p{1.9cm}Yp{2.2cm}@{}}
+\toprule
+Component / interface & Status & Reason & Source\\\midrule
+Pump & \In & Delivers insulin; bolus entry and mode display are on it. & IFU \S2, \S6\\
+Infusion set (tubing, cannula, reservoir) & \In & Set change, priming and Fill Tubing are critical tasks. & IFU \S4\\
+KS10 sensor (CGM) & \In & Drives low alerts and automatic corrections. & IFU \S5; D1\\
+Phone app (remote bolus, alerts) & \In & Second place to deliver a bolus; second alert channel. & IFU \S6.4, \S8\\
+Smartphone hardware and operating system & \If & External to the system, but permissions, Bluetooth, Do-Not-Disturb and OS restrictions decide whether alerts and doses work. & IFU \S3.2, \S8.2; Notes 1.1\\
+Clinic portal (settings upload) & \In & Takes part in configuration and settings transfer; unit handling crosses portal, app and pump. Owner and control to be confirmed. & IFU \S9\\
+Caregiver Follow app, Training Mode & \In & Part of the manufacturer's system; used with children aged 7--13. & IFU \S9\\
+Insulin and its storage (heat, travel) & \If & Heat-damaged insulin is a named hazard and an interruption path; the user controls storage. & IFU \S4 (C-04), \S10 (C-11), \S11\\
+\bottomrule
+\end{tabularx}
+
+\textbf{K3 decision.} The smartphone \emph{application} and the clinic portal (to the extent it takes part in configuration and settings transfer) are included in the assessed system. Smartphone hardware and its operating system are \emph{external interfaces} whose behaviour is analysed, because permissions, Bluetooth, notification settings and OS restrictions can affect safe operation. Reason (distributed-system view, Notes 1.1): safety depends on parts made by different parties and on tasks the user performs at each link (pairing, granting permissions, accepting uploaded settings). Excluding them would hide the alert-silencing and wrong-units events the brief models.
+
+\subsection*{A2. FormaFlow F200 (adult ward pump, software 1.4)}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.6cm}p{1.9cm}Yp{2.2cm}@{}}
+\toprule
+Component / interface & Status & Reason & Source\\\midrule
+Pump, display, keys, software 1.4 & \In & Programming, start review and mode behaviour. & IFU \S3, \S6, \S7\\
+Administration set (F200 SET 01) and approved compatible accessories & \In & Loading, door/clamp fit and compatibility affect delivery. & IFU \S2, \S3, \S4\\
+Look-alike or non-approved items that may be selected by mistake & \If & Not part of the pump system, but mistaken selection is analysed (the IFU says a set that fits is not evidence of compatibility). & IFU \S2\\
+Basic and Library profiles, advisory limits & \In & Decide whether limits exist at programming. & IFU \S6\\
+Alarm and audio functions & \In & Silence and audio-off behaviour; interruption detection. & IFU \S8\\
+Battery, power, transport & \In & Battery bars are an estimate, not guaranteed operating time. & IFU \S2, \S9\\
+Handover and History screens & \In & Device state must be reported at shift change. & IFU \S9\\
+Cleaning/service design, service interfaces and instructions & \In & Required by the brief. & IFU \S10\\
+Hospital cleaning, servicing and maintenance practice & \If & Carried out by the hospital (clinical engineer, cleaner) and affects the device. & IFU \S10\\
+Orders and bag labels (units, concentration) & \If & Source of the values programmed; the pump cannot check them. & Hospital case, brief \S7\\
+Ward workflow (interruption, shift change) & \If & Context that defeats checks; simulated in F6. & Brief \S7.1\\
+Hospital IT / network & \Out & No connection or network-dependent function is described in Document 3. \emph{Revisit if this changes.} & IFU\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{A3. Northgate PCA-500 (hospital)}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.6cm}p{1.9cm}Yp{2.2cm}@{}}
+\toprule
+Component / interface & Status & Reason & Source\\\midrule
+PCA-500 pump (programming screens, ENTER key, review screen) & \In & Where concentration and dose are entered and checked. & X5\\
+Loaded syringe and label (visibility at the pump) & \In & Concentration mismatch reaches the patient here. & X3, X5\\
+Drug library (defaults, limits; hospital-configured) & \In & Pre-selected defaults and mass-based limits are device behaviour. & X7\\
+Patient handset & \In & Part of the device. & X3, X5\\
+Barcode verification & \If & Disabled hospital-wide, so not an active control. Treated as a \emph{proposed} safeguard. & X7, X4\\
+Automated dispensing cabinet (ADC) & \If & Stocking and operation are controlled by the hospital/pharmacy; both concentrations stocked together. & X3, X6\\
+Monitoring equipment (SpO$_2$, respiratory-rate and sedation checks, alarm settings) & \If & Separate equipment that detects deterioration; supplemental oxygen affects it. Ward 7B has no central monitoring station and a low bedside alarm volume. & X3, X9\\
+Pharmacy dispensing, labelling, shortage substitution & \If & Supplies the syringe; the shortage changed what was stocked. & X6\\
+Hospital PCA policy, training, visitor (proxy) access & \If & Sets checks and who may press the handset. & X9\\
+\bottomrule
+\end{tabularx}
+
+\section{Key interfaces}
+\begin{tabularx}{\linewidth}{@{}p{1.5cm}Y@{}}
+\toprule Device & Interfaces where events cross components\\\midrule
+K3 & sensor $\to$ pump (automatic corrections); pump $\leftrightarrow$ app (synced alert settings, so one mute can silence both channels); portal $\to$ app $\to$ pump (settings and units); user $\to$ app/pump (duplicate remote bolus).\\
+F200 & order/label $\to$ user $\to$ pump (units, concentration); pump $\leftrightarrow$ administration set; user $\to$ pump during interruption; pump $\to$ next nurse at handover (via the display and History).\\
+PCA-500 & ADC/pharmacy label $\to$ syringe $\to$ pump (concentration); drug library $\to$ pump (default); proposed barcode check at syringe loading. Detection path: pump delivers opioid $\to$ patient $\to$ monitoring equipment detects or fails to detect $\to$ staff respond or fail to respond. \emph{No direct pump-to-monitor connection is documented, so none is drawn.}\\
+\bottomrule
+\end{tabularx}
+
+\section{Exposure units}
+\textbf{Rules.} (1) Every probability names its denominator and, if conditional, its condition. (2) Events are converted to the top event's basis \emph{before} combining. (3) The scale's ``per use'' column applies to any \emph{named} opportunity; the ``per user-year'' column to annual estimates. The two columns are not interchangeable. (4) Conditional values are multiplied only where the fault-tree logic justifies it.
+
+\textbf{Definitions of opportunity.} \emph{Programming opportunity (F200)}: one complete instance in which a clinician enters or modifies infusion parameters for a patient. \emph{Remote-bolus opportunity (K3)}: one complete remote-bolus task for one intended dose, including a retry after ``Delivery not confirmed''.
+
+\begin{tabularx}{\linewidth}{@{}p{1.3cm}Yp{4.6cm}@{}}
+\toprule Device & Event / quantity & Denominator\\\midrule
+K3 & Pump bolus entry error & per pump bolus\\
+K3 & Duplicate remote bolus & per remote-bolus opportunity\\
+K3 & Fill Tubing while connected & per set change\\
+K3 & Settings uploaded in wrong units & per settings upload\\
+K3 & Sensor false-high (drives automatic corrections) & per user-year\\
+K3 & Pump mechanical or firmware over-delivery & per user-year (separate mechanism)\\
+K3 & \Pc{alert not acted upon}{alert demand} & per alert demand\\
+K3 & Top event, severe hypoglycaemia & per user-year\\
+F200 & Wrong rate, or wrong unit/concentration context & per programming opportunity\\
+F200 & \Pc{check fails}{unsafe setting entered} & per programming opportunity\\
+F200 & Interruption occurs & per infusion\\
+F200 & \Pc{not detected or recovered}{interruption occurred} & per interruption event\\
+F200 & \Pc{harm}{unsafe setting reaches administration} & per such event\\
+PCA-500 & Concentration mismatch (initiating events) & per PCA initiation\\
+PCA-500 & \Pc{pre-start checks fail}{mismatch} & per mismatch\\
+PCA-500 & \Pc{respiratory depression not detected}{it occurs} & per occurrence\\
+PCA-500 & \Pc{respiratory arrest}{undetected overdose} & per undetected overdose\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Conversions.}
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}Y@{}}
+\toprule Quantity & Rule\\\midrule
+Per-opportunity to annual probability & $P(\geq1\text{ event})=1-(1-p)^n$, assuming independent opportunities and constant $p$.\\
+Approximation & $P\approx np$ only when $p$ is small and $np$ is also small.\\
+Expected annual event count & $np$. It is a count, not a probability. Example: expected annual harms $=12\,000\times P(\text{harm per user-year})$ (K3); expected annual events $\approx6\,000\times$ per-initiation probability (PCA-500).\\
+\bottomrule
+\end{tabularx}
+
+\section{Vague wording to avoid}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{4.2cm}Y@{}}
+\toprule Phrase & Problem & Rewrite\\\midrule
+``The event is rare.'' & Per what? & ``About 1 in 10\,000 programming opportunities.''\\
+``The probability is low.'' & No unit, no source & ``$1.5\times10^{-4}$ per pump bolus (brief K4 data).''\\
+``It happens occasionally.'' & Scale word, not a rate & Give the scale level \emph{and} the denominator.\\
+``Most users keep the default.'' & Unquantified & ``70\% keep the 25\,U default (dossier D8).''\\
+``Per use'' (undefined) & Differs by device & Name it: per bolus, set change, upload, programming opportunity, PCA initiation.\\
+\bottomrule
+\end{tabularx}
+
+\section{Cross-module questions}
+\begin{tabularx}{\linewidth}{@{}p{4.6cm}p{2.1cm}Y@{}}
+\toprule Question & Answer & Comment\\\midrule
+1. Does the severity scale fit all three patient groups? & Needs a small change & Level~2 says ``managed by the user or caregiver''. Proposed wording: ``Temporary injury or impairment that does not require professional medical intervention beyond routine care.'' Check that this keeps Level~2 apart from Level~3: any additional professional treatment is Level~3, even on a ward. Judge severity on the patient, including children aged 7--13.\\
+2. Can the probability scale represent each task's exposure? & Needs a change & Yes if each assessment names its denominator. State that the ``per use'' column means any named opportunity and the ``per user-year'' column annual estimates, and that thresholds are not transferred between denominators. Endpoint rule: $10^{-5}\le p<10^{-4}$ and $10^{-4}\le p<10^{-3}$, so each boundary value belongs to one level.\\
+3. What if evidence is insufficient? & Keep & Separate status ``Unknown / insufficient data''. Record the missing information, assumptions and actions to reduce uncertainty. Never treat unknown as low or acceptable.\\
+4. Are boundaries wide enough for interactions? & Yes & With the classifications above, every interaction in Section~3 is analysed, including those with external parties (phone OS, ADC, monitoring, pharmacy, hospital practice).\\
+\bottomrule
+\end{tabularx}
+
+\section{R1 recommendations for R0}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Adopt the three-way key (Inside / Interface / Outside), defined by inclusion, not by control.
+\item K3: application and portal included; phone hardware and OS as external interfaces.
+\item F200: separate pump service design (inside) from hospital practice (interface); keep the IT/network exclusion conditional.
+\item PCA-500: ADC, monitoring, pharmacy and policy as interfaces; barcode verification as a proposed safeguard.
+\item State the denominator, and the condition for conditional values, for every probability; use the opportunity definitions above.
+\item Use $1-(1-p)^n$ for annual probability; treat $np$ as an expected count.
+\item Probability endpoints: lower bound inclusive, upper bound exclusive.
+\item Add ``Unknown / insufficient data'' as a separate status.
+\item Severity Level~2 wording as proposed above, checked against Level~3.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,13 @@
+%% Task F4b Tree 1: Incorrect Programmed Delivery Setting Reaches Simulated Admin (Lead: R2 Rowida | Rev: R3 Ziad, R5 Menna)
+%% Exposure basis: per programming opportunity | Teaching dataset: U = A AND B, V = C AND D, T = U OR V, H|T = 0.10
+flowchart TD
+    T["T: Incorrect Programmed Setting Reaches Administration (/prog opp)"] --> OR_UV{{"OR"}}
+    OR_UV --> U["U: Wrong Numeric Rate Reaches Start"]
+    OR_UV --> V["V: Wrong Unit/Conc Context Reaches Start"]
+    U --> AND_U{{"AND"}}
+    AND_U --> A(("A: Wrong numeric rate / decimal entered [0.020]"))
+    AND_U --> B(("B|A: Final check fails to intercept [0.25]"))
+    V --> AND_V{{"AND"}}
+    AND_V --> C(("C: Wrong unit or conc context selected [0.010]"))
+    AND_V --> D(("D|C: Context check fails to intercept [0.40]"))
+    %% TODO: Expand full >=6 basic events + safeguard-failure branches per F4b.1-F4b.3

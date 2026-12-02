@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FormaFlow F200 Baseline Prototype (SW 1.4 — Faithful to Doc 3)</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #e2e8f0; display: flex; justify-content: center; padding: 20px; }
+  .pump { background: #cbd5e1; border: 3px solid #475569; border-radius: 10px; width: 460px; padding: 16px; }
+  .screen { background: #0f172a; color: #f8fafc; height: 290px; border: 3px solid #1e293b; border-radius: 4px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ready-bar { background: #059669; color: #fff; text-align: center; font-weight: bold; padding: 6px; font-size: 18px; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .key { background: #64748b; color: #fff; border: none; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+</style>
+</head>
+<body>
+<!-- TODO (R5 Menna + Team): Build faithful SW 1.4 behavior per Document 3 (DO NOT silently fix baseline flaws!).
+     Must accurately model: green READY header when stopped/Demo, missing unit/conc on Rate & Start Review,
+     NEW CASE retaining Rate/Unit/Conc/AudioOff, unit switch NOT converting numeric rate, 20s silent timeout,
+     3s SILENCE persistent Audio Off, adjacent equal grey START/STOP keys, soft Continue on Library limit. -->
+<div class="pump">
+  <div class="screen">
+    <div class="ready-bar" id="hdr">READY (SW 1.4 Baseline)</div>
+    <div id="body" style="padding:10px;">
+      <div>Rate: <strong>10.0</strong> (Unit hidden in STATUS &gt; DETAILS)</div>
+      <div>VTBI: <strong>50.0 mL</strong></div>
+      <div>Infused: <strong>0.0 mL</strong></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; background:#1e293b; padding:5px; font-size:12px;">
+      <button onclick="alert('TODO: Implement MENU > PROGRAM / OPTIONS / STATUS / HISTORY')">MENU</button>
+      <span id="status-strip">|| &nbsp; Plug &nbsp; L &nbsp; Audio-On</span>
+    </div>
+  </div>
+  <div class="keys">
+    <button class="key" onclick="alert('TODO: Start Review screen (no unit/conc!)')">START</button>
+    <button class="key" onclick="alert('TODO: Stop infusion, retain values')">STOP</button>
+    <button class="key" onclick="alert('TODO: Short=120s; Hold 3s=Persistent Audio Off')">SILENCE</button>
+  </div>
+</div>
+</body>
+</html>

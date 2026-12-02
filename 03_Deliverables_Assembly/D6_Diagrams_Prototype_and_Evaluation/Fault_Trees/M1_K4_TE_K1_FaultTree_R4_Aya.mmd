@@ -1,0 +1,29 @@
+%% Task K4: TE-K1 Complete Fault Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna)
+%% Note: Use standard FTA export (draw.io / Visio / SVG) for final report submission so gate symbols match Appendix C!
+flowchart TD
+    TE["TE-K1: Severe Level 3 Hypoglycaemia (/user-yr) [P2=0.30]"] --> AND_TOP{{"AND"}}
+    AND_TOP --> OR_IG{{"OR: Unprevented Over-Delivery"}}
+    AND_TOP --> OR_H{{"OR: Hypoglycaemia Not Detected & Treated"}}
+
+    OR_IG --> AND_B1{{"AND: Bolus/Upload Branch"}}
+    AND_B1 --> OR_I124{{"OR"}}
+    OR_I124 --> I1(("I1: Pump bolus >=2x"))
+    OR_I124 --> I2(("I2: Duplicate remote bolus"))
+    OR_I124 --> I4(("I4: Wrong-unit portal upload"))
+    AND_B1 --> G1(("G1: 25 U cap fails [0.70]"))
+
+    OR_IG --> I3(("I3: Fill Tubing connected [No device limit G=1.0]"))
+    OR_IG --> AND_B3{{"AND: CGM Branch"}}
+    AND_B3 --> I5(("I5: CGM false-high >30m [4.0e-2/yr]"))
+    AND_B3 --> G2(("G2: Auto-corr cap fails [0.20]"))
+
+    OR_IG --> AND_B4{{"AND: HW/FW Branch"}}
+    AND_B4 --> I6(("I6: Mech/FW fault [5.0e-5/yr]"))
+    AND_B4 --> G3(("G3: Watchdog fails [0.01]"))
+
+    OR_H --> H1(("H1: No CGM low alert [0.06]"))
+    OR_H --> CCF1(("CCF1: Sync Alert Mute/Quiet [0.03]"))
+    OR_H --> AND_AL{{"AND: Redundant Alerts Missed"}}
+    AND_AL --> H2(("H2: Pump alert missed [0.12]"))
+    AND_AL --> H3(("H3: Phone alert missed [0.10]"))
+    OR_H --> H4(("H4: Alert perceived, untreated [0.08]"))

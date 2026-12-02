@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---- packages ----
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{xltabular}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{helvet}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---- colours ----
+\definecolor{headerblue}{RGB}{31,56,100}
+\definecolor{rowblue}{RGB}{189,215,238}
+\definecolor{lightgray}{RGB}{242,242,242}
+\definecolor{accentblue}{RGB}{46,116,181}
+\definecolor{warnyellow}{RGB}{255,230,153}
+\definecolor{warnred}{RGB}{255,199,206}
+
+% ---- section formatting ----
+\titleformat{\section}{\large\bfseries\color{headerblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{accentblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\hypersetup{colorlinks=true,linkcolor=accentblue,urlcolor=accentblue,pdftitle={R5 R0 FMEA Review},pdfauthor={R5 Use-Related FMEA Analyst}}
+
+% ---- table helpers ----
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\hdr}[1]{\cellcolor{rowblue}\textbf{#1}}
+\setlength{\extrarowheight}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+
+\begin{document}
+
+% ===== TITLE =====
+\begin{center}
+{\LARGE\bfseries\color{headerblue} R5\_R0\_FMEA\_Review}\\[5pt]
+{\large HFE Team Project 1 --- R0 Risk Management Plan: FMEA/URRA scales, RPN and severity override}\\[2pt]
+{\normalsize Role: R5 Use-Related FMEA Analyst \quad$\cdot$\quad For R3 to merge into R0 v0.2}
+\end{center}
+\vspace{-2pt}
+\noindent\rule{\linewidth}{1.2pt}
+
+\smallskip
+\noindent All examples in this file are imaginary and use devices other than the K3, F200 and PCA-500. \textbf{No real project hazard is scored here.}
+
+% ===== SECTION 1: PASTE-READY =====
+\section{Summary for R0 section 6 (ready to paste)}
+
+\noindent\fcolorbox{accentblue}{lightgray}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\small
+\begin{itemize}[noitemsep,topsep=3pt,leftmargin=1.2em]
+  \item \textbf{Scales.} S, O and D are each scored 1--10 (full definitions in Sections~\ref{sec:S}--\ref{sec:D}). S maps to the R0 levels: 1--2 Negligible, 3--4 Minor, 5--8 Serious, 9 Critical, 10 Catastrophic.
+  \item \textbf{S} is the worst plausible harm. A control that only lowers probability or improves detection does \emph{not} lower S.
+  \item \textbf{O} is an ordinal rank of how often the failure is expected, not a probability. Every O score states its evidence (tested / reported / similar device / judgment).
+  \item \textbf{D} scores what the \emph{current} design does to detect the failure before harm. Higher D = poorer detection. D$'$ is labelled PROJECTED until verified.
+  \item \textbf{RPN} $=S\times O\times D$ only ranks rows. A low RPN never makes a serious unresolved risk acceptable, and a lower D does not prove a lower harm probability.
+  \item \textbf{Severity override.} Every row with $S\ge 9$ needs at least one design-level control (inherent safety by design, or a protective measure built into the device) whatever O, D or RPN. Warnings, labels and training alone do not count.
+  \item \textbf{FMEA versus FTA.} O is an ordinal rank; fault-tree values are real probabilities with an exposure basis. O\,=\,5 is not a 5\% chance. Never convert, multiply or add O and P. Each FMEA row names its linked FTA event ID.
+\end{itemize}}}
+
+% ===== SECTION 2: SEVERITY =====
+\section{10-point Severity scale (S)}
+\label{sec:S}
+
+S describes the \emph{worst plausible harm} to the patient if the hazardous situation leads to harm. It is set from the harm endpoint of the hazard chain and is \textbf{not} reduced because a control makes harm less likely. S can only change if the harm endpoint itself changes (for example, a redesign removes a whole pathway), so S$'$\,=\,S unless that happens.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1.1cm} L{2.3cm} X}
+\toprule
+\hdr{Score} & \hdr{R0 level} & \hdr{Definition} \\
+\midrule
+\endhead
+1 & Negligible & No perceptible effect on the patient, or momentary discomfort that passes without any action. \\
+\rowcolor{lightgray}
+2 & Negligible & Transient, self-limiting symptom (e.g., mild infusion-site irritation) that needs no action and leaves no trace. \\
+3 & Minor & Short, mild problem that the user or caregiver only has to notice and correct (e.g., a late or interrupted dose restored with no symptoms). \\
+\rowcolor{lightgray}
+4 & Minor & Temporary problem that the user or caregiver treats with a simple action and no professional help (e.g., oral glucose for mild hypoglycaemia below 70\,mg/dL). \\
+5 & Serious & Needs professional assessment or treatment but the patient goes home the same day; full recovery expected (e.g., emergency visit for IV glucose). \\
+\rowcolor{lightgray}
+6 & Serious & Urgent treatment with extended observation, or a longer stay for a patient already in hospital; full recovery expected (e.g., extra IV treatment after a delayed diagnosis). \\
+7 & Serious & Unplanned hospital admission for a complication; full recovery expected (e.g., diabetic ketoacidosis treated with IV insulin and fluids; opioid over-sedation reversed with naloxone and monitored). \\
+\rowcolor{lightgray}
+8 & Serious & Intensive care or a major intervention; recovery is slow or not certain, but no permanent impairment is expected (e.g., severe ketoacidosis in intensive care). \\
+\rowcolor{warnyellow}
+9 & \textbf{Critical} & \textbf{Life-threatening} injury, or \textbf{permanent impairment} (e.g., hypoxic brain injury, permanent organ damage, disabling fracture). \\
+\rowcolor{warnyellow}
+10 & \textbf{Catastrophic} & The patient \textbf{dies}, or suffers a permanent, completely disabling injury. \\
+\bottomrule
+\end{xltabular}}
+
+% ===== SECTION 3: OCCURRENCE =====
+\section{10-point Occurrence scale (O)}
+\label{sec:O}
+
+O is an \textbf{ordinal rank} of how often this use error or technical failure is expected in real use. It is \textbf{not} a measured probability, and O does not replace the fault-tree probability (Section~\ref{sec:fmea_fta}). Every O score must name its evidence using one of these four tags; a score without a tag is not accepted:
+
+\smallskip
+\noindent\textbf{T} = tested (formative usability or bench test) \quad
+\textbf{R} = reported (complaints, dossier D7, MAUDE, recalls) \quad
+\textbf{SD} = similar device (literature, comparable device) \quad
+\textbf{J} = judgment (team or expert, written as ``assumption'').
+
+\smallskip
+\noindent MAUDE and complaint reports show \emph{what} can go wrong, not \emph{how often}; do not turn report counts into an O score by counting alone.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1cm} L{2.2cm} X L{3.6cm}}
+\toprule
+\hdr{Score} & \hdr{Label} & \hdr{Definition} & \hdr{Minimum evidence} \\
+\midrule
+\endhead
+1 & Almost impossible & The design makes the error physically impossible, or several independent failures must happen together; never seen on this or a comparable device. & J, backed by design or IFU analysis (T if tested) \\
+\rowcolor{lightgray}
+2 & Very rare & No known case on comparable devices; at least two independent safeguards must both fail. & SD or J; state what was searched \\
+3 & Rare & Reported only under specific, unusual conditions; most users never meet it. & R or SD: isolated reports \\
+\rowcolor{lightgray}
+4 & Unlikely & Seen occasionally on comparable devices or in the literature; at least one safeguard must fail. & R or SD: a small number of reports \\
+5 & Occasional & Expected in a small share of uses; existing safeguards are easily defeated. & T or R: usability data (D5), complaint data (D7), or several consistent reports \\
+\rowcolor{lightgray}
+6 & Moderate & A significant minority of users meet it; the design makes the error easy and safeguards are weak. & T or R with a consistent mechanism \\
+7 & Frequent & Most users are likely to commit it at least once over the device life. & T: repeated across participants \\
+\rowcolor{lightgray}
+8 & High & Occurs in most executions of this task step unless a strong safeguard is present. & T: formative study with a majority error rate \\
+9 & Very high & The design almost guarantees it; a first-time user predictably commits it without special training. & J plus principle audit showing a violation with no compensating design \\
+\rowcolor{lightgray}
+10 & Almost certain & Essentially inevitable; the design invites or requires the wrong action. & IFU or dossier analysis shows no barrier; several principle violations \\
+\bottomrule
+\end{xltabular}}
+
+% ===== SECTION 4: DETECTION =====
+\section{10-point Detection scale (D)}
+\label{sec:D}
+
+D scores how well the \textbf{current design} detects the failure \textbf{before patient harm}. \textbf{A higher D means poorer detection.} Proposed controls do not change the initial D. After a control is verified, the revised score goes in D$'$ and is labelled PROJECTED until then.
+
+D does \textbf{not} measure the probability of harm. Even a clear alert (D\,=\,3) can be ignored or misread, so P\textsubscript{2} (probability of harm given the hazardous situation) is estimated separately in the fault tree.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1.1cm} L{2.6cm} X}
+\toprule
+\hdr{Score} & \hdr{Label} & \hdr{Definition} \\
+\midrule
+\endhead
+1 & Certain & The design physically prevents the error, or a non-overridable automatic interlock stops the harmful action. \\
+\rowcolor{lightgray}
+2 & Almost certain & An automatic alert or hard stop fires at once and cannot be dismissed without fixing the cause. \\
+3 & Very likely & A mandatory confirmation step or a prominent automatic alert exists; a careful user almost always notices and corrects the error. \\
+\rowcolor{lightgray}
+4 & Likely & A clear automatic alert exists but can be dismissed with one action; a motivated user will normally act. \\
+5 & Possible & A cue exists (small indicator, IFU warning) but it is not salient and is easily missed in routine or hurried use. \\
+\rowcolor{lightgray}
+6 & Doubtful & Detection depends on the user checking a secondary screen or status indicator that is not on the main display. \\
+7 & Unlikely & The device gives no prompt; detection relies on the user's vigilance (recalling a non-obvious rule, doing mental arithmetic, cross-checking sources). \\
+\rowcolor{lightgray}
+8 & Very unlikely & No automatic cue; detection relies on another person, a later clinical check or an audit. \\
+9 & Extremely unlikely & Detectable only after harm starts to show clinically; no earlier feedback. \\
+\rowcolor{warnred}
+10 & None & There is \textbf{no mechanism} by which the user, the device or any other safeguard can detect the failure before harm. \\
+\bottomrule
+\end{xltabular}}
+
+% ===== SECTION 5: BOTH FAILURE TYPES =====
+\section{The scales work for both kinds of failure}
+
+The same S, O and D definitions are used for a \textbf{use error} (a person does the wrong thing) and a \textbf{technical failure} (a part fails). Scenario~C (Section~\ref{sec:scen}) is a use error; Scenarios~A and~B are technical failures. Each is scored below with the scales above.
+
+% ===== SECTION 6: RPN =====
+\section{RPN: what it is and what it cannot do}
+
+\[
+\text{RPN} = S \times O \times D \qquad (\text{range } 1\text{--}1000)
+\]
+
+\textbf{RPN is a prioritisation index only.} It tells the team which rows to work on first within one risk file. It cannot do the following:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item \textbf{Hide a serious risk.} A low RPN never makes a serious unresolved risk acceptable. For example, S\,=\,10, O\,=\,1, D\,=\,1 gives RPN\,=\,10, the same as S\,=\,2, O\,=\,5, D\,=\,1. Any row with $S\ge 9$ still needs a design-level control (Section~\ref{sec:override}).
+  \item \textbf{Prove less harm.} A lower D (better detection) does not prove a lower harm probability; P\textsubscript{2} is a separate quantity from the fault tree.
+  \item \textbf{Count unverified controls.} Revised scores (S$'$, O$'$, D$'$, RPN$'$) stay labelled PROJECTED until a formative test or engineering check verifies the control.
+\end{itemize}
+
+% ===== SECTION 7: FMEA vs FTA =====
+\section{FMEA occurrence versus fault-tree probability}
+\label{sec:fmea_fta}
+
+The FMEA occurrence score (O) and the fault-tree probability (P\textsubscript{1}: probability that the hazardous situation occurs) are \textbf{different kinds of numbers}. They must never be substituted for each other, multiplied together or added.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{L{2.6cm} X X}
+\toprule
+\hdr{Property} & \hdr{FMEA occurrence (O)} & \hdr{Fault-tree probability (P\textsubscript{1})} \\
+\midrule
+\endhead
+Type & Ordinal rank, integer 1--10 & Real probability (0--1) or rate \\
+\rowcolor{lightgray}
+Meaning & How often this failure mode is expected, compared with other FMEA rows & Estimated likelihood of a basic event on a stated exposure basis \\
+Arithmetic & Ranking only. O\,=\,5 is \textbf{not} 5\%, and not 50\%. & Combined with AND/OR gates using probability algebra; has units and an exposure basis \\
+\rowcolor{lightgray}
+Basis & Judgment, usability evidence or dossier data, expressed as a rank with an evidence tag & Dossier D7/D8, brief data tables (Team Guide Part 6.2) or stated assumptions; labelled given / reported / assumed / unknown \\
+Cannot be used as & A fault-tree input; O\,=\,3 is not ``Remote'' on the R0 probability scale & An O rank; the O scale has no units or denominator \\
+\rowcolor{lightgray}
+Cross-link & Each FMEA row names its fault-tree basic-event ID (K4, F4b or PCA-4) in the ``Linked FTA event'' column & Each basic event names the FMEA row it matches \\
+\bottomrule
+\end{xltabular}}
+
+\smallskip
+\textbf{Practical rule.} Do not write ``O\,=\,5 corresponds to P\,=\,0.05''. Write instead: ``O\,=\,5 (Occasional); the linked fault-tree event has P\textsubscript{1}\,=\,X (source / assumption).'' If the two point in different directions, record the inconsistency rather than adjusting one to fit the other.
+
+% ===== SECTION 8: OVERRIDE =====
+\section{Severity override rule}
+\label{sec:override}
+
+\noindent\colorbox{warnyellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Recommended threshold: $S\ge 9$ (Critical or Catastrophic).}}}
+
+\smallskip
+\textbf{Rule.} Every FMEA/URRA row with $S\ge 9$ needs at least one \emph{design-level control}, whatever O, D or RPN are. Training, labelling and instructions for use alone are \textbf{not} enough as the only control.
+
+\textbf{Design-level control} means a control that acts on the device or system itself, so the hazardous situation cannot arise or is blocked before harm:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item \textbf{Inherent safety by design} (ISO 14971 level 1): remove the hazard at source, e.g., remove a confusing dual-function key, lock out a dangerous mode.
+  \item \textbf{Protective measure} (level 2): a built-in interlock, independent check or guard that works without relying on the user's vigilance, e.g., a hard maximum-dose limit, auto-stop on timeout, a forced second confirmation.
+\end{itemize}
+\textbf{Does not count:} an IFU warning (level 3), more training, a label on the device, or any measure that relies only on the user remembering to act.
+
+\Needspace{14\baselineskip}
+\subsection*{Test on 5 imaginary rows}
+
+\noindent
+{\small\begin{xltabular}{\linewidth}{L{0.9cm} L{2.8cm} C{0.5cm} C{0.5cm} C{0.5cm} C{0.9cm} L{1.7cm} X}
+\toprule
+\hdr{Row} & \hdr{Failure mode} & \hdr{S} & \hdr{O} & \hdr{D} & \hdr{RPN} & \hdr{Override?} & \hdr{Result} \\
+\midrule
+\endhead
+T-01 & Use error: BP cuff over thick clothing, falsely high reading & 4 & 6 & 7 & 168 & No & Normal RPN prioritisation. \\
+\rowcolor{lightgray}
+T-02 & Technical: thermometer battery dies mid-measurement, no reading & 2 & 4 & 3 & 24 & No & Low priority; routine improvement cycle. \\
+T-03 & Use error: patient-lift hook not fully seated, patient dropped & 9 & 3 & 8 & 216 & \cellcolor{warnyellow}\textbf{Yes} & An IFU warning alone fails the rule. Needs e.g. a mechanical lock that blocks load release unless the hook is seated (inherent safety). \\
+\rowcolor{lightgray}
+T-04 & Use error: 10$\times$ concentration entered into an imaginary IV pump & 10 & 2 & 5 & 100 & \cellcolor{warnyellow}\textbf{Yes} & Needs e.g. forced independent re-entry of concentration, start blocked if entries differ (protective measure). \\
+T-05 & Technical: SpO\textsubscript{2} probe falls off in transport, alarm not noticed & 7 & 5 & 6 & 210 & No & No mandatory control; high RPN ranks it for early attention. \\
+\bottomrule
+\end{xltabular}}
+
+\smallskip
+\textit{Conclusion.} The threshold is clear on all five rows. T-04 has a lower RPN (100) than T-01 (168), yet it is the row with a mandatory design-level control: this is exactly why RPN cannot set the priority for severe harm. R5 recommends $S\ge 9$ for R0.
+
+% ===== SECTION 9: SCENARIOS =====
+\section{Three imaginary scenarios for the team scoring test}
+\label{sec:scen}
+
+R3 asks all six members to score S, O and D for each scenario independently and then compares. If two members differ by more than 2 points on any scale, tighten that scale's definition before R0 is finalised. R5's scores are references, \textbf{not correct answers}; their purpose is to expose different readings of the scales.
+
+\Needspace{22\baselineskip}
+\subsection*{Scenario A --- Clinical thermometer (technical failure)}
+\textbf{Context.} A nurse takes an oral temperature of a post-operative inpatient. The thermometer has a low-battery symbol, but it is dim and in the lower-left corner. With a nearly flat battery it under-reads: it shows 37.1\,$^{\circ}$C when the true value is 38.9\,$^{\circ}$C (early infection). The nurse records 37.1\,$^{\circ}$C; no other check is planned for 4 hours.
+
+\textbf{Failure chain.} Low battery $\to$ under-read $\to$ falsely normal temperature recorded $\to$ early infection missed $\to$ delayed treatment.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1.2cm} C{1.2cm} X}
+\toprule
+\hdr{Scale} & \hdr{Score} & \hdr{Rationale} \\
+\midrule
+\endhead
+S & 6 & Delayed treatment means extra IV treatment and a longer stay for a patient already in hospital; full recovery expected (S6). \\
+\rowcolor{lightgray}
+O & 5 & Assumed (J): low-battery under-reads happen in a small share of uses (O5: Occasional). \\
+D & 5 & A cue exists (the dim battery symbol) but it is not salient and is easily missed under time pressure (D5: Possible). \\
+\rowcolor{lightgray}
+RPN & 150 & $6\times5\times5$. Override: no ($S<9$). Design-level control recommended, not mandatory. \\
+\bottomrule
+\end{xltabular}}
+
+\Needspace{22\baselineskip}
+\subsection*{Scenario B --- Manual blood-pressure monitor (technical failure)}
+\textbf{Context.} A nursing student uses a manual sphygmomanometer whose rubber bulb has a slow leak. The cuff deflates too fast, so the student records 142/88\,mmHg. The true pressure was 190/120\,mmHg. The patient is discharged without urgent evaluation.
+
+\textbf{Failure chain.} Leaking bulb $\to$ cuff pressure not held $\to$ under-read $\to$ severe hypertension not identified $\to$ discharge without treatment.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1.2cm} C{1.2cm} X}
+\toprule
+\hdr{Scale} & \hdr{Score} & \hdr{Rationale} \\
+\midrule
+\endhead
+S & 9 & Untreated severe hypertension can cause a stroke after discharge, with permanent neurological impairment (S9: Critical). \\
+\rowcolor{lightgray}
+O & 4 & Assumed (J): leaking bulbs are seen occasionally on old or poorly maintained equipment; at least one safeguard (the user noticing the leak) must fail (O4: Unlikely). \\
+D & 8 & The reading looks normal; there is no automatic cue. Detection needs another clinician to doubt the value (D8: Very unlikely). \\
+\rowcolor{warnyellow}
+RPN & 288 & $9\times4\times8$. \textbf{Override: yes} ($S\ge9$). Design-level control required, e.g., a built-in leak check that blocks the reading with an error when pressure will not hold (protective measure). \\
+\bottomrule
+\end{xltabular}}
+
+\Needspace{22\baselineskip}
+\subsection*{Scenario C --- Bed-rail alarm (use error)}
+\textbf{Context.} An elderly rehabilitation patient has a pressure-sensitive bed-rail alarm. Its mute function stays off until the nurse re-arms it. A nurse mutes it for a care procedure, forgets to re-arm it and leaves. Within the hour the patient tries to leave the bed, no alarm sounds, and the patient falls and fractures a hip.
+
+\textbf{Failure chain.} Alarm muted and not re-armed $\to$ alarm inactive while unsupervised $\to$ fall not detected $\to$ hip fracture.
+
+\smallskip
+{\small\begin{xltabular}{\linewidth}{C{1.2cm} C{1.2cm} X}
+\toprule
+\hdr{Scale} & \hdr{Score} & \hdr{Rationale} \\
+\midrule
+\endhead
+S & 9 & Hip fracture needing surgery in an elderly patient; permanent loss of mobility is a plausible outcome (S9: Critical). \\
+\rowcolor{lightgray}
+O & 5 & Assumed (J): forgetting to re-arm a muted alarm occurs in a small share of mute events; nothing in the design prevents it (O5: Occasional). \\
+D & 8 & No visual or audible reminder that the alarm is off; detection relies on the nurse remembering or another person noticing (D8: Very unlikely). \\
+\rowcolor{warnyellow}
+RPN & 360 & $9\times5\times8$. \textbf{Override: yes} ($S\ge9$). Design-level control required, e.g., automatic re-arm after a fixed mute period (protective measure). \\
+\bottomrule
+\end{xltabular}}
+
+\end{document}

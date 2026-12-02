@@ -1,0 +1,13 @@
+%% Task K4.6: TE-K2 Qualitative DKA Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna)
+%% Required 6 causes: occlusion, cannula dislodgement, empty reservoir, battery depletion, Auto Mode exit->unsuitable Manual basal, heat-degraded insulin
+flowchart TD
+    TE["TE-K2: Diabetic Ketoacidosis from Undetected Insulin Interruption (Qualitative)"] --> AND_DKA{{"AND"}}
+    AND_DKA --> OR_INT{{"OR: Loss/Inadequacy of Insulin Delivery"}}
+    AND_DKA --> OR_DET{{"OR: Interruption Not Detected & Corrected Before Ketosis"}}
+    OR_INT --> E_OCC(("Occlusion"))
+    OR_INT --> E_DIS(("Cannula Dislodgement"))
+    OR_INT --> E_EMP(("Empty Reservoir"))
+    OR_INT --> E_BAT(("Battery Depletion"))
+    OR_INT --> E_MAN(("Auto Mode Exit -> Unsuitable Manual Basal"))
+    OR_INT --> E_HEAT(("Heat-Degraded Insulin"))
+    %% TODO: Expand detection/ketone-check safeguard failure branch (OR/AND)

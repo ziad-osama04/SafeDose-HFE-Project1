@@ -1,0 +1,1 @@
+﻿Scenario,P(PA) Initiating OR,PB1 (2nd Check),PB2 (Barcode),PB3 (Mass Limit),P(PB) AND Gate,P(PC) Exact OR,P2 (Resp Arrest|OD),P(TE-PCA) / Init,Expected Events / Yr,Assumptions & Hierarchy

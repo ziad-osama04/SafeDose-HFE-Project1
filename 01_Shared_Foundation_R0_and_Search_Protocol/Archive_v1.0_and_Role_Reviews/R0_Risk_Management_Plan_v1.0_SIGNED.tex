@@ -1,0 +1,473 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================
+%  R0 RISK MANAGEMENT PLAN — v1.0 SIGNED
+%  Consolidated by R3 (Hazard Analyst & R0 Coordinator)
+%  HFE Team Project 1
+% ============================================================
+
+% ---------- packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.6cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours ----------
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{teal}{HTML}{16808D}
+\definecolor{accept}{HTML}{C6E0B4}
+\definecolor{reduce}{HTML}{FFE699}
+\definecolor{unacc}{HTML}{F4B183}
+\definecolor{headgray}{HTML}{D9D9D9}
+\definecolor{rowgrey}{HTML}{F3F6FA}
+\definecolor{warnyellow}{HTML}{FFE699}
+
+% ---------- layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
+
+% ---------- section headings ----------
+\titleformat{\section}{\normalsize\bfseries\color{navy}}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\small\bfseries\color{navy}}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+% ---------- header / footer ----------
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{navy}\textbf{HFE Team Project 1} \textbar{} R0 Risk Management Plan v1.0 SIGNED}
+\fancyhead[R]{\scriptsize\color{navy}Consolidated by R3}
+\fancyfoot[C]{\scriptsize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- matrix cell shortcuts ----------
+\newcommand{\A}{\cellcolor{accept}\scriptsize Acceptable}
+\newcommand{\As}{\cellcolor{accept}\scriptsize Acceptable*}
+\newcommand{\F}{\cellcolor{reduce}\scriptsize Further reduction}
+\newcommand{\U}{\cellcolor{unacc}\scriptsize Unacceptable}
+
+\begin{document}
+
+% ============================================================
+%  TITLE BLOCK
+% ============================================================
+\begin{center}
+{\Large\bfseries\color{navy} R0 --- RISK MANAGEMENT PLAN}\\[3pt]
+{\normalsize HFE Team Project 1 \quad\textperiodcentered\quad v1.0 SIGNED}\\[2pt]
+{\small Devices: KestrelDose K3 \quad\textperiodcentered\quad FormaFlow F200 \quad\textperiodcentered\quad Northgate PCA-500}\\[2pt]
+{\small Consolidated by R3 --- Hazard Analyst and R0 Coordinator}
+\end{center}
+\vspace{-4pt}
+\noindent\rule{\linewidth}{1pt}
+
+% ============================================================
+%  SECTION 1 — PURPOSE AND SCOPE
+% ============================================================
+\section{Purpose and scope}
+
+This document establishes the shared risk-assessment rules for all three medical devices analysed in HFE Team Project~1. It defines the severity and probability scales, the risk matrix and acceptance policy, the FMEA/URRA scoring scales (S, O, D) with their severity override, the roles and governance rules, and the evidence and verification framework.
+
+\textbf{Scope.} The assessment covers the intended use and the documented configuration of the KestrelDose K3 (insulin pump system), the FormaFlow F200 (adult ward infusion pump, software 1.4), and the Northgate PCA-500 (hospital PCA pump). Device boundaries are defined in the annexes. External hospital or home workflows are analysed where they affect safe use.
+
+\textbf{Rule.} No risk is scored in any module until all six members have approved and signed this document.
+
+% ============================================================
+%  SECTION 2 — DEVICE BOUNDARIES (summary; detail in Annexes)
+% ============================================================
+\section{Device boundaries}
+\label{sec:boundaries}
+
+Each component or interface is classified using a three-way key:
+
+\begin{itemize}
+  \item \textbf{Inside (In):} included in the system being assessed.
+  \item \textbf{Interface (If):} external to the defined system, but its interaction with the system is analysed.
+  \item \textbf{Outside (Out):} excluded from the assessment, with a stated reason.
+\end{itemize}
+
+Inclusion in the analysis does not imply ownership or control by the manufacturer. A change to the intended user, environment, software or connected equipment triggers a boundary review. Interfaces between inside parts are themselves inside.
+
+Detailed boundary tables for each device are in Annex~A (K3), Annex~B (F200) and Annex~C (PCA-500). Undocumented interfaces are not assumed to exist.
+
+% ============================================================
+%  SECTION 3 — SEVERITY SCALE
+% ============================================================
+\section{Severity scale}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}C{0.8cm}L{2cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Level} & \textbf{Name} & \textbf{Definition}\\
+\midrule
+1 & Negligible & No effect on the patient, or momentary discomfort that passes without any action.\\
+2 & Minor & Temporary injury or impairment that does not require professional medical intervention beyond routine care. Managed by the user or caregiver.\\
+3 & Serious & Requires professional assessment or treatment; may require hospitalisation. Full recovery is expected.\\
+4 & Critical & Life-threatening injury or permanent impairment.\\
+5 & Catastrophic & Death, or permanent completely disabling injury.\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+\textbf{Note.} Severity is judged on the patient, including children aged 7--13 (K3). Level~2 is kept apart from Level~3: any additional professional treatment places the harm at Level~3, even on a ward.
+
+% ============================================================
+%  SECTION 4 — PROBABILITY SCALE, EXPOSURE BASIS, UNKNOWN
+% ============================================================
+\section{Probability scale, exposure basis, and ``Unknown / insufficient data''}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}C{0.8cm}L{1.8cm}L{3.5cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Level} & \textbf{Name} & \textbf{Per named opportunity} & \textbf{Per user-year}\\
+\midrule
+1 & Improbable    & $p < 10^{-5}$                      & $< 10^{-5}$\\
+2 & Remote        & $10^{-5} \le p < 10^{-4}$          & $10^{-5} \le p < 10^{-4}$\\
+3 & Occasional    & $10^{-4} \le p < 10^{-3}$          & $10^{-4} \le p < 10^{-3}$\\
+4 & Probable      & $10^{-3} \le p < 10^{-2}$          & $10^{-3} \le p < 10^{-2}$\\
+5 & Frequent      & $p \ge 10^{-2}$                    & $p \ge 10^{-2}$\\
+\midrule
+\rowcolor{warnyellow!30} -- & Unknown       & \multicolumn{2}{l}{Insufficient data. Record the missing information, assumptions and actions. Never treat as low or acceptable.}\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+\textbf{Endpoint rule.} Lower bound inclusive, upper bound exclusive ($10^{-5} \le p < 10^{-4}$ is Level~2; $10^{-4} \le p < 10^{-3}$ is Level~3).
+
+\textbf{Exposure basis.} Every probability names its denominator and, if conditional, its condition. The ``per use'' column applies to any named opportunity; the ``per user-year'' column to annual estimates. The two columns are not interchangeable.
+
+\textbf{Definitions of opportunity.}
+\begin{itemize}
+  \item \emph{Programming opportunity (F200):} one complete instance in which a clinician enters or modifies infusion parameters.
+  \item \emph{Remote-bolus opportunity (K3):} one complete remote-bolus task for one intended dose, including a retry after ``Delivery not confirmed''.
+  \item \emph{PCA initiation:} from order to start of the PCA infusion.
+\end{itemize}
+
+\textbf{Conversion rules.}
+\begin{enumerate}
+  \item Convert every event to the basis of the top event before combining in any gate.
+  \item Per-year probability: $P_{\text{year}} = 1-(1-p)^{n}$; approximate as $np$ only when $np$ is small.
+  \item $np$ is an expected count, not a probability.
+  \item $n$ (uses per year) must be recorded as an input with source and quality label.
+  \item Never treat per-initiation as per-year. Per-programming-opportunity is not per-infusion unless shown equal.
+\end{enumerate}
+
+\textbf{Devices and their exposure bases:}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{1.2cm}L{2.6cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Device} & \textbf{Event type} & \textbf{Denominator}\\
+\midrule
+K3 & Pump bolus entry error                             & per pump bolus\\
+K3 & Duplicate remote bolus                             & per remote-bolus opportunity\\
+K3 & Fill Tubing while connected                        & per set change\\
+K3 & Settings uploaded in wrong units                   & per settings upload\\
+K3 & Sensor false-high / firmware fault                 & per user-year\\
+K3 & Alert not acted upon                               & per alert demand\\
+K3 & Top event (severe hypoglycaemia)                   & per user-year\\
+\midrule
+F200 & Wrong rate or wrong unit/concentration            & per programming opportunity\\
+F200 & Interruption occurs                               & per infusion\\
+F200 & Not detected/recovered given interruption          & per interruption event\\
+\midrule
+PCA-500 & Concentration mismatch                          & per PCA initiation\\
+PCA-500 & Pre-start checks fail given mismatch             & per mismatch\\
+PCA-500 & Respiratory depression not detected              & per occurrence\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Events with no ``use'' denominator} (sensor fault, firmware fault, battery ageing): assign a time basis (per device-year) and convert to the top-event basis using the conversion rule above. If no conversion is possible, the event stays qualitative and is flagged.
+
+% ============================================================
+%  SECTION 5 — RISK MATRIX AND POLICY
+% ============================================================
+\section{Risk matrix and policy}
+\label{sec:matrix}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\scriptsize}L{2.3cm}|*{5}{>{\centering\arraybackslash}X|}@{}}
+\hline
+\rowcolor{headgray}
+\scriptsize\textbf{Severity $\downarrow$ / Prob.\ $\rightarrow$} & \scriptsize\textbf{1 Impr.} & \scriptsize\textbf{2 Remote} & \scriptsize\textbf{3 Occ.} & \scriptsize\textbf{4 Prob.} & \scriptsize\textbf{5 Freq.}\\
+\hline
+5 Catastrophic & \U & \U & \U & \U & \U\\
+\hline
+4 Critical     & \F & \F & \F & \U & \U\\
+\hline
+3 Serious      & \As & \F & \F & \F & \U\\
+\hline
+2 Minor        & \A & \A & \F & \F & \F\\
+\hline
+1 Negligible   & \A & \A & \A & \F & \F\\
+\hline
+\end{tabularx}}
+
+{\scriptsize *Serious + Improbable may only be accepted if evidence and controls are adequate and a residual-risk decision is documented.}
+
+\smallskip
+\textbf{Region definitions:}
+\begin{itemize}
+  \item \textbf{Acceptable:} lower-severity outcomes at sufficiently low probability; acceptance still requires adequate evidence, verified controls and a documented residual-risk decision.
+  \item \textbf{Further reduction required:} additional controls or a documented justification are needed before acceptance.
+  \item \textbf{Unacceptable:} catastrophic outcomes at every probability level and critical outcomes at Probable or Frequent; further risk reduction is required.
+\end{itemize}
+
+\textbf{Policy rules:}
+\begin{enumerate}
+  \item No catastrophic risk is ever acceptable, at any probability level.
+  \item Critical harm requires further reduction even if improbable.
+  \item Unknown probability is never automatically acceptable; it is flagged, investigated and needs a written decision.
+  \item Acceptance requires traceable evidence, verified controls, and a documented residual-risk decision.
+  \item A control that lowers probability but not severity: reassess probability, retain original severity.
+\end{enumerate}
+
+% ============================================================
+%  SECTION 6 — FMEA/URRA SCALES AND SEVERITY OVERRIDE
+% ============================================================
+\section{FMEA/URRA scales and severity override}
+
+\textbf{Scales.} Severity~(S), Occurrence~(O) and Detection~(D) are each scored 1--10.
+
+\begin{itemize}
+  \item \textbf{S} maps to the R0 severity levels: 1--2 Negligible, 3--4 Minor, 5--8 Serious, 9 Critical, 10 Catastrophic. S is the worst plausible harm. A control that only lowers probability or improves detection does \emph{not} lower S. $S' = S$ unless the harm endpoint itself changes.
+  \item \textbf{O} is an ordinal rank of how often the failure is expected, not a probability. Every O score states its evidence tag: \textbf{T}~(tested), \textbf{R}~(reported), \textbf{SD}~(similar device), \textbf{J}~(judgment). A score without a tag is not accepted.
+  \item \textbf{D} scores what the \emph{current} design does to detect the failure before harm. Higher~D = poorer detection. $D'$ is labelled \textsc{projected} until verified.
+\end{itemize}
+
+\textbf{RPN} $= S \times O \times D$ (range 1--1000) only ranks rows for prioritisation. A low RPN never makes a serious unresolved risk acceptable. A lower~D does not prove a lower harm probability. Revised scores ($S'$, $O'$, $D'$, $\text{RPN}'$) stay labelled \textsc{projected} until a formative test or engineering check verifies the control.
+
+\textbf{Severity override.} Every row with $S \ge 9$ needs at least one \emph{design-level control}, whatever O, D or RPN. A design-level control means inherent safety by design (remove the hazard) or a protective measure built into the device (interlock, hard limit, auto-stop). Warnings, labels and training alone do \textbf{not} count.
+
+\textbf{FMEA vs.\ FTA.} O is an ordinal rank; fault-tree values are real probabilities with an exposure basis. $O = 5$ is not a 5\% chance. Never convert, multiply or add O and P. Each FMEA row names its linked FTA event~ID.
+
+% ============================================================
+%  SECTION 7 — ROLES
+% ============================================================
+\section{Roles}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{1.2cm}L{3.8cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Role} & \textbf{Title} & \textbf{R0 Duty}\\
+\midrule
+R1 & Use and Context Analyst        & Boundaries (inside/interface/outside) and the exposure unit for each event type.\\
+R2 & Design Principles Analyst      & Risk matrix, unknown-probability rule, severity override.\\
+R3 & Hazard Analyst (\textbf{Coordinator})  & Writes R0 (v0.1 to v1.0), merges the five files, collects six approvals.\\
+R4 & Fault Tree Analyst             & Checks boundaries and probability rules work for fault trees; conversion and unknown-data rules.\\
+R5 & Use-Related FMEA Analyst       & 10-point S, O and D scales, RPN explanation, FMEA vs.\ FTA statement.\\
+R6 & Risk Control \& Risk-File Coord. & Governance: evidence rules, verification checks, review points, feedback, record-keeping.\\
+\bottomrule
+\end{tabularx}}
+
+Each member approves R0 personally. Silence is not approval.
+
+% ============================================================
+%  SECTION 8 — EVIDENCE, VERIFICATION, FEEDBACK
+% ============================================================
+\section{Evidence, verification and feedback}
+
+\subsection{Evidence rules}
+Every risk claim carries exactly one label:
+\begin{itemize}
+  \item \textbf{Documented behaviour (DOC):} supplied material (D1--D8, IFUs, X1--X12). Cite item and section.
+  \item \textbf{External evidence (EXT):} real MAUDE reports, recalls, guidance, literature. Shared register (IDs E01 onward) with URL, access date, report ID.
+  \item \textbf{Team assumption (ASM):} team judgement or simulated input. State value/range, reason and owner. Label simulated input as ``simulated, not representative clinical evidence''. Missing input = \emph{Unknown}, never zero, never acceptable.
+\end{itemize}
+\textbf{Conflict rule.} If two sources disagree, record both, state which one is used and why.
+
+\subsection{Verification checks}
+Each check is performed by someone other than the author, recorded in the traceability matrix or review log:
+\begin{enumerate}[label=(\alph*)]
+  \item A control is really in the design or prototype (find by C~ID; tick only if present and behaves as written).
+  \item Every requirement links to a hazard (trace back through FTA event to H~ID and E~ID).
+  \item A test matches the use problem (same user, same condition, acceptance criterion written before sessions).
+  \item The residual-risk decision follows R0 (check matrix region, override threshold, unknown-input rule, no acceptance on RPN alone).
+\end{enumerate}
+
+\subsection{Review points}
+R0 sign-off $\to$ one cross-review per task $\to$ two Module~2 design reviews (before prototype evaluation, after the change card) $\to$ short review at end of Modules~1 and~3 $\to$ weekly team log signed by all. Each review rotates a challenge role.
+
+\subsection{Feedback process (6 steps)}
+\begin{enumerate}
+  \item Receive new information (D7, MAUDE, complaints, test findings).
+  \item Record source and date; label evidence (DOC/EXT/ASM).
+  \item Existing or new hazard? Match to hazard register; duplicates count once.
+  \item Update hazard record if justified; history is never deleted. MAUDE counts never become probabilities.
+  \item Reassess controls and residual risk using R0 scales and matrix; revised values labelled \emph{projected}.
+  \item Record the change and reviewer; update traceability matrix; report in weekly log.
+\end{enumerate}
+
+\subsection{Record-keeping}
+\begin{enumerate}
+  \item File names: \texttt{Module\_TaskID\_Title\_vX.Y\_date}; role files keep their fixed name.
+  \item Version log: version, date, author, reviewer and R0 version used; changes added, never overwritten.
+  \item Signed copy: R0 v1.0 SIGNED saved as read-only PDF with editable copy. Later changes are dated revisions (v1.1\ldots).
+  \item Decisions dated: each decision logged with date, who agreed/dissented, reason and evidence ID.
+  \item One ID scheme: the brief's IDs (HC, E, H, R01, C, T, U, TE-, PA/PB/PC\ldots), same units and exposure basis everywhere.
+\end{enumerate}
+
+% ============================================================
+%  SECTION 9 — APPROVAL AND CHANGE LOG
+% ============================================================
+\section{Approval and change log}
+
+\subsection{Approval table}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{1cm}L{3.6cm}L{1.8cm}L{3cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Role} & \textbf{Name} & \textbf{Code} & \textbf{Approval} & \textbf{Date}\\
+\midrule
+R1 & Mohamed Badawy         & 91240644 & Approved & \\
+R2 & Rowida Mohamed Reda    & 91240303 & Approved & \\
+R3 & Ziad Osama Ismail      & 91240310 & Approved & \\
+R4 & Aya Emad Abdellatef    & 91240199 & Approved & \\
+R5 & Menna Atef             & 91240790 & Approved & \\
+R6 & Nada Mostafa           & 91240813 & Approved & \\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+Each member approved personally. Scoring is open as of the date above.
+
+\subsection{Change log}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{1.2cm}L{1.6cm}X@{}}
+\toprule
+\rowcolor{headgray}\textbf{Version} & \textbf{Date} & \textbf{Description}\\
+\midrule
+v0.1 & Day 0 & Skeleton with 9 sections and empty annexes; kickoff message posted (R3).\\
+v0.2 & Day 1 & Merged files from R1, R2, R4, R5, R6. Open decisions posted for team vote.\\
+v0.9 & Day 3 & All decisions resolved. Six required elements present. Posted for final reading.\\
+v1.0 & Day 4 & Six approvals collected. Signed, exported as PDF, set read-only. ``Scoring open'' posted.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{The signed R0 is never edited.} Later changes require a dated revision (v1.1\ldots) with signatures of all six members.
+
+% ============================================================
+%  ANNEX A — KestrelDose K3
+% ============================================================
+\newpage
+\section*{Annex A --- KestrelDose K3 boundary table}
+\addcontentsline{toc}{section}{Annex A --- KestrelDose K3}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}L{1.6cm}Xp{1.8cm}@{}}
+\toprule
+\rowcolor{headgray}\textbf{Component / interface} & \textbf{Status} & \textbf{Reason} & \textbf{Source}\\
+\midrule
+Pump & Inside & Delivers insulin; bolus entry and mode display. & IFU \S2, \S6\\
+Infusion set (tubing, cannula, reservoir) & Inside & Set change, priming, Fill Tubing are critical tasks. & IFU \S4\\
+KS10 sensor (CGM) & Inside & Drives low alerts and automatic corrections. & IFU \S5; D1\\
+Phone app (remote bolus, alerts) & Inside & Second place to deliver a bolus; second alert channel. & IFU \S6.4, \S8\\
+Smartphone hardware \& OS & Interface & External, but permissions, Bluetooth, Do-Not-Disturb and OS restrictions decide whether alerts and doses work. & IFU \S3.2, \S8.2\\
+Clinic portal (settings upload) & Inside & Takes part in configuration and settings transfer. & IFU \S9\\
+Caregiver Follow app, Training Mode & Inside & Part of the manufacturer's system; used with children 7--13. & IFU \S9\\
+Insulin and its storage (heat, travel) & Interface & Heat-damaged insulin is a named hazard; user controls storage. & IFU \S4, \S10, \S11\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+\textbf{K3 decision.} The smartphone \emph{application} and the clinic portal are included. Smartphone hardware and OS are \emph{external interfaces} whose behaviour is analysed, because permissions, Bluetooth, notification settings and OS restrictions can affect safe operation. Alert delivery (sound, vibration, notification) is inside, not only the alert logic.
+
+\textbf{FTA parts inside (K4):} Pump, infusion set, sensor, phone app, phone OS, clinic portal, alerts. Trees: TE-K1 (per user-year), TE-K2 (qualitative).
+
+% ============================================================
+%  ANNEX B — FormaFlow F200
+% ============================================================
+\newpage
+\section*{Annex B --- FormaFlow F200 boundary table}
+\addcontentsline{toc}{section}{Annex B --- FormaFlow F200}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}L{1.6cm}Xp{1.8cm}@{}}
+\toprule
+\rowcolor{headgray}\textbf{Component / interface} & \textbf{Status} & \textbf{Reason} & \textbf{Source}\\
+\midrule
+Pump, display, keys, SW 1.4 & Inside & Programming, start review and mode behaviour. & IFU \S3, \S6, \S7\\
+Administration set (F200 SET 01) \& approved accessories & Inside & Loading, door/clamp fit and compatibility affect delivery. & IFU \S2--\S4\\
+Look-alike or non-approved items & Interface & Not part of the pump system, but mistaken selection is analysed. & IFU \S2\\
+Basic and Library profiles, advisory limits & Inside & Decide whether limits exist at programming. & IFU \S6\\
+Alarm and audio functions & Inside & Silence and audio-off behaviour; interruption detection. & IFU \S8\\
+Battery, power, transport & Inside & Battery bars are an estimate, not guaranteed operating time. & IFU \S2, \S9\\
+Handover and History screens & Inside & Device state must be reported at shift change. & IFU \S9\\
+Cleaning/service design \& service interfaces & Inside & Required by the brief. & IFU \S10\\
+Hospital cleaning, servicing \& maintenance practice & Interface & Carried out by hospital staff; affects the device. & IFU \S10\\
+Orders and bag labels (units, concentration) & Interface & Source of programmed values; pump cannot check them. & Hospital case\\
+Ward workflow (interruption, shift change) & Interface & Context that defeats checks. & Brief \S7.1\\
+Hospital IT / network & Outside & No connection or network-dependent function described. \emph{Revisit if changed.} & IFU\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+\textbf{FTA parts inside (F4b):} Pump interface, unit and concentration selection, alarms, power, set, accessories and maintenance interfaces. Trees: programming-related top event (per programming opportunity), interruption-related top event (per interruption).
+
+% ============================================================
+%  ANNEX C — Northgate PCA-500
+% ============================================================
+\newpage
+\section*{Annex C --- Northgate PCA-500 boundary table}
+\addcontentsline{toc}{section}{Annex C --- Northgate PCA-500}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}L{1.6cm}Xp{1.8cm}@{}}
+\toprule
+\rowcolor{headgray}\textbf{Component / interface} & \textbf{Status} & \textbf{Reason} & \textbf{Source}\\
+\midrule
+PCA-500 pump (programming, ENTER key, review screen) & Inside & Where concentration and dose are entered and checked. & X5\\
+Loaded syringe and label & Inside & Concentration mismatch reaches the patient here. & X3, X5\\
+Drug library (defaults, limits; hospital-configured) & Inside & Pre-selected defaults and mass-based limits are device behaviour. & X7\\
+Patient handset & Inside & Part of the device. & X3, X5\\
+Barcode verification & Interface & Disabled hospital-wide; treated as a \emph{proposed} safeguard. & X7, X4\\
+Automated dispensing cabinet (ADC) & Interface & Stocking and operation controlled by hospital/pharmacy; both concentrations stocked together. & X3, X6\\
+Monitoring equipment (SpO$_2$, resp.\ rate, sedation checks) & Interface & Separate equipment that detects deterioration; Ward 7B has no central monitoring and low alarm volume. & X3, X9\\
+Pharmacy dispensing, labelling, shortage substitution & Interface & Supplies the syringe; shortage changed what was stocked. & X6\\
+Hospital PCA policy, training, visitor access & Interface & Sets checks and who may press the handset. & X9\\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+\textbf{FTA parts inside (PCA-4):} Pump, drug library, dispensing cabinet, labelling, barcode check, monitoring equipment. Tree: TE-PCA (per PCA initiation).
+
+\textbf{Detection path:} pump delivers opioid $\to$ patient $\to$ monitoring equipment detects or fails to detect $\to$ staff respond or fail to respond. No direct pump-to-monitor connection is documented.
+
+% ============================================================
+%  UNKNOWN-DATA RULES (referenced throughout)
+% ============================================================
+\vfill
+\noindent\rule{\linewidth}{0.4pt}
+{\small\textbf{Unknown-data rules (apply to all devices):}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Record the input as \emph{Unknown}.
+  \item Give a range with its source, or label it as an \emph{assumption}.
+  \item Use low, central and high values; do not use one invented number.
+  \item Never call a risk acceptable because an input is unknown.
+  \item List every unknown input in the risk file.
+\end{enumerate}}
+
+{\small\textbf{Input record format:} Event \textbar{} Exposure basis \textbar{} Value or range \textbar{} Source \textbar{} Quality (given / reported / assumed / unknown).}
+
+\end{document}
