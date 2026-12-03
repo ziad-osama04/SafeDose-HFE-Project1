@@ -1,20 +1,60 @@
 %% Task PCA-4: TE-PCA Reconstructed Fault Tree (Lead: R1 Mohamed Badawy | Reviewer: R3 Ziad)
-%% Exposure basis: per PCA initiation (6,000/yr at Westbrook) | P2 = 0.25
+%% Exposure basis: per PCA initiation (6,000/yr at Westbrook, Brief Sec. 10) | P2 = 0.25
+%% Standard symbols: Rectangles = Top/Intermediate Events; Hexagons = Logic Gates; Circles = Basic Events
 flowchart TD
-    TE["TE-PCA: Opioid Respiratory Arrest from Conc Mismatch (/initiation) [P2=0.25]"] --> AND_TOP{{"AND"}}
-    AND_TOP --> OR_PA{{"OR PA: Mismatch Initiating Events"}}
-    AND_TOP --> AND_PB{{"AND PB: Pre-Start Safeguards Fail"}}
-    AND_TOP --> OR_PC{{"OR PC: Resp Depression Undetected"}}
+    classDef top fill:#F4B183,stroke:#9C2B00,stroke-width:2px,color:#1A202C
+    classDef inter fill:#EBF8FF,stroke:#1F3A5F,stroke-width:1.5px,color:#1F3A5F
+    classDef gate fill:#FFE699,stroke:#B7791F,stroke-width:1.5px,color:#1A202C
+    classDef basic fill:#FFFFFF,stroke:#16808D,stroke-width:1.5px,color:#1A202C
+    classDef cond fill:#F7FAFC,stroke:#4A5568,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1A202C
 
-    OR_PA --> PA1(("PA1: Wrong syringe from ADC [8.0e-4]"))
-    OR_PA --> PA2(("PA2: Pre-highlighted 1 mg/mL accepted [1.0e-3]"))
-    OR_PA --> PA3(("PA3: Pharmacy dispenses/labels wrong [1.0e-4]"))
-    OR_PA --> PA4(("PA4: Drug-library conc wrong [1.0e-5]"))
+    HARM["TOP EVENT TE-PCA: Opioid-Induced Respiratory Arrest from Conc. Mismatch<br/>Baseline: 7.989e-5 / init (0.479 events/yr at 6,000/yr)"]:::top
+    AND_HARM{{"AND (Conditional Harm)"}}:::gate
+    P2_NODE["Conditional Event P2: Resp. Arrest Given Undetected 5x Overdose<br/>(incl. proxy-PCA at observed frequency) [P2 = 0.25]"]:::cond
+    OD_UN["Intermediate Event: Undetected 5x Overdose Delivered to Patient<br/>Baseline P = 3.196e-4 / init"]:::inter
+    AND_TOP{{"AND"}}:::gate
 
-    AND_PB --> PB1(("PB1: 2nd-nurse check fails [0.30]"))
-    AND_PB --> PB2(("PB2: Barcode absent/fails [1.0 base | 0.05 on]"))
-    AND_PB --> PB3(("PB3: Mass limits blind to conc [1.0]"))
+    OR_PA{{"OR (PA: 1.909e-3 / init)"}}:::gate
+    AND_PB{{"AND (PB: 0.30 / mismatch)"}}:::gate
+    OR_PC{{"OR (PC: Exact 0.558 / occ.)"}}:::gate
 
-    OR_PC --> PC1(("PC1: SpO2 masked by O2 [0.35]"))
-    OR_PC --> PC2(("PC2: Monitor alarm missed/artefact [0.20]"))
-    OR_PC --> PC3(("PC3: Scheduled RR/sedation check missed [0.15]"))
+    INT_PA["Intermediate: Concentration Mismatch Initiating Event (PA)"]:::inter
+    INT_PB["Intermediate: All Pre-Start Safeguards Fail (PB)"]:::inter
+    INT_PC["Intermediate: Resp. Depression Undetected Before Arrest (PC)"]:::inter
+
+    PA1(("PA1: Wrong syringe from ADC<br/>matrix drawer [8.0e-4 / init]")):::basic
+    PA2(("PA2: 5 mg/mL loaded; 1 mg/mL<br/>default accepted [1.0e-3 / init]")):::basic
+    PA3(("PA3: Pharmacy dispenses or<br/>labels wrong conc [1.0e-4 / init]")):::basic
+    PA4(("PA4: Drug-library conc<br/>entered wrong [1.0e-5 / init]")):::basic
+
+    PB1(("PB1: 2nd-nurse check fails<br/>settings-only, hidden label [0.30]")):::basic
+    PB2(("PB2: Barcode absent/fails<br/>[1.0 disabled; 0.05 if on]")):::basic
+    PB3(("PB3: Mass-based dose/4h limits<br/>blind to conc [1.0]")):::basic
+
+    PC1(("PC1: SpO2 masked by<br/>supplemental O2 [0.35]")):::basic
+    PC2(("PC2: Monitor alarm missed<br/>or dismissed as artefact [0.20]")):::basic
+    PC3(("PC3: Scheduled RR/sedation<br/>check missed [0.15]")):::basic
+
+    HARM --> AND_HARM
+    AND_HARM --> OD_UN
+    AND_HARM --> P2_NODE
+    OD_UN --> AND_TOP
+    AND_TOP --> INT_PA
+    AND_TOP --> INT_PB
+    AND_TOP --> INT_PC
+
+    INT_PA --> OR_PA
+    OR_PA --> PA1
+    OR_PA --> PA2
+    OR_PA --> PA3
+    OR_PA --> PA4
+
+    INT_PB --> AND_PB
+    AND_PB --> PB1
+    AND_PB --> PB2
+    AND_PB --> PB3
+
+    INT_PC --> OR_PC
+    OR_PC --> PC1
+    OR_PC --> PC2
+    OR_PC --> PC3
