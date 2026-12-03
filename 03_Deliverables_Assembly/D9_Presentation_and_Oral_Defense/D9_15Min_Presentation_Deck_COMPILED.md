@@ -24,16 +24,23 @@
 <!-- Source: 03_Deliverables_Assembly/D9_Presentation_and_Oral_Defense/slides_sections/S02_R1_Mohamed_K1_F2_PCA4.md -->
 ## Slides Section: R1 — Mohamed Badawy (2:15–4:45) — M1 Use Spec (K1) + M2 Real Evidence (F2) + M3 TE-PCA (PCA-4)
 
-### Slide A — Title & Key Visual
+### Slide A — System Boundaries, Real Post-Market Evidence & Distributed Risks (`K1` + `F2`)
 - **Bullet Points (Max 4, concise):**
-  - [TODO]
-- **Visual / Table / Chart to Embed:** `[TODO]`
-- **Speaker Notes (~90 sec):** `[TODO]`
+  - **K3 Distributed Boundary (`K1`):** 5 Inside components (`Pump`, `Set`, `KS10`, `App`, `Clinic Portal`) + `Phone OS/Permissions` as critical External Interface; `FUS-K3-02` failed Principle 1 (excluded 18% pediatric/9% 65+, used company phone, dismissed 20% `Fill Tubing` close calls).
+  - **F2 Reproducible `FRN` Investigation:** `11` deduplicated MAUDE reports (`6` mfrs), `4` FDA/UK MHRA recalls/FSNs (`Z-2223-2026`, `Z-0430-2026`, `Z-0529-2022`, MHRA `38329736`), `2` FDA guidances + real **Plum 360 IFU** (`IFU0000340`).
+  - **4 Failure Mechanisms (Not Brand Counts):** Unit/conc context & soft-limit overrides (`E01–E04`), persistent silence/apparent activity (`E05–E06`, `E14`), false battery bars (`E07–E09`, `E12`), set free-flow/impact damage (`E10–E11`, `E13`).
+  - **Disconfirming Report (`F2.7`):** `MDR 23591262` (`E04`) proved clinicians tap `"YES"` to override soft Guardrails limits on 10× decimal errors—forcing Hard Limits in `F5`.
+- **Visual / Table / Chart to Embed:** `M1_K1_SystemBoundary_R1_Mohamed.mmd` (K3 5-component diagram) alongside a 4-mechanism F2-to-F200 transfer matrix (`E01–E18`).
+- **Speaker Notes (~90 sec):** "Across Module 1 and Module 2, safety failures occur at user-integrated interfaces rather than isolated hardware faults. In K3, the phone OS, clinic portal, and Fill Tubing button placement create hidden risks that FUS-K3-02 missed by testing only 8 experienced Ambassadors on a pre-configured company phone. In Module 2, our frozen SP.1 protocol retrieved 11 deduplicated FRN MAUDE reports across 6 manufacturers, 4 FDA/MHRA actions, and the real ICU Medical Plum 360 manual. Crucially, MAUDE report 23591262 challenged our own initial assumption: a clinician still overrode a soft drug-library limit on a 10-fold remifentanil decimal error. That disconfirming evidence drove us to require hard limits, 2-minute-only audio pause, and runtime-based battery alerts in F200."
 
-### Slide B — Quantitative / Engineering Evidence & Takeaway
+### Slide B — Quantitative Fault Tree `TE-PCA`: Baseline vs. Ward `X10` vs. Team Controls (`PCA-4`)
 - **Bullet Points (Max 4, concise):**
-  - [TODO]
-- **Speaker Notes (~60 sec):** `[TODO]`
+  - **Exact OR Gate Rule (`PCA-4.1`):** `P(PC) = 1 - (0.65)(0.80)(0.85) = 0.558` (naive sum `0.70` overstates by `25.5%`); Baseline `P(TE-PCA) = 7.99e-5/init` (`0.479 arrests/yr` at `6,000/yr`, R0 Occasional).
+  - **Dominant Cut Sets (`PCA-4.2`):** `PA2*PB1*PB2*PB3*PC1` (`26.2%`) + `PA1*PB1*PB2*PB3*PC1` (`20.9%`)—`PA1+PA2` drive `94.2%` of mismatches; `PB2=PB3=1.0` leave zero automated barrier.
+  - **Ward `X10` Fades (`PCA-4.3`):** Level 3 retraining/sticker yields only `4.92e-5/init` (`0.295/yr`, `-38.5%`) in Year 1 and decays with staff turnover.
+  - **Team `PCA-7` Controls (`PCA-4.4`, *PROJECTED*):** Level 1–2 controls (single-conc stocking, no default, barcode `PB2=0.05`, visible label + mL/mg 2nd entry, `EtCO2`) cut `TE-PCA` to `2.46e-8/init` (`0.00015/yr`, `-99.97%`, R0 Improbable).
+- **Visual / Table / Chart to Embed:** `M3_PCA4_TE_PCA_FaultTree_R1_Mohamed.mmd` + 3-scenario comparison table (`Baseline` vs `Ward X10` vs `Team PCA-7 Controls`).
+- **Speaker Notes (~60 sec):** "In Module 3, reconstructing TE-PCA across Westbrook's 6,000 annual initiations shows a baseline arrest risk of 7.99×10⁻⁵ per initiation, or nearly one arrest every two years. Two initiating paths—accepting the pre-highlighted 1 mg/mL default and grabbing the wrong look-alike syringe from the ADC matrix drawer—drive 94% of mismatches, while disabled barcode scanning and mass-only limits provide zero protection, and supplemental oxygen masks hypoventilation on pulse oximetry 35% of the time. Ward X10's Level 3 retraining and yellow stickers reduce Year 1 risk by only 38.5% before fading. Moving up the hierarchy to Level 1–2 controls—single-concentration ward stocking, removing defaults, re-enabling barcode verification, adding a front label window with independent mL/mg re-entry, and capnography—drops projected risk by over 3,200-fold into the R0 Improbable region."
 
 
 ---
