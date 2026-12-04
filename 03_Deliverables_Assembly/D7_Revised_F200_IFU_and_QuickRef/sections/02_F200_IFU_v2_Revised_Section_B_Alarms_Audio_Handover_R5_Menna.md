@@ -1,4 +1,4 @@
-# FormaFlow F200 — Revised IFU Section B: Alarms, Audio State & Shift Handover (Version 2.0 | Date: 2026-12-04)
+# FormaFlow F200 — Revised IFU Section B: Alarms, Audio State & Shift Handover (Version 2.1 | Date: 2026-12-04)
 
 - **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 8 & 9 (SW 1.4)
@@ -40,7 +40,7 @@ Demo is shown by an amber banner on every screen. START is disabled and no fluid
 
 ## B.5 Shift handover
 1. On the Running or Stopped screen touch **HANDOVER**.
-2. The **one-screen summary** shows: mode, state, rate and unit, concentration, infused / VTBI, audio state, recent events, battery estimate.
+2. The **one-screen summary** starts with a large line, **DELIVERING** or **NOT DELIVERING** (added in v2.1), then shows: mode, state, rate and unit, concentration, infused / VTBI, audio state, recent events, battery estimate.
 3. The outgoing nurse reads the summary **at the bedside** against the container label and the patient.
 4. The incoming nurse enters a 4-digit ID and touches **ACKNOWLEDGE**.
 
@@ -49,4 +49,4 @@ Demo is shown by an amber banner on every screen. START is disabled and no fluid
 2. Before transport: connect mains if the range is under 1 hour; check the door is latched, the line is clamped, there is no air; on arrival check the state banner.
 3. **Warning B-2:** the estimate can be wrong when the rate changes or the battery is old.
 
-*Change history:* v2.0 (2026-12-04) replaced Rev A §8–§9: state banner, no Audio Off, 2-min silence, one-screen handover, runtime range.
+*Change history:* v2.0 (2026-12-04) replaced Rev A §8–§9: state banner, no Audio Off, 2-min silence, one-screen handover, runtime range. v2.1 (2026-12-04): large DELIVERING / NOT DELIVERING line at the top of the Handover screen (response to simulated F6 critical error E1).
