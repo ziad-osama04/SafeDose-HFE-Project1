@@ -1,12 +1,21 @@
-## Slides Section: R3 — Ziad Osama Ismail (0:00–2:15) — R0 v1.1 + M1 Hazards (K3) + M3 Critique (PCA-3)
+## Slides Section: R3 — Ziad Osama Ismail (0:00–2:15) — R0 v1.1 + M1 Hazards (`K3`) + M2 (`F3`/`F4a`) + M3 Critique (`PCA-3`)
 
-### Slide A — Title & Key Visual
+### Slide A — Team SafeDose Risk Policy (`R0 v1.1`) & KestrelDose K3 Hazard Analysis (`K3`)
 - **Bullet Points (Max 4, concise):**
-  - [TODO]
-- **Visual / Table / Chart to Embed:** `[TODO]`
-- **Speaker Notes (~90 sec):** `[TODO]`
+  - **Locked A Priori Gate (`R0 v1.1`, 5 pp.):** Fixed Appendix A `Per User-Year` thresholds, declared 5×5 matrix (`S5` always Unacceptable; `Unknown` never acceptable), 10-pt `S/O/D` scales, and mandatory **`S >= 9` Design-Control Override** before scoring.
+  - **KestrelDose K3 Chains (`K3.1–K3.3`):** `16` ISO 14971 chains (`12` use-related, `9` component interface, `9` Axiom 1 no-fault, `1` migration/MRI/off-label, `4` DKA) across `D1–D8`, `K3 IFU`, Sherr (2022), Heinemann (2015), FDA `2025-02-05` & Recall `Z-1609-2024`.
+  - **D7/D8 Quantitative Projection (`K3.4`, `36,800` K2 user-yr $\to$ `12,000` K3 users):** Fill-while-connected (`5.87` adm/yr, `S5 × L2` Unacceptable), Missed Alerts (`7.43`/yr, `S5 × L2` Unacceptable), Over-delivery (`11.01`/yr), Occlusion DKA (`10.76`/yr), Mode exit (`2.93`/yr).
+  - **Trap Countered (`K3.6`):** Overcame *super-focus* on manual bolus digits and *incredulity* toward unitless portal ISF uploads (`D3.4`) and `88% Sync ON` alert muting (`CCF1`).
+- **Visual / Table / Chart to Embed:** Compact `R0 v1.1` 5×5 Per User-Year Risk Matrix showing all 16 `HC-` placements (`3` Unacceptable, `12` Further Reduction incl. `5` Unknown, `1` Acceptable) alongside the 5-row `K3.4` expected annual harm summary (`12,000` users).
+- **Speaker Notes (~75 sec):** *"Good morning. Before scoring a single risk across KestrelDose, FormaFlow, or Northgate PCA-500, Team SafeDose locked our five-page R0 Risk Management Plan v1.1 with Appendix A Per User-Year thresholds, full ten-point FMEA rubrics, and an uncompromising S-greater-than-or-equal-to-9 design-control override—warnings alone can never accept critical or catastrophic harm. Applying R0 to Module 1 KestrelDose K3, I mapped sixteen ISO 14971 causal chains across all five distributed components, backed by the dossier, IFU, diabetes technology consensus literature, FDA's 2025 smartphone alert warning, and Tandem recall Z-1609-2024. Scaling predecessor K2's 36,800 user-years to 12,000 K3 users projects roughly 5.9 hospitalizations per year from Fill Tubing while connected and 7.4 from unperceived nocturnal alerts—both S5 Unacceptable—plus 10.8 DKA admissions from masked occlusions and 11.0 from over-delivery. Only one minor touch-delay chain is acceptable, confirming K3 cannot freeze as is."*
 
-### Slide B — Quantitative / Engineering Evidence & Takeaway
+---
+
+### Slide B — FormaFlow F200 Risk File (`F3`/`F4a`) & Northgate PCA-500 Governance Critique (`PCA-3`)
 - **Bullet Points (Max 4, concise):**
-  - [TODO]
-- **Speaker Notes (~60 sec):** `[TODO]`
+  - **FormaFlow `F3` & `F4a` (`20` Hazards, `20` FMEA Rows):** Covers all 10 brief topics (`17` use-related, `13` zero-fault, `10` severity-selected Critical Tasks `CT-01–CT-10`), proving `Safety != Reliability` (`E05`/`IFU §5–6`), with **`18` $S \ge 9$ Overrides** (catching low-RPN `FMEA-F4a-17` `270` & `20` `243`; all post-control scores tagged `PROJECTED`).
+  - **Ward `X10` Critique (`PCA-3.1`):** Blames Nurse A despite `X9` requiring settings-only review behind an opaque rear-label door (`X5`); all 4 ward actions sit at **Steps 1–3 (`Level 3`)**, fading after a transient `-38.5%` gain.
+  - **Reportability Refuted (`PCA-3.2`):** `"Not reportable"` violates **SFDA `MDS-REQ 11` / NCMDR (`10 working days` serious injury)** and **FDA `21 CFR § 803.3(c)`** (explicitly includes **user error** paired with device UI/labeling under `10-work-day` hospital & `30-day` mfr MDR duties).
+  - **Northgate `X11` & Just Culture (`PCA-3.3–3.4`):** Under ISO 14971 foreseeable misuse, reverse-video default + shared `ENTER` + mass-only review keep architectural risk with Northgate (`Warning 14` fails `S>=9`); 3-month restriction punishes human error, chills reporting, and worsens ward load.
+- **Visual / Table / Chart to Embed:** Split comparison visual: (Left) Top-6 `F4a` `S >= 9` Override rows showing `Initial vs PROJECTED RPN'` (highlighting `RPN 270` broken clamp & `RPN 243` occlusion override); (Right) Ward `X10` Staircase Chart (`4/4` actions at Steps 1–3 vs Team `PCA-7` Steps 5–8) + SFDA `10-day` / FDA `21 CFR 803.3(c)` reportability callout.
+- **Speaker Notes (~60 sec):** *"Transitioning to Module 2 FormaFlow F200, I built a twenty-scenario Hazard Register across all ten brief areas, selected ten severity-driven critical tasks, and evaluated twenty Process and Use-Related FMEA rows—fourteen use-related and six technical. Crucially, the S >= 9 override blocked accepting broken door clamps at RPN 270 or unresolved occlusion displays at RPN 243 purely on low occurrence scores, keeping every post-control rating PROJECTED until prototype testing. Finally, in Module 3's 5x morphine overdose, Exhibit X10 wrongly blamed a careful nurse managing seven patients while deploying four Step 1–3 posters, memos, and retraining, and falsely claimed the event was unreportable—contradicting SFDA MDS-REQ 11's 10-working-day serious-injury rule and FDA 21 CFR 803.3(c), which expressly includes user error. Northgate's Exhibit X11 cannot transfer ISO 14971 responsibility for foreseeable misuse via IFU Warning 14, and punishing Nurse A erodes Just Culture. R1 Mohamed will now walk through K3's boundaries, real FRN evidence, and TE-PCA fault-tree quantification."*

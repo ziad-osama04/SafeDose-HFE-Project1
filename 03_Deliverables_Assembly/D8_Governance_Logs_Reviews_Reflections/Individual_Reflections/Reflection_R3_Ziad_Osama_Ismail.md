@@ -1,8 +1,9 @@
 # Individual Reflection — R3 — Ziad Osama Ismail (Hazard Analyst & R0 Coord.) (`91240310`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** **`313 words`** *(prose body below)*
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+One decisive risk-engineering commitment I enforced as Role R3 (R0 Coordinator and Hazard Analyst) was locking the mandatory S >= 9 Design-Control Override inside R0 Risk Management Plan v1.1 and applying it uncompromisingly across Modules 1, 2, and 3—rejecting lower-hierarchy warnings whenever Catastrophic or Critical patient harm is credible. In Module 2 F4a, for example, worn door anti-free-flow clamp seats (FMEA-F4a-17, S=10, O=3 [R], Initial RPN=270) and silent upstream-occlusion restarts (FMEA-F4a-20, S=9, O=3 [R], Initial RPN=243) scored well below our highest RPNs (~540-560), yet both can fatally over- or under-infuse a patient. Rather than accepting them based on modest RPN, I mandated ISO 14971 Level 1 and Level 2 controls—spring-loaded captive clamps, keyed F200 SET 01 locators, and dual-sensor occlusion verification—with all revised F4a scores explicitly marked PROJECTED pending F6 validation. Similarly, in Module 3 PCA-3, I refuted Northgate Medical's reliance on IFU Warning 14 and Westbrook's four Step 1-3 ward actions by demonstrating mandatory 10-working-day reportability under SFDA MDS-REQ 11 and FDA 21 CFR 803.3(c), which explicitly brings user error paired with device UI defects into scope.
+
+Substantial uncertainty nevertheless persists across our evidence base. In Module 1 K3.4, D7 passive complaint data across 36,800 predecessor user-years vastly under-counts true prospective exposure rates modeled in K4 (yielding a 12-fold gap on Fill Tubing while connected: 4.89e-4/user-year adjusted vs. K4's 5.90e-3/user-year), while MAUDE FRN reports E01-E15 establish mechanisms without denominator incidence, leaving baseline F3 probabilities Unknown until prospective clinical denominators are captured.
+
+My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirming report (MAUDE MDR 23591262, E04) and K1.3 5-component boundary audit. Seeing a critical-care clinician actively override a soft Guardrails alert with YES during a 10x remifentanil decimal slip—paired with clinical engineering declaring a +1.8% PCA pump fault-free in Exhibit X8—permanently cured our early super-focus on hardware reliability and soft alerts, compelling hard limits and architectural human-factors redesign across every module.
