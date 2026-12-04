@@ -231,37 +231,49 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Design_Reviews/DR4_M2_PostChangeCard_Challenger_R3_Ziad.md -->
 # Design Review Record: DR-M2-2 (Module 2 Post-F7 Change Card)
 
-- **Date:** `[TODO: YYYY-MM-DD]` | **Facilitator:** `R6 Nada Mostafa`
-- **Designated Rotating Challenge Role:** **R3 — Ziad Osama Ismail**
+- **Date:** `Pending F7 Change Card Pull & Sprint 4 Meeting` | **Facilitator:** `R6 Nada Mostafa`
+- **Designated Rotating Challenge Role:** **R3 — Ziad Osama Ismail (`91240310`)**
+- **Status:** **Pre-Meeting Challenge Preparation Brief Ready (`2026-12-04`)** *(Awaiting completion of `F5`, `F6`, and instructor `F7` Change Card `G1–G5` pull before holding review and signing.)*
 
-## 1. Evidence Reviewed
-- [TODO: Exact module sections, registers, and fault trees reviewed]
+## 1. Evidence Scope Queued for Review
+- `M2` Redesign & Controls (`F5`: `M2_05` CSV, redesigned F200 prototype & IFU revisions `D7`);
+- Formative Evaluation Outcomes (`F6`: `>= 72` matched trials + critical-error revision & retest);
+- Instructor Change Card Updates (`F7`: `G1–G5` rows in `M2_07_F7_Change_Card_Updates_R6_Nada.csv` & `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv`);
+- Revised Residual Risk Acceptability vs. `R0 v1.1 §5` (`F3`/`F4a`/`F4b`).
 
-## 2. Disconfirming Evidence & Mandatory Assumption Revision
-- **Challenge Raised by R3 — Ziad Osama Ismail:** [TODO]
-- **Assumption Revised (Mandatory per Brief §3.3):**
-  - *Before:* [TODO]
-  - *After (Updated File/ID):* [TODO]
+## 2. Pre-Registered Devil's-Advocate Challenges Prepared by R3 — Ziad Osama Ismail
+Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming evidence** forcing at least one concrete assumption revision after `F7`:
+1. **Challenge 1 (`G5` Look-Alike Administration Set vs. `F5` Keying Assumptions):** Even if `F5` selects an asymmetric keyed `F200 SET 01` connector (`C-F200-09`, `H-F200-16`), do legacy hospital trolley workflows allow nurses to force non-compatible tubing or bypass optical checks when urgent fluids are needed (`IFU §2`: *"a set that fits the door is not evidence of compatibility"*), and what new occlusion/jam hazard is introduced?
+2. **Challenge 2 (`G3` Corridor Transport Power + Alert Fatigue Under `F7` Constraints):** If `F7` modifies battery/transport or wireless/library constraints (`G1`–`G4`), verify whether projected reductions in `F4b`/`F4a` rely on optimistic nurse adherence (`O'`, `D'`) rather than verified `F6` trial/retest observation—and challenge any residual `S4/S5` item claimed `Acceptable` without written benefit–risk justification.
+3. **Assumption Revision Record (`To Be Completed During DR-M2-2 Meeting`):**
+  - *Before:* `[Pending Change Card G1–G5 baseline assumption captured at Sprint 4 DR-M2-2]`
+  - *After (Updated File/ID):* `[Pending documented change in F3/F4a/F4b/F5/F7 & M2 Master Traceability Matrix]`
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** `[TODO]` | `R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+- **Decision:** `[Pending Sprint 4 DR-M2-2 Design Review Execution]` | `R1 [Pending] | R2 [Pending] | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M1_K1_UseSpec_Rev_R3_Ziad.md -->
-# Half-Page Peer Cross-Review: M1 Task K1
+# Half-Page Peer Cross-Review: M1 Task K1 (`Use Specification & Boundary`)
 
-- **Lead Author:** R1 Mohamed Badawy
-- **Assigned Peer Reviewer(s):** R3 Ziad Osama Ismail
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R1 Mohamed Badawy (`91240644`)
+- **Assigned Peer Reviewer(s):** R3 Ziad Osama Ismail (`91240310`)
+- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex A` (`01_K1...R1_Mohamed.md` + `M1_K1_SystemBoundary_R1_Mohamed.mmd`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
 
-**Verification Sign-Off:** Reviewer `R3 Ziad Osama Ismail` — Status: `[Pending / Approved After Revision]`
+1. **Issue 1 (`Missing Acute-Care Hospital Ward Staff & MRI Personnel User Group Despite ENV-06`):**
+   - *Location & Defect:* `01_K1_Use_Spec_and_User_Profiles_R1_Mohamed.md` (§K1.1 lines 7–17 vs. §K1.2 line 30 `ENV-06`). While `K1.2` rightly captures `ENV-06 (Hospital admission / X-ray / CT / MRI)` citing `C-12` and `W-35` (and `K3 HC-13` models hospital detachment/MRI trauma), `K1.1` defines only `UG-07 Prescribing Clinicians (Kestrel Clinic Portal)` and omits non-specialist **inpatient hospital ward clinicians and MRI technologists** who physically handle/disconnect K3 pumps during urgent admissions (`C-12`).
+   - *Verified Resolution:* Add **`UG-10: Acute-Care Hospital Clinicians & MRI Staff`** to `K1.1` (linking `C-12` inpatient insulin-bridge handoff and `W-35` ferromagnetic projectile screening) so lifecycle user coverage traces cleanly into `HC-13` and `K6` hospital-card warnings.
+
+2. **Issue 2 (`M1_K1_SystemBoundary_R1_Mohamed.mmd Missing IT-4/IT-5 Edge Labels, User Body Node & Time-Zone Interface`):**
+   - *Location & Defect:* `D6_Diagrams_Prototype_and_Evaluation/Workflow_and_Boundary_Diagrams/M1_K1_SystemBoundary_R1_Mohamed.mmd` (lines 14–25) vs. `01_K1 §K1.3` (lines 45–49). The prose table defines five integration tasks (`IT-1`–`IT-5`), yet the Mermaid diagram labels only `IT-1`, `IT-2`, and `IT-3`—omitting **`IT-4`** (`CGM <-> Pump/App`) and **`IT-5`** (`App -> Follow/Training Mode`), omitting a **`User Body / Subcutaneous Site`** external-interface target for `Fill Tubing 30 U` (`IT-3`/`HC-03`), and omitting the `Time-Zone Clock Update (W-34)` interface link (`ENV-05`/`HC-14`).
+   - *Verified Resolution:* Update `M1_K1_SystemBoundary_R1_Mohamed.mmd` to tag `IT-4`, `IT-5`, and `Time-Zone Sync (W-34)` explicitly on the corresponding arrows and depict the `User Body (Subcutaneous Tissue)` interface receiving `KestrelFlow Infusion Set` delivery.
+
+**Verification Sign-Off:** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved After Minor Revisions Above (`UG-10` + Mermaid `IT-4/5` Labels)** (`2026-12-04`)
 
 
 ---
@@ -438,17 +450,28 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F2_RealEvidence_Rev_R3_Ziad.md -->
-# Half-Page Peer Cross-Review: M2 Task F2 (FRN Evidence & Synthesis)
+# Half-Page Peer Cross-Review: M2 Task F2 (`FRN Evidence & Synthesis`) & Verification Check (b)
 
-- **Lead Author:** R1 Mohamed Badawy
-- **Assigned Peer Reviewer:** R3 Ziad Osama Ismail
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R1 Mohamed Badawy (`91240644`)
+- **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
+- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex B` (`03_F2...R1_Mohamed.md` + `Shared_04_Evidence_Register_F2_R1_Mohamed.csv`)
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05` & `Check (b)`)
 
-**Verification Sign-Off:** Reviewer R3 Ziad Osama Ismail — Status: [Pending / Approved After Revision]
+1. **Issue 1 (`Check (b) Traceability — Internal H-ID & R01+ Drift Between 03_F2 §F2.6 and Shared_04 CSV`):**
+   - *Location & Defect:* `03_F2_Real_Evidence_and_Synthesis_R1_Mohamed.md` (§F2.6 lines 48–63) vs. `Shared_04_Evidence_Register_F2_R1_Mohamed.csv` (`Transfer & Traceability` column) vs. finalized `F3` (`M2_02_F3_Hazard_Register_R3_Ziad.csv`). R1's early `§F2.6` compressed all hazards into `H-F200-01`..`08` (e.g., citing `E04 -> H-F200-03`, `E05/E14 -> H-F200-04`, `E06/E12 -> H-F200-05`, `E07/E08/E12 -> H-F200-06`, `E10/E11 -> H-F200-07`, `E09/E13 -> H-F200-08`), whereas `Shared_04` itself used inconsistent numbers (`E01 -> H-F200-01/02`, `E04 -> H-F200-01/04`, `E05 -> H-F200-05/06`, `E07 -> H-F200-07/12`, `E13 -> H-F200-12`, `E14 -> H-F200-04/05`). Unreconciled ID drift breaks **Verification Check (b)** across `F3`, `F4a`, and `R6`'s `M2_08_M2_Master_Traceability_Matrix`.
+   - *Verified Check (b) Canonical Resolution Table (Sync `§F2.6` & `Shared_04` to `F3 H-F200-01..20`):*
+     - `E04` (10× decimal & soft override) $\to$ **`H-F200-01`** | `E02` (unit confusion) $\to$ **`H-F200-05 / H-F200-06`**
+     - `E01`, `E03` (context shift / manual conc) $\to$ **`H-F200-07 / H-F200-08 / H-F200-09`**
+     - `E14`, `E05` (apparent active `READY` / KVO) $\to$ **`H-F200-10 / H-F200-11`** | `E06`, `E12` (silence/audio latch) $\to$ **`H-F200-12`**
+     - `E10` (occlusion unload free-flow) $\to$ **`H-F200-13 / H-F200-17`** | `E07`, `E08`, `E09`, `E12` (battery/PM) $\to$ **`H-F200-14 / H-F200-20`**
+     - `E11` (worn clamp / non-compatible set) $\to$ **`H-F200-16 / H-F200-17`** | `E13`, `E08` (dropped pump hidden damage) $\to$ **`H-F200-19`**
+
+2. **Issue 2 (`E15 UK MHRA Weekly Roundup Lacks Event Mechanism Narrative & E12 Bundles Two Separate RES Actions`):**
+   - *Location & Defect:* `Shared_04_Evidence_Register_F2_R1_Mohamed.csv` row `E15` (MHRA `38329736`, Baxter EVO IQ) and row `E12` (`Z-2223-2026` `RES 98929` bundled with `Z-1019-2025` `RES 96085`). `E15` points to a generic MHRA weekly summary webpage (*"field-safety-notices-26-30-january-2026"*) and states *"requiring device/software corrective actions"* without capturing the specific underlying FSN failure mechanism (violating `SP.1 §5` inclusion criterion #2: *"Full narrative text opened and read"*). Additionally, grouping two distinct Ivenix `RES` recalls (`98929` battery vs. `96085` `Pause Audio` freeze) inside `E12` blurs 1-to-1 Check (b) mapping (`H-F200-14` vs. `H-F200-12`).
+   - *Verified Resolution:* Open and excerpt the actual MHRA PDF/FSN notice for `2026/001/019/601/021` (recording exact defect mechanism in `E15`, or swap in an MHRA FSN with complete technical text), and separate `Z-1019-2025` (`RES 96085`) into open F2 slot **`E19`** so every recall carries a single distinct mechanism. *(Note: Disconfirming report `E04` `MDR 23591262` and Plum 360 `E18` `IFU0000340` benchmarks are technically exemplary and integrated directly into `F3`/`F4a`!)*
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved Pending Canonical ID Sync in `03_F2`/`Shared_04` & `E15`/`E12` Cleanup** (`2026-12-04`)
 
 
 ---
@@ -489,17 +512,26 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F4b_FTAQuant_Rev_R3_Ziad.md -->
-# Half-Page Peer Cross-Review: M2 Task F4b
+# Half-Page Peer Cross-Review: M2 Task F4b (`Two Fault Trees & Quantitative Teaching Dataset`)
 
-- **Lead Author:** R2 Rowida Mohamed Reda
-- **Assigned Peer Reviewer:** R3 Ziad Osama Ismail
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R2 Rowida Mohamed Reda (`91240303`)
+- **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
+- **Review Date:** `Pending R2 Rowida F4b Push (Pre-Review Verification Checklist Ready 2026-12-04)` | **R0 Reference:** `v1.1 FINAL / Annex B`
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+> **Academic Integrity Status Note:** Per Brief §15, R3 Ziad will NOT fabricate peer-review issues for an unwritten section. As of `2026-12-04`, `06_F4b_Fault_Trees_and_Quantitative_Logic_R2_Rowida.md` and `M2_04_F4b_FTA_Quant_Sensitivity_R2_Rowida.csv` await R2 Rowida's initial push to `main`. Upon commit, R3 Ziad will execute the exact checks below and replace this checklist with `>= 2` verified substantive issues and resolutions.
 
-**Verification Sign-Off:** Reviewer R3 Ziad Osama Ismail — Status: [Pending / Approved After Revision]
+## Pre-Registered Verification Check (b) & Quantitative Audit Protocol for `F4b`
+1. **Structural & Gate Rules (`R0 v1.1 §4` & Brief `F4b`):**
+   - Verify **Tree 1** (*"Incorrect programmed delivery setting reaches simulated administration"*) and **Tree 2** (*"Therapy interruption not detected and recovered within 5 min"*) each contain $\ge 6$ distinct classified basic events, standard symbols, safeguard-failure branches, no always-required conditions inside OR gates, identical IDs for repeated common-cause events, and NO additive mixing of Tree 1 and Tree 2 probabilities (`Annex B2`).
+2. **Independent Arithmetic Verification of Teaching Dataset (`F4b.1–F4b.6`, per `10,000` programming opps):**
+   - **Baseline:** Check $U = A \cdot (B|A) = 0.020 \times 0.25 = \mathbf{0.0050}$, $V = C \cdot (D|C) = 0.010 \times 0.40 = \mathbf{0.0040}$, exact $T = U + V - UV = \mathbf{0.00898}$ (vs. rare-event sum $0.00900$, `+0.223%`), $P(\text{harm}) = T \times 0.10 = \mathbf{8.980 \times 10^{-4}}$ (**`8.98` harmed ops / `10,000`**).
+   - **Projected (`F4b.2`):** Check $U' = 0.008 \times 0.10 = \mathbf{0.00080}$, $V' = 0.003 \times 0.15 = \mathbf{0.00045}$, exact $T' = \mathbf{1.24964 \times 10^{-3}}$, $P'(\text{harm}) = \mathbf{1.24964 \times 10^{-4}}$ (**`1.25` / `10,000`**, `-86.08%` relative reduction), labeled strictly **`PROJECTED`**.
+   - **Relaxed Independence (`F4b.4`):** Check baseline bounds $[\max(U,V), \min(1, U+V)] = [0.0050, 0.0090]$ (harm $[5.0, 9.0]$ / 10k) and common-cause handover/workload critique.
+   - **One-at-a-Time Halving Sensitivity (`F4b.5`):** Verify equal baseline leverage inside each multiplicative pair ($A \leftrightarrow B|A$ cuts `T` by $2.490\times 10^{-3}$; $C \leftrightarrow D|C$ cuts `T` by $1.990\times 10^{-3}$) and non-numeric selection criteria (severity, bypass, newly introduced risks).
+   - **Classroom vs. Clinical Limit (`F4b.6`):** Verify explicit statement that surrogate student error rates (`F6`) cannot populate clinical `F4b` probabilities.
+3. **Verification Check (b) Cross-Links to R3's `F4a` (`>= 4` Required):** Confirm explicit trace links between `F4b` events and R3's `FMEA-F4a-01` (`A`, `B|A`), `FMEA-F4a-05/06/07` (`C`, `D|C`), `FMEA-F4a-10/11` (Tree 2 `READY`/`Demo`), `FMEA-F4a-12` (Tree 2 persistent `Audio off`), `FMEA-F4a-15` (Tree 2 battery), and `FMEA-F4a-20` (Tree 2 unresolved occlusion).
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Pending R2 Rowida's `F4b` Push**
 
 
 ---
@@ -608,17 +640,33 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M3_PCA4_FaultTree_Rev_R3_Ziad.md -->
-# Half-Page Peer Cross-Review: M3 Task PCA-4
+# Half-Page Peer Cross-Review: M3 Task PCA-4 (`TE-PCA Fault Tree`) & Verification Check (b)
 
-- **Lead Author:** R1 Mohamed Badawy
-- **Assigned Peer Reviewer(s):** R3 Ziad Osama Ismail
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R1 Mohamed Badawy (`91240644`)
+- **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
+- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex C` (`04_PCA4...md` + `M3_PCA4...mmd` + `M3_03...csv`)
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+## Independent Arithmetic Verification (Performed by R3, `2026-12-04`)
+Verified all equations directly from Brief §10 parameters:
+- **Baseline:** `P(PA) = 1.90900e-3` | `P(PB) = 0.3000` | `P(PC)_exact = 0.55800` (naive sum `0.70` overstates by `25.45%`) | `P(TE-PCA) = 7.989e-5/init` (`0.4794 arrests/yr` across `6,000/yr`; `P(>=1/yr) = 38.08%`). **PASS.**
+- **Ward `X10`:** `P(PA) = 1.40944e-3` | `P(PB) = 0.2500` | `P(TE-PCA) = 4.915e-5/init` (`0.2949/yr`, `-38.47%` Year-1 fade risk). **PASS.**
+- **Team `PCA-7` (`PROJECTED`):** `P(PA) = 2.09986e-4` | `P(PB) = 0.00250` | `P(PC) = 0.18775` | `P(TE-PCA) = 2.464e-8/init` (`0.00015/yr`, `-99.97%`). **PASS.**
 
-**Verification Sign-Off:** Reviewer `R3 Ziad Osama Ismail` — Status: `[Pending / Approved After Revision]`
+## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05` & `Check (b)`)
+
+1. **Issue 1 (`R0 v1.1 §5 Matrix Acceptability Overstatement for S5/S4 Residual Risk`):**
+   - *Location & Defect:* `04_PCA4_Reconstructed_Fault_Tree_R1_Mohamed.md` (§PCA-4.4 Table row 3 line 103 & summary line 105; `M3_03` row 4) classifies Team `PCA-7`'s projected `2.464e-8/init` as *"R0 Improbable (L1)"* and *"into the R0 Improbable region"* without stating its paired **Severity** region on the locked **`R0 v1.1 §5` Matrix**. On Team SafeDose's `R0 v1.1`, **`S5 Catastrophic × L1 Improbable` remains `Unacceptable`**, and **`S4 Critical × L1 Improbable` sits in `Further Reduction Required`** (mandating formal benefit–risk and signed residual-risk justification—NEVER automatic acceptance!).
+   - *Verified Resolution:* Update `04_PCA4` lines 103–105 and `M3_03` row 4 to read: *"Prob Level: L1 Improbable (`2.46e-8/init`) $\times$ S4/S5 $\implies$ **Further Reduction / Formal Benefit-Risk & Residual Sign-Off Required in `PCA-7`** (cannot claim unqualified acceptability unless monitoring reduces worst-case endpoint)."*
+
+2. **Issue 2 (`Unmodeled Common-Cause Vulnerability Between PB1' & PB2' During Operational Shortcuts`):**
+   - *Location & Defect:* `04_PCA4` lines 93–94 multiplies `PB1' (0.05) × PB2' (0.05) = 0.0025` inside an AND gate assuming statistical independence. Yet Exhibit `X3-d` proves the exact hospital condition that disabled barcoding in 2024 (*shortage replacement labels + high evening ward load*) also induces rushed/rubber-stamped second-nurse checks (`PB1` & `PB2` share common organizational pressure!).
+   - *Verified Resolution:* Add a brief sensitivity/CCF note under `§PCA-4.4` stating that `P(PB') = 0.0025` holds strictly **only if `C-PCA-04` enforces a hard barcode scan interlock** (blocking override during label mismatches); if supervisory barcode-bypass workarounds (`CCF_scan`) re-emerge at even `1%`, `P(PB')` rises `5x` to `~0.0125`, reinforcing why Level 1 single-concentration ward stocking (`PA1'`) and `EtCO2` (`PC1'`) are indispensable.
+
+3. **Issue 3 (`PCA-4.2 MCS Table Reconciliation Footnote + Pending Check (b) Links to PCA-5/PCA-6`):**
+   - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) currently verifies clean traceability of all `PA/PB/PC` events back to `DOC` Exhibits (`X1–X9`), while downstream links to R2 `PCA-5` (`URRA-PCA-01+`) and R6 `PCA-6` (`E21+`) await those teammates' commits.
+   - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event), and complete final Check (b) sign-off once `PCA-5` and `PCA-6` land on `main`.
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified Exact; Approved Pending `R0 §5` S4/S5 Residual Tag & CCF/MCS Notes** (`2026-12-04`)
 
 
 ---
@@ -678,15 +726,21 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_SP1_SearchProtocol_Rev_R3_Ziad.md -->
 # Half-Page Peer Cross-Review: SP.1 Shared Search Protocol
 
-- **Lead Author:** R1 Mohamed & R6 Nada
-- **Assigned Peer Reviewer:** R3 Ziad Osama Ismail
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R1 Mohamed Badawy & R6 Nada Mostafa
+- **Assigned Peer Reviewer:** R3 Ziad Osama Ismail (`91240310`)
+- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Pending 6-Sign` (Protocol: `SP1_Shared_Search_Protocol_v1.0` + `Shared_01` + `Shared_02`)
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
 
-**Verification Sign-Off:** Reviewer R3 Ziad Osama Ismail — Status: [Pending / Approved After Revision]
+1. **Issue 1 (`Pre-Freeze Execution Sequence & S-F2-10 Date-Window Drift`):**
+   - *Location & Defect:* `D1_02_SP1_Shared_Search_Protocol_R1_Mohamed_R6_Nada.md` (§4, §6 lines 6, 70–74) & `Shared_02_Search_Log_F2_R1_Mohamed.csv` (row `S-F2-10`). Brief §3.2(5) and `F2.1` require the shared search protocol to be **frozen prior to executing searches**. Although `SP1 §4` locks a strict 5-year window (`2021-12-03 to 2026-12-03`), R1 executed `S-F2-01..11` on `2026-12-03` while R6/R3/R2 freeze sign-offs were still `[Pending]`, AND row `S-F2-10` (UK MHRA FSN search) queried `2022-01-01 to 2026-12-03`, dropping the initial 29 days (`2021-12-03`–`2021-12-31`) of the declared window.
+   - *Verified Resolution:* Log a formal retrospective freeze-reconciliation note confirming zero post-search changes to `SP1 §2–§5` criteria, run a quick supplemental UK MHRA check (`S-F2-10b`) covering `2021-12-03 to 2021-12-31` (or justify the `2022-01-01` archive filter in `SP1 §4`), and collect all four signatures (`R1`, `R6`, `R3`, `R2`) in `SP1 §6` before R6 executes `PCA-6`.
+
+2. **Issue 2 (`Incomplete S16 SFDA Query Protocol for PCA-6 & M1 vs. M2 Register Boundary`):**
+   - *Location & Defect:* `D1_02_SP1_Shared_Search_Protocol_R1_Mohamed_R6_Nada.md` (§1, §3 line 32) & `Shared_01_Protocol_Summary_R1_Mohamed_R6_Nada.csv` (row 5 & row 9). `SP1 §3` leaves `S16` (SFDA NCMDR), `S17`, `S18`, and `S20` unchecked without a pre-defined search string or portal filter for R6's `PCA-6`, and `Shared_01` row 9 does not distinguish `M2` `FRN` registry slots (`E01–E20`) from `M1` (`K3.1`) external diabetes-pump records (`Z-1609-2024`, FDA `2025-02-05`).
+   - *Verified Resolution:* Add an explicit `S16` (SFDA NCMDR public FSN / `MDS-REQ 11`) query specification in `SP1 §3` prior to R6 `PCA-6` execution, and confirm in `SP1 §1` that M1 `K3.1` AID sources stay in M1 (`03_K3`) so the shared F2/PCA-6 register strictly maintains unique `E01–E20` (F2 `FRN`) and `E21+` (`PCA-6` `MEA`) IDs with zero collisions.
+
+**Verification Sign-Off (`Check (b)` Alignment):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved for Protocol Freeze Conditional on R6 Co-Lead Sign-Off & Resolution of `S-F2-10` Window / `S16` Query Spec** (`2026-12-04`)
 
 
 ---
@@ -723,12 +777,13 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R3_Ziad_Osama_Ismail.md -->
 # Individual Reflection — R3 — Ziad Osama Ismail (Hazard Analyst & R0 Coord.) (`91240310`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** **`313 words`** *(prose body below)*
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+One decisive risk-engineering commitment I enforced as Role R3 (R0 Coordinator and Hazard Analyst) was locking the mandatory S >= 9 Design-Control Override inside R0 Risk Management Plan v1.1 and applying it uncompromisingly across Modules 1, 2, and 3—rejecting lower-hierarchy warnings whenever Catastrophic or Critical patient harm is credible. In Module 2 F4a, for example, worn door anti-free-flow clamp seats (FMEA-F4a-17, S=10, O=3 [R], Initial RPN=270) and silent upstream-occlusion restarts (FMEA-F4a-20, S=9, O=3 [R], Initial RPN=243) scored well below our highest RPNs (~540-560), yet both can fatally over- or under-infuse a patient. Rather than accepting them based on modest RPN, I mandated ISO 14971 Level 1 and Level 2 controls—spring-loaded captive clamps, keyed F200 SET 01 locators, and dual-sensor occlusion verification—with all revised F4a scores explicitly marked PROJECTED pending F6 validation. Similarly, in Module 3 PCA-3, I refuted Northgate Medical's reliance on IFU Warning 14 and Westbrook's four Step 1-3 ward actions by demonstrating mandatory 10-working-day reportability under SFDA MDS-REQ 11 and FDA 21 CFR 803.3(c), which explicitly brings user error paired with device UI defects into scope.
+
+Substantial uncertainty nevertheless persists across our evidence base. In Module 1 K3.4, D7 passive complaint data across 36,800 predecessor user-years vastly under-counts true prospective exposure rates modeled in K4 (yielding a 12-fold gap on Fill Tubing while connected: 4.89e-4/user-year adjusted vs. K4's 5.90e-3/user-year), while MAUDE FRN reports E01-E15 establish mechanisms without denominator incidence, leaving baseline F3 probabilities Unknown until prospective clinical denominators are captured.
+
+My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirming report (MAUDE MDR 23591262, E04) and K1.3 5-component boundary audit. Seeing a critical-care clinician actively override a soft Guardrails alert with YES during a 10x remifentanil decimal slip—paired with clinical engineering declaring a +1.8% PCA pump fault-free in Exhibit X8—permanently cured our early super-focus on hardware reliability and soft alerts, compelling hard limits and architectural human-factors redesign across every module.
 
 
 ---
