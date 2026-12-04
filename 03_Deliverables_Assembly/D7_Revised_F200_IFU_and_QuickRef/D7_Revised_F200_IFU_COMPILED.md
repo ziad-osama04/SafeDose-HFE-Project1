@@ -4,33 +4,145 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/01_F200_IFU_v2_Revised_Section_A_NewCase_Programming_R5_Menna.md -->
-# FormaFlow F200 — Revised IFU Section A: New Case, Units & Programming (Version 2.0 | Date: `[TODO]`)
+# FormaFlow F200 — Revised IFU Section A: New Case, Units & Programming (Version 2.0 | Date: 2026-12-04)
 
-- **Author:** R5 Menna Atef | **Reviewed By:** R4 Aya, R6 Nada
+- **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 5 & 6 (SW 1.4)
+- **Applies to:** redesigned prototype v2.0 (controls C1, C2, C4, C6, C8). Teaching document; all values illustrative.
 
-[TODO: Rewrite IFU section to match Redesigned Prototype v2.0 behavior (e.g., New Case clearing prior context, mandatory unit/concentration lock, explicit Review screen showing mL/h + mg/h + mg/mL, explicit timeout alert).]
+## A.1 Starting a new case
+1. Press **POWER**. After the self-test the screen shows **NEW CASE**.
+2. Touch **START NEW CASE**. The pump **clears** the previous rate, unit, concentration, mode and profile. Audio is ON. Nothing from the previous patient is kept.
+3. The previous case is shown only as a reference line. It is never applied.
+4. NEW CASE is available only when the pump is **not delivering**. If the pump is running, press STOP first.
+
+## A.2 Choose mode, profile and unit
+1. Choose **Mode**: **Live** (delivers fluid) or **Demo** (no fluid; amber screen; START disabled).
+2. Choose **Profile**: **Basic** or **Library**.
+3. Choose the **dose unit**: **mL/h** or **mg/h**. Choose the unit *before* entering the number.
+4. Touch **NEXT**. The button is available only when mode, profile and unit are chosen.
+
+## A.3 Enter rate, concentration and VTBI
+1. Enter **Rate**. The unit is printed next to the number the whole time.
+2. Enter **Concentration** (mg/mL) from the **label on the bag or syringe**. Concentration is required for both units.
+3. Enter **VTBI** (mL).
+4. If you change the unit, the rate is **cleared** and you must enter it again. The pump never converts a number silently.
+5. If you stop touching the screen, the pump gives a warning tone after **15 s**. After **30 s** the values are **kept** and saved as **UNCONFIRMED DRAFT - NOT DELIVERING**. Touch **RESUME ENTRY** to continue. Nothing is lost silently.
+
+## A.4 Review and start
+1. Touch **REVIEW**. The screen shows mode, profile, rate with unit, the same dose in **mL/h and mg/h**, the concentration, VTBI and the audio state.
+2. **Compare the concentration on the screen with the label on the container.** If they differ, touch **EDIT**.
+3. Library limits:
+   - **Hard limit** (above 200 mL/h in the teaching library): the pump will not start. Edit the rate.
+   - **Soft limit** (above 100 mL/h): choose a **reason code** and enter a **second operator ID** (4 digits).
+4. **Hold START for 1 second.** A short press does nothing. In Demo, START is disabled.
+5. The banner changes to green **DELIVERING**. The screen shows rate, unit and concentration.
+
+## A.5 Stopping and restarting
+- **STOP** works at any time. The banner shows grey **STOPPED - NOT DELIVERING**. Values are kept.
+- To restart, press START: the pump shows REVIEW. Check the values and hold START again.
+
+## A.6 Warnings
+- **Warning A-1:** Check the unit and the concentration before every start. The pump cannot tell whether the label on the container matches what you entered.
+- **Warning A-2:** A new patient always needs **NEW CASE**. Do not reuse a program from another patient.
+- **Warning A-3:** Demo mode never delivers fluid. If the banner is amber, no infusion is running.
+- **Residual risk:** these instructions do not remove the need for the hardware and software controls listed in `04_Risks_Instructions_Cannot_Control_Alone_R5_Menna.md`.
+
+*Change history:* v2.0 (2026-12-04) replaced Rev A §5–§6: carry-over removed, unit-first entry, full review, hold-to-start, draft kept.
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/02_F200_IFU_v2_Revised_Section_B_Alarms_Audio_Handover_R5_Menna.md -->
-# FormaFlow F200 — Revised IFU Section B: Alarms, Audio State & Shift Handover (Version 2.0 | Date: `[TODO]`)
+# FormaFlow F200 — Revised IFU Section B: Alarms, Audio State & Shift Handover (Version 2.0 | Date: 2026-12-04)
 
-- **Author:** R5 Menna Atef | **Reviewed By:** R4 Aya, R6 Nada
+- **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 8 & 9 (SW 1.4)
+- **Applies to:** redesigned prototype v2.0 (controls C3, C7, C9, C10, C11). Teaching document; values illustrative.
 
-[TODO: Rewrite IFU section matching Redesigned Prototype v2.0 alarm escalation/auto-rearm, Demo vs Live distinction, and dedicated Shift Handover summary workflow.]
+## B.1 State banner
+The top line of every screen states what the pump is doing:
+
+| Banner | Meaning |
+|---|---|
+| Green **DELIVERING** | Fluid is being delivered now |
+| Grey **STOPPED - NOT DELIVERING** | No delivery; values kept |
+| Grey **UNCONFIRMED DRAFT - NOT DELIVERING** | Entry interrupted; nothing delivered |
+| Blue **SETUP - NOT DELIVERING** | Programming |
+| Amber **DEMO MODE - NO FLUID IS DELIVERED** | Demo; START disabled |
+| Red **ALARM: name** | Alarm; the banner also says whether the pump is delivering |
+
+## B.2 Alarms
+| Alarm | Pump action | What you do |
+|---|---|---|
+| **OCCL** | Stops. No automatic restart | Check line and clamp; clear the blockage; touch CAUSE CLEARED; review values; hold START |
+| **AIR** | Stops | Remove air per cleaning section; same restart steps |
+| **DOOR** | Stops | Close and latch the door; same restart steps |
+| **BAT LOW** | Continues | Connect mains power |
+| **BAT END** | Stops | Connect mains power; same restart steps |
+| **VTBI END** | Continues at KVO 1.0 mL/h | Decide next step; the banner shows KVO |
+| **Power loss** | Stops; no automatic restart | Review values; hold START |
+
+After any alarm that stops delivery, the pump stays **STOPPED** until you review and restart. It never resumes by itself.
+
+## B.3 SILENCE and audio
+1. Press **SILENCE** to silence the tone for **2 minutes**. The alarm text stays on screen and the tone **returns** after 2 minutes if the cause remains.
+2. Holding SILENCE does **not** switch audio off. **Audio cannot be switched off.** The strip always shows **AUDIO ON** and the silence countdown.
+3. The audio state is reset to ON at every NEW CASE and every power-on.
+4. **Warning B-1:** Do not cover or block the loudspeaker. Report ward conditions in which alarms cannot be heard.
+
+## B.4 Demo mode
+Demo is shown by an amber banner on every screen. START is disabled and no fluid moves. You leave Demo only through **NEW CASE**. Never connect a patient while the banner is amber.
+
+## B.5 Shift handover
+1. On the Running or Stopped screen touch **HANDOVER**.
+2. The **one-screen summary** shows: mode, state, rate and unit, concentration, infused / VTBI, audio state, recent events, battery estimate.
+3. The outgoing nurse reads the summary **at the bedside** against the container label and the patient.
+4. The incoming nurse enters a 4-digit ID and touches **ACKNOWLEDGE**.
+
+## B.6 Battery and transport
+1. Touch **BATTERY / TRANSPORT**. The pump shows an **estimated range in hours** at the current rate, not bars. The range is an estimate and changes with load.
+2. Before transport: connect mains if the range is under 1 hour; check the door is latched, the line is clamped, there is no air; on arrival check the state banner.
+3. **Warning B-2:** the estimate can be wrong when the rate changes or the battery is old.
+
+*Change history:* v2.0 (2026-12-04) replaced Rev A §8–§9: state banner, no Audio Off, 2-min silence, one-screen handover, runtime range.
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/03_F200_Quick_Reference_1Page_v2_R5_Menna.md -->
-# FormaFlow F200 v2.0 — One-Page Clinical Quick Reference Card (Version 2.0 | Date: `[TODO]`)
+# FormaFlow F200 v2.0 — One-Page Clinical Quick Reference Card (Version 2.0 | Date: 2026-12-04)
 
-[TODO: Create concise 1-page visual/step checklist covering New Case Setup, Dual-Unit Check, Interruption Resume, Alarm Recovery, and 5-Point Shift Handover.]
+**Always read the top banner first:** green DELIVERING | grey NOT DELIVERING | amber DEMO (no fluid) | red ALARM.
+
+## 1. New patient
+1. Press STOP if running.  2. POWER or NEW CASE → everything old is cleared.  3. Choose **Live/Demo**, **Basic/Library**, **unit (mL/h or mg/h)**.
+
+## 2. Programme (dual-unit check)
+- Enter **Rate** → **Concentration from the container label** → **VTBI**.
+- **Review:** read aloud **rate + unit, mL/h, mg/h, mg/mL**. Does the concentration equal the label? If not → **EDIT**.
+- Over soft limit: reason code + second ID. Over hard limit: cannot start.
+- **Hold START 1 s.**
+
+## 3. If interrupted
+- Warning at 15 s. After 30 s: **UNCONFIRMED DRAFT - NOT DELIVERING**, values kept → **RESUME ENTRY** → Review again.
+
+## 4. Alarm recovery
+| OCCL / AIR / DOOR / BAT END | Pump stopped. Fix cause → CAUSE CLEARED → **Review → hold START** |
+|---|---|
+| BAT LOW | Connect mains |
+| VTBI END | KVO 1.0 mL/h running; decide next step |
+- SILENCE = 2 min, then the tone returns. **Audio cannot be switched off.**
+
+## 5. Five-point handover (at the bedside, from the HANDOVER screen)
+1. **State** (delivering?)  2. **Mode** (not Demo)  3. **Rate + unit + concentration** match the label  4. **Audio ON**, recent alarms  5. **Battery range** and issues → incoming nurse enters ID.
+
+## 6. Transport
+Mains if battery range < 1 h · door latched · line clamped · no air · check banner on arrival.
+
+*These steps support, but do not replace, the pump's built-in protections.*
 
 
 ---
@@ -39,4 +151,16 @@
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/04_Risks_Instructions_Cannot_Control_Alone_R5_Menna.md -->
 # Risks That Revised F200 Instructions Cannot Adequately Control Alone (`F5.7`)
 
-[TODO: Explain clearly why L3 IFU updates and Quick Reference cards cannot by themselves eliminate `S >= 9` hazards (e.g., negative transfer on adjacent unguarded keys, silent Demo mimicry, retained values across New Case, persistent Audio Off under alarm fatigue) and cite the mandatory L1/L2 design controls in `F5`.]
+Instructions, warnings, the Quick Reference and training are **ISO 14971 Level 3** (information for safety, staircase steps 1–3). They cannot by themselves satisfy the R0 v1.1 severity override (S ≥ 9 needs L1 or L2). Five risks remain that text cannot control; each is tied to the design control that does the real work.
+
+| # | Risk | Why instructions alone fail | Design control that must carry it |
+|---|---|---|---|
+| 1 | **Values carried across NEW CASE** (previous rate, unit, concentration) | A step "check the old values" competes with workload and interruptions; people accept what is on screen. The error needs no knowledge gap, only a missed glance. | **C1** (L1) clear all at NEW CASE; **C2** (L1) unit-first, no silent conversion |
+| 2 | **Adjacent equal START/STOP keys (negative transfer)** | Users operate other pumps with different key layouts; a warning cannot overwrite habit under stress or with gloves. | **C5** (L2) different shape/size/position, START hold and only on Review/Stopped |
+| 3 | **Demo looks like Live** (silent mimicry) | A sentence in the IFU does not make a 10-px `d` visible across a room; the error is perceptual. | **C3** (L1) Demo cannot deliver, amber layout, START blocked; **C11** banner |
+| 4 | **Persistent Audio Off** under alarm fatigue | Staff silence nuisance alarms because they are rational under load; "do not leave audio off" is ignored when the off state is hidden and persists across cases. | **C7** (L2) no Audio Off, 2-min silence, re-arm |
+| 5 | **Entry timeout and interruptions** (30-second interruptions are normal) | Telling users "do not be interrupted" is impossible on a ward. | **C8** (L2) draft kept; **C4** (L2) full Review catches stale draft |
+
+**Also not controllable by text:** unit and concentration *selection* errors on the first entry (needs **C4** full review and the label check), and **overlooked low battery** (needs **C10** runtime range).
+
+**Conclusion.** The revised IFU Sections A and B and the Quick Reference are useful and necessary (they teach the new behaviours, and they document residual risk), but each S ≥ 9 hazard above is controlled by L1/L2 design in F5, not by the text. If a control were removed from the design, the instruction could not replace it. Effectiveness of the instructions themselves is checked in F6 (T1–T6 use the revised IFU in the redesign condition).

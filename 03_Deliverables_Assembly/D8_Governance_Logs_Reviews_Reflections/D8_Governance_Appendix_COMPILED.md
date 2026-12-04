@@ -318,13 +318,16 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Review Date:** `[PENDING: date of review of Aya's finished K4]` | **R0 Reference:** `v1.1 SIGNED`
+- **Status:** **PRE-REVIEW CHECKLIST ONLY.** On 2026-12-04 `04_K4_Fault_Tree_Analysis_R4_Aya.md` is still an unfilled template (6 `[TODO]`), so no defect in her work can be reported yet. Do not submit this file until the two issues below are replaced with real findings from her draft.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each basic event converted to the top-event basis with `1-(1-p)^n`. Reference values recomputed by the reviewer: I1 = 0.15148 (`np` = 0.16425), I2 = 0.19670 (`np` = 0.219), I3 = 0.11491 (`np` = 0.122), I4 = 0.005988 (`np` = 0.006). **Note:** R4's role guide states I1 ≈ 0.15145; the exact value is 0.15148. If the draft copies 0.15145 it should be corrected.]
+2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: gate structure. G1 (0.70) applies only to I1, I2, I4; G2 (0.20) only to I5; G3 (0.01) only to I6; I3 has no device limit. CCF1 (0.03) must enter an OR gate above `H2 AND H3` (0.012) and not be multiplied as independent. Exact OR for H: 1 − 0.94 × 0.988 × 0.97 × 0.92 = 0.17121 (naive sum 0.182).]
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `[Pending / Approved After Revision]`
+**Other items to verify:** top-event P × 12,000 users uses P₂ = 0.30; minimal cut sets listed; TE-K2 covers all six causes; comparison with the R0 per-user-year scale and Severity Critical/Catastrophic.
+
+**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for K4 draft)
 
 
 ---
@@ -369,13 +372,14 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer:** R5 Menna Atef
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Review Date:** [PENDING: date of review of Aya's finished F1a] | **R0 Reference:** 1.1 SIGNED
+- **Status:** **PRE-REVIEW CHECKLIST ONLY.** `01_F1a_Use_Spec_Workflow_and_User_Input_R4_Aya.md` is still an unfilled template (6 `[TODO]`). Replace the two items below with real findings before submitting.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 ([PENDING: from Aya's draft]):** [Check: the use specification explains why ±5 % flow accuracy does not guarantee safe delivery (wrong unit mg/h vs mL/h, wrong concentration, Demo mode, Audio Off, wrong F200 SET 01). Verify against Doc 3 §1, §2, §5–§7.]
+2. **Issue 2 ([PENDING: from Aya's draft]):** [Check: workflow map has at least 12 steps from order reading to handover/cleaning, with decision points and display/audio feedback tagged. Classroom role-play input must be labelled "simulated, not representative clinical evidence"; no invented interview quotes.]
 
-**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Pending (waiting for F1a draft)
 
 
 ---
@@ -542,13 +546,17 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 
 - **Lead Author:** R2 Rowida Mohamed Reda
 - **Assigned Peer Reviewer:** R5 Menna Atef
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Review Date:** 2026-12-04 | **R0 Reference:** 1.1
+- **Status:** Issues sent to R2; pending revision.
+
+## Verification performed
+I independently recomputed every number in `06_F4b_Fault_Trees_and_Quantitative_Sensitivity_R2_Rowida.md`: P(U)=0.005 and P(V)=0.004 (baseline), 0.0008 and 0.00045 (projected); exact union 0.00898 and 0.00124964; P(Harm) 0.000898 and 0.000125; rare-event-sum error +0.223% and +0.029%; halving sensitivities 0.00649 (-27.73%) and 0.00699 (-22.16%); minimal cut sets 21 (Tree 1) and 13 (Tree 2). All match.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (Exact Union assumes independence that the text denies):** In F4b.6–F4b.11 (Calc 1 & 2), `P(T) = 1 − (1−U)(1−V)` is exact only if Paths U and V are independent. The same section says `EX1` (workload/handover) is shared and couples `B|A` and `D|C` (Calc 4). Resolution: label 0.00898 as "exact under independence", report the Calc 4 bounds [0.00500, 0.00900] next to it, and state that the true value depends on the EX1 correlation.
+2. **Issue 2 (Incomplete F4a cross-links and one contradiction):** (a) `N7` (blocked speaker) is not linked to `FMEA-F4a-19`; (b) `A3` and `D1` (manual transcription / Start review) are not linked to `FMEA-F4a-08`; (c) the text lists `FMEA-F4a-14` (handover omission) as a mode revealed by FMEA only, but handover is already in the FTA as `EX1`. Resolution: add the missing links and reword (c) so FMEA-F4a-14 is shown as detailed step-level support for `EX1`, not as a mode absent from the FTA.
 
-**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Issues sent to R2; pending revision
 
 
 ---
@@ -610,13 +618,14 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Review Date:** `[PENDING: date of review of Aya's finished PCA-2]` | **R0 Reference:** `v1.1 SIGNED`
+- **Status:** **PRE-REVIEW CHECKLIST ONLY.** `02_PCA2_Design_Principle_Analysis_R4_Aya.md` is still an unfilled template (3 `[TODO]`). Replace the two items below with real findings.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each principle violation (target 10 or more) cites an exhibit and a Chapter 0 principle P1–P8. PCA-1 facts available for cross-checking: concentration screen accepted in 1.6 s with pre-highlighted default (X4, X5); label on the rear behind an opaque locked door (X3-b, X5); one shared ENTER with no user ID (X4); mass-only review (X5); unlabelled handset (X5).]
+2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: violations are attributed to design, not to the nurse, and are consistent with PCA-1 (no device fault, X8). Check that no violation relies on a fact absent from X1–X12.]
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for PCA-2 draft)
 
 
 ---
@@ -806,12 +815,14 @@ My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirmin
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R5_Menna_Atef.md -->
 # Individual Reflection — R5 — Menna Atef (Use-Related FMEA Analyst) (`91240790`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[RECOUNT after you finish part 3]`
+- **Status:** parts 1 and 2 are drafted from the work in the repository. **Part 3 must be written by Menna** from a real teammate interaction; it is left as prompts. Edit everything into your own words before submitting.
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+**(1) A decision I made.** In the K5 table I treated a row as critical by severity, not by RPN. For example, the caregiver's "meal bolus before the child has eaten" (U-B7) and the missed overnight alert (U-C2) both score S = 9, so I required a design-level control even though other rows had a similar or lower RPN. I also decided that no control may lower severity: in F5 each of my 11 controls only changes the probability of the hazardous situation (P₁), the probability it leads to harm (P₂), or detection. In PCA-1 I decided to compute the morphine dose twice, by event (10.0 + 30.0 + 15.0 mg) and by volume (11.00 mL × 5 mg/mL), because the pump showed 11.0 mg and a single error in either route would change the conclusion that the patient received 55.0 mg.
+
+**(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the prototypes were tested for the specific flaws and blocks, but the redesign scores remain PROJECTED. F6 has not yet produced data, so I cannot claim the redesign works; six surrogate users are not nurses.
+
+**(3) A teammate's contribution that changed my reasoning.** `[WRITE THIS YOURSELF. Prompts: Who challenged or helped you (for example Aya on how K4 uses probabilities, Ziad on hazard chains, Rowida on principles, Nada on controls, Mohamed on use context)? What exactly did they say or show? What did you change in K5, F5, F6 or PCA-1 because of it? About 80–100 words.]`
 
 
 ---

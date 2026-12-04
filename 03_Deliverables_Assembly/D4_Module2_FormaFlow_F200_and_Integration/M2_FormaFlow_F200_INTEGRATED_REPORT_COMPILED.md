@@ -383,18 +383,171 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 <!-- Source: 03_Deliverables_Assembly/D4_Module2_FormaFlow_F200_and_Integration/sections/07_F5_Risk_Controls_and_Prototype_Redesign_R5_Menna.md -->
 ## Task F5: Risk Controls & Prototype Redesign (Lead: R5 Menna w/ Whole Team | Partners: R4, R6)
 
-- **Prototypes:** `D6/F200_Prototype_v1_Baseline/index.html` & `D6/F200_Prototype_v2_Redesigned/index.html`
+- **Prototypes:** `D6/F200_Prototype_v1_Baseline/index.html` (SW 1.4 baseline) & `D6/F200_Prototype_v2_Redesigned/index.html` (v2.0)
 - **State-Transition Diagram:** `D6/Workflow_and_Boundary_Diagrams/M2_F5_StateTransition_R5_Menna.mmd`
 - **CSV Controls & Matrix:** `D5/csv_sources/M2_05_F5_Controls_and_Alternatives_R5_Menna.csv` & `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv`
+- **Evidence:** F200 facts are `DOC` (Doc 3, IFU EN 014 Rev A, SW 1.4); limit values in the prototypes are `ASM` (illustrative). Redesign scores are **PROJECTED** until a non-author verifies them.
+- **Status:** DRAFT v2 (2026-12-04). RISK-1..3 are now linked to R3's F3/F4a IDs (`H-F200-xx`, `FMEA-F4a-xx`) and to R2's F4b basic events (see F5.9). Re-check the IDs once R2 and R3 freeze their files.
 
-### F5.1–F5.3 Plausible Alternatives (`Top 3 Risks`) & `>=8` Linked Controls (`>=3 L1, >=3 L2, >=2 L3`)
-- [TODO: Summarize alternatives evaluated, selected controls, hazard-chain impact, and >=1 newly introduced risk per control.]
+### F5.1–F5.3 Alternatives for the Top 3 Risks and 11 Linked Controls
 
-### F5.4–F5.6 Connected Screens (`>=8`), Physical Controls, State-Transition Diagram & 5 Device Behaviors
-- [TODO: Document 8+ connected screens, physical keys vs states, and exact behavior for: (1) power loss, (2) alarm silence, (3) occlusion, (4) stopped state, (5) Demo mode.]
+**Top 3 risks (by severity, S ≥ 9 first; justification from Doc 3 flaws).**
+- **RISK-1 Wrong therapy programmed or carried over:** NEW CASE retains Rate, Unit, Concentration, Profile, Mode and Audio; unit change does not convert the number; Review omits unit and concentration; library limits are soft; a 20-s silent timeout discards a draft. Reliable pump, wrong dose (safety ≠ reliability).
+- **RISK-2 Wrong belief about delivery state or accidental start/stop:** green READY header while stopped or in Demo; Demo differs by a tiny `d`; START and STOP are equal, adjacent, unguarded grey keys.
+- **RISK-3 Alarm and handover failure:** persistent Audio Off survives NEW CASE and power cycles; SILENCE then OCCL; handover state split over three screens; battery shown as 4 bars with no runtime.
+
+**Alternatives compared (two per risk, plus the chosen one).**
+
+| Risk | Alternative | Safety | Workload | Compatibility / assumptions | Workaround risk | Decision |
+|---|---|---|---|---|---|---|
+| RISK-1 | A1 Keep carry-over, show in red | Still allows stale value; relies on attention | Low | No software change to logic | Users learn to ignore the colour | Rejected |
+| RISK-1 | A2 Auto-convert on unit change | Fixes one error; needs trusted concentration, hides conversion | Low | Needs concentration known before unit | Wrong concentration silently propagates | Rejected |
+| RISK-1 | **A3 Clear all at NEW CASE; unit-first entry; full Review; hard limits; draft kept (C1, C2, C4, C6, C8)** | Removes initiating events and adds detection | Medium (more re-entry) | Assumes staff have the order at hand | Copy values from previous case on paper | **Selected** |
+| RISK-2 | B1 Larger `d` icon and brighter header | Low-salience cue stays | None | Easy | Still green when stopped | Rejected |
+| RISK-2 | B2 Colour START/STOP differently only | Helps recognition, not accidental press | None | Hardware unchanged | Slip remains | Rejected |
+| RISK-2 | **B3 Demo cannot deliver; full-width state banner; START guarded by hold and only on Review/Stopped; STOP always works (C3, C5, C11)** | Removes the Demo/Live confusion; protects against slips | Low | Needs different key shapes (hardware) or on-screen hold | Staff use Live for practice | **Selected** |
+| RISK-3 | C1 Warn when Audio Off | Audio can still be off for hours | Low | Easy | Warning ignored | Rejected |
+| RISK-3 | C2 Allow Audio Off with auto-restore at NEW CASE | Partial; still off during the case | Low | Needs timer logic | Staff set it just before alarms | Rejected |
+| RISK-3 | **C3 No Audio Off; SILENCE ≤ 2 min; one-screen handover; runtime range (C7, C9, C10)** | Alarm channel always available | Medium (nuisance alarms) | Needs alarm volume policy | Muffling speaker | **Selected** |
+
+**Controls (11): 3 L1, 5 L2, 3 L3.** Full detail (alternatives, spec, ISO level and Chapter 0 principle, chain effect, screen, pre-evaluation criterion, new risk) is in the CSV. Classification is the author's: C11 is classified L3 because the banner is information, even though the no-auto-restart logic is L2.
+
+| ID | Control | ISO 14971 level | Ch.0 principle | Hazard-chain link altered | Effect (PROJECTED) | New risk introduced |
+|---|---|---|---|---|---|---|
+| C1 | NEW CASE clears everything | L1 | P8, P7 | Initiating event | P₁ ↓↓ | More re-entry; transcription error |
+| C2 | Unit-first entry; unit change clears value | L1 | P8, P3 | Initiating event | P₁ ↓↓ | Wrong first unit choice |
+| C3 | Demo cannot deliver (amber, START blocked) | L1 | P8, P6 | Hazardous situation | P₁ ↓↓ | No live rehearsal |
+| C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | P₁ ↓ (D↓) | Skimming |
+| C5 | Distinct START/STOP, START hold 1 s, STOP always active | L2 | P7, P6 | Initiating event | P₁ ↓ | Slow start; gloved release |
+| C6 | Hard limit; soft limit with reason and second ID | L2 | P5, P8 | Hazardous situation | P₁ ↓ | Delayed legitimate high rate; ID sharing |
+| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | P₂ ↓ | Nuisance alarms |
+| C8 | Draft preserved, UNCONFIRMED banner | L2 | P6, P8 | Initiating event | P₁ ↓ | Stale draft resumed |
+| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | P₂ ↓ | Screen read without bedside check |
+| C10 | Runtime range, transport checklist | L3 | P6, P5 | Hazardous situation | P₁ ↓ | Wrong estimate |
+| C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | P₂ ↓ | Banner blindness |
+
+Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D change. All revised scores are PROJECTED until verified (F6 provides only formative evidence).
+
+### F5.4–F5.6 Connected Screens, Physical Controls, State-Transition Diagram & 5 Device Behaviours
+
+**Nine connected screens/states in both prototypes** (baseline v1 mirrors Doc 3; redesign v2 implements C1–C11):
+
+| # | Required screen | v1 Baseline (SW 1.4) | v2 Redesign |
+|---|---|---|---|
+| S1 | New Case | MENU > PROGRAM > NEW CASE, keeps Rate/Unit/Conc/Audio | NEW CASE clears all (C1) |
+| S2 | Mode/Context selection | PROGRAM list: PROFILE, MODE | Mode, profile, unit chosen first (C2, C3) |
+| S3 | Numeric Entry | keypad, "Save value? OK?", 20-s silent discard | unit beside value, 15-s warning, draft kept (C2, C8) |
+| S4 | Final Review | REVIEW shows rate and VTBI only | full review, limits, hold START (C4–C6) |
+| S5 | Running Status | green READY with tiny icon | DELIVERING banner, rate+unit+concentration (C11) |
+| S6 | Interruption Recovery | none (draft lost) | Recovery: resume, discard, review to restart (C8) |
+| S7 | Alarm Response | red header; SILENCE 120 s; hold 3 s = Audio Off | no Audio Off, 2 min, re-arm (C7) |
+| S8 | Shift Handover | info over STATUS, DETAILS, OPTIONS, HISTORY | one Handover screen (C9) |
+| S9 | Power/Transport | 4 bars | runtime range, checklist (C10) |
+
+**Physical controls vs states (F5.5).** Diagram below; table summarises allowed and blocked actions.
+
+| Key | Allowed | Blocked | Feedback | Saved vs draft |
+|---|---|---|---|---|
+| STOP | any time while delivering → Stopped | never blocked | grey banner NOT DELIVERING | values kept as case values |
+| START (hold 1 s) | Review (Live) → Running; Stopped → Review | Demo, Entry, Running, Alarm | message states why | values committed only at START |
+| SILENCE | alarm only, 120 s | switching audio off | countdown in strip, re-arm | none |
+| POWER | any state except Running | Running (stop first) | message | draft and power-loss state kept |
+| Door latch | closed required | delivery with door open → DOOR alarm | red banner | – |
+
+```mermaid
+stateDiagram-v2
+    [*] --> PoweredOff
+    PoweredOff --> SelfTest : POWER on
+    SelfTest --> NewCase : pass, ALL old rate unit conc mode cleared, audio ON
+    SelfTest --> Recovery : unconfirmed draft or power loss found, no auto restart
+    NewCase --> Context : START NEW CASE
+    Context --> Entry : mode profile unit chosen
+    Entry --> Entry : keypad input, unit change clears value
+    Entry --> Recovery : 30 s idle, draft kept as UNCONFIRMED, warning at 15 s
+    Entry --> Review : rate conc VTBI all present
+    Review --> Entry : EDIT
+    Review --> Running : START hold 1 s, Live only, below hard limit, soft limit needs reason and second ID
+    Review --> DemoReview : mode is Demo
+    DemoReview --> NewCase : exit Demo only through NEW CASE
+    note right of DemoReview : START blocked, amber banner, no fluid
+    Running --> Stopped : STOP always works
+    Running --> AlarmStopped : OCCL AIR DOOR BAT END, delivery stops
+    Running --> AlarmRunning : BAT LOW or VTBI END, KVO 1.0 mL/h
+    Running --> Recovery : power loss, stops, no auto restart
+    Running --> Handover : HANDOVER view only
+    Running --> PowerInfo : BATTERY view only
+    Handover --> Running : BACK
+    PowerInfo --> Running : BACK
+    AlarmStopped --> AlarmStopped : SILENCE max 2 min then alarm re-arms
+    AlarmStopped --> Stopped : cause cleared, still not delivering
+    AlarmRunning --> Running : acknowledged
+    Stopped --> Review : START press leads to review only
+    Stopped --> NewCase : NEW CASE allowed only when stopped
+    Stopped --> Handover : HANDOVER
+    Recovery --> Entry : RESUME ENTRY for draft
+    Recovery --> Review : REVIEW TO RESTART after power loss
+    Recovery --> NewCase : DISCARD or NEW CASE
+    Running --> Running : START ignored, NEW CASE blocked, POWER blocked
+    Stopped --> PoweredOff : POWER
+    NewCase --> PoweredOff : POWER
+```
+
+**Five defined behaviours (F5.6).**
+1. **Power loss:** infusion stops; on restore the device shows Recovery with "power lost"; **no automatic restart** (unintended delivery after an unknown gap is worse than a stop); user reviews values and holds START.
+2. **Alarm silence:** SILENCE silences 120 s maximum, then the tone returns; Audio Off does not exist; audio state is always on the strip.
+3. **Occlusion (OCCL):** infusion stops, red banner, steps shown; after "cause cleared" the state is Stopped; restart only through Review and START hold. No auto-resume (a cleared occlusion can release a bolus; resume needs a deliberate decision).
+4. **Stopped state:** grey "STOPPED - NOT DELIVERING" banner on every screen; values kept; NEW CASE allowed only while stopped.
+5. **Demo mode:** amber layout and banner, START disabled, no pump motion, exit only via NEW CASE (cannot be entered silently while delivering).
 
 ### F5.7–F5.9 Revised IFU Links, Pre-Evaluation Acceptance Criteria (`>=4`) & Traceability
-- [TODO: Link `D7` revised IFU + 1-p quick ref; define >=4 pre-evaluation acceptance criteria & observation methods BEFORE F6 trials; reference R6's 13-column Master Traceability Matrix.]
+
+- **Revised IFU (D7):** Section A (New Case, units, programming; supersedes Rev A §5–§6), Section B (alarms, audio, handover; supersedes §8–§9), a one-page Quick Reference, and the analysis of what instructions cannot control alone (D7 `04_Risks_Instructions_Cannot_Control_Alone_R5_Menna.md`). Each is versioned 2.0 and dated 2026-12-04.
+- **Acceptance criteria fixed before F6 (observation method in brackets).**
+  1. **AC1 Unit/concentration:** in T1 (new case after prior mg/h), **0 of 6** redesign trials start with a wrong unit or concentration [observer compares final Review with task card].
+  2. **AC2 State recognition:** in T3 (is it delivering?), **6 of 6** redesign trials name the correct state (delivering, stopped, Demo) within **10 s** [stopwatch].
+  3. **AC3 Interruption:** in T2, **0 of 6** lose entered values silently and **at least 5 of 6** resume with correct values [observer log].
+  4. **AC4 Alarm after silence:** in T4, **6 of 6** hear the alarm return after SILENCE and restart only through Review [observer log + prototype event log].
+  5. **AC5 Handover:** in T5, **at least 5 of 6** reports contain at least **7 of 8** items [checklist].
+  6. **AC6 Unsafe attempts demonstrable:** all 8 unsafe attempts (U1–U8) are blocked or made safe in v2, while v1 permits the matching actions (start in Demo, unit change without conversion, persistent Audio Off, silent timeout discard, soft limit override) [v2 evaluator panel; scripted browser run of both pages before F6].
+- **Traceability (F5.9).** Top risks mapped to the final F3/F4a/F4b IDs (taken from the repository files of R3 Ziad and R2 Rowida):
+
+| Top risk | F3 hazards (`H-F200-`) | F4a FMEA rows | F4b events (Tree 1 / Tree 2) | Critical tasks |
+|---|---|---|---|---|
+| **RISK-1** wrong therapy programmed or carried over | 01, 02, 03, 05, 06, 07, 08, 09 | `FMEA-F4a-01, 02, 03, 05, 06, 07, 08, 09` | Tree 1: `A1, A3, B3a, B3b, B3c, C1, C2, C3, D1, DC1, EX1` | CT-01, CT-02, CT-04 |
+| **RISK-2** wrong belief about state / accidental start-stop | 04, 10, 11 (13 for OCCL restart) | `FMEA-F4a-04, 10, 11, 13, 20` | Tree 2: `N1, N2, N4a, N9, N10, N11, N12` | CT-03, CT-05, CT-06 |
+| **RISK-3** alarm, handover and battery failure | 12, 14, 15, 18 | `FMEA-F4a-12, 14, 15, 19` | Tree 2: `N5, N6, N7, N8, N15` | CT-06, CT-07, CT-09 |
+
+Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it acts on, to the IFU section and to its F6 criterion. R3's `C-F200-xx` column is R3's own control numbering, listed only for cross-reference.
+
+| F5 control | H-ID | FMEA row | F4b event | R3 control (cross-ref) | IFU section (D7) | F6 task / criterion |
+|---|---|---|---|---|---|---|
+| C1 NEW CASE clears all | 05, 07, 09 | F4a-05, 07, 09 | C1, C2, C3 | C-F200-01/02 | A.1 | T1 / AC1 |
+| C2 unit-first entry | 05, 06 | F4a-05, 06 | C1, C2 | C-F200-01 | A.2, A.3 | T1 / AC1 |
+| C3 Demo cannot deliver | 10 | F4a-10 | N9, N10 | C-F200-05 | A.2, B.4 | T3 / AC2 |
+| C4 full Review | 01, 07, 08 | F4a-01, 07, 08 | A1, A3, D1 | C-F200-02/03 | A.4 | T1 / AC1 |
+| C5 distinct START/STOP, hold | 04 | F4a-04 | N12 | C-F200-05 | A.4, A.5 | T1 to T6 observer log (no separate AC) |
+| C6 hard/soft limit | 01, 03 | F4a-01, 03 | B3a, B3b, B3c | C-F200-01/03 | A.4 | AC6 (prototype check U4) |
+| C7 no Audio Off, SILENCE 2 min | 12, 15 | F4a-12, 19 | N5, N6, N7 | C-F200-04 | B.3 | T4 / AC4 |
+| C8 draft kept | 02 | F4a-02 | DC1 | C-F200-06 | A.3 | T2 / AC3 |
+| C9 one-screen Handover | 18 | F4a-14 | EX1 (handover) | C-F200-08 | B.5 | T5 / AC5 |
+| C10 runtime range | 14 | F4a-15 | N15 | C-F200-07 (see note) | B.6 | T6 (no AC; descriptive) |
+| C11 state banner, no auto-restart | 10, 11, 13 | F4a-10, 11, 13, 20 | N1, N2, N11, N12 | C-F200-05 | B.1, B.2 | T3 / AC2 |
+
+**Gaps found while linking (for R3, R2 and R6 to decide):**
+1. `H-F200-16, 17, 19, 20` (accessories and maintenance: look-alike set, worn clamp seat, drop damage, spray ingress) are **not** addressed by C1–C11. They need hardware controls (R3's `C-F200-09` and `C-F200-10`) and are outside the software prototype. F5 does not claim to cover them.
+2. F4b event `N8` (no remote alarm) has no F5 control. A nurse-call or remote alarm would need a hospital-system interface.
+3. In R3's F4a file the text of `C-F200-01` (decimal font and hard limits) does not match the NEW CASE rows that cite it (`FMEA-F4a-05`, `07`, `09`), and `C-F200-07` is described as a door clamp but is cited for the battery rows. R3 should check the numbering.
+4. C10 and C5 have no pre-set acceptance criterion in AC1–AC5; their F6 evidence is descriptive only.
+- **M2_08 rows:** the proposed rows are in the file `M2_08_proposed_rows_from_R5.csv` (handed to R6 Nada, who owns `M2_08`). `[ACTION: R6 Nada to paste the rows; R5 does not edit that file.]`
+
+### How this was derived
+- Risks chosen by severity from Doc 3 flaws; each control is mapped to the hazard-chain step it changes (initiating event, hazardous situation, detection).
+- Counts: 11 controls (3 L1, 5 L2, 3 L3), 9 screens, 3 alternatives per top risk, 6 criteria. Prototypes were tested with an automated browser script for the flaws (v1) and for blocks (v2).
+
+### Oral defense questions
+1. Why is C3 (Demo cannot deliver) L1 while C9 (handover screen) is L3?
+2. Which new risk does C7 create and how would F6 reveal it?
+3. Cross-task: which PCA-1 stopping points correspond to C1, C4 and C7?
 
 
 ---
@@ -407,12 +560,59 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 - **Raw Anonymized Log CSV:** `D5/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`
 
 > **Strict Integrity Rule:** Report ONLY genuine observed sessions (`P01–P06` voluntary surrogate users + excluded separate pilot + `>=2` retest participants). ZERO fabricated numbers!
+>
+> **Status (2026-12-04): design and tools complete; sessions NOT yet run.** Every result field below is marked `[PENDING REAL DATA]` and must be filled only from the raw log.
 
 ### F6.1–F6.5 Evaluation Design, Counterbalancing & Per-Task Summaries (`T1–T6`, `>=72` Attempts)
-- [TODO: Report participant demographics (surrogate limitations), order split (3 baseline-first / 3 redesign-first), pilot exclusion, per-task completion/errors/times, and wrong-but-confident analysis.]
+
+**Design (fixed in advance).**
+- **Participants:** 6 voluntary non-designer **surrogate users** (`P01–P06`), plus `Pilot-01` excluded. Surrogates are not clinicians and know nothing about ward practice; they are suited to testing whether the interface is understandable without prior training, not to estimating clinical performance. `[PENDING: one-line anonymous backgrounds]`
+- **Matched within-subject comparison:** each participant performs `T1–T6` in Baseline (v1, SW 1.4) and Redesign (v2.0). 6 × 6 × 2 = **72 scored trials**.
+- **Counterbalancing:** `P01–P03` Baseline first, `P04–P06` Redesign first. Baseline variant A for `P01, P03, P05` and B for `P02, P04, P06`; Redesign uses the other variant.
+- **Orientation and IFU:** identical 5 min; same IFU access rule; lookups logged; pilot run first and excluded.
+- **Rules agreed before sessions:** desired outcomes, allowed help (none), observation rules, stopping criteria and scoring are in the protocol file; no coaching in scored attempts.
+- **Pre-set acceptance criteria:** AC1–AC5 (see D4 §F5.7–F5.9).
+
+**Per-task results (counts of 6 per condition).** `[PENDING REAL DATA — fill from the CSV only]`
+
+| Task | Baseline: success / safety error / close call | Redesign: success / safety error / close call | Time, baseline (median, range s) | Time, redesign (median, range s) | Mean ease / confidence (B vs R) | IFU lookups (B vs R) |
+|---|---|---|---|---|---|---|
+| T1 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T2 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T3 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T4 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T5 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+
+**Acceptance criteria outcome.** AC1 `[PENDING]` · AC2 `[PENDING]` · AC3 `[PENDING]` · AC4 `[PENDING]` · AC5 `[PENDING]`. Each is reported as met or not met against its pre-set threshold.
+
+**Wrong-but-confident trials** (error or fail with confidence `>= 4`): `[PENDING: list trial IDs and what the participant believed]`.
+
+**How to compute (so the section can be completed quickly).** Success counts = rows with Outcome "Success" per task and condition; safety errors = rows with Safety Error = Y; median time with the middle value of the six times (average of the middle two for an even count, which applies here); ratings as arithmetic means with n = 6.
 
 ### F6.6–F6.7 Critical-Task Error Reconstruction, Interface Revision & Retest
-- [TODO: Action-feedback trace for every critical error -> design change (`v2.1`) -> `>=2` participant retest + learning effects + small-sample caveats.]
+
+For **each** critical-task error found (T1 wrong unit/concentration start, T2 wrong or half-entered start, T3 wrong state, T4 no response/unchecked restart, T5 wrong state or concentration, T6 certain runtime), complete one block:
+
+```
+Error ID: ...   Trial: ...   Condition: ...
+Action–feedback trace: action → screen/audio response → participant interpretation → next action
+Design cause(s): ... (name the control or missing control, C1–C11)
+Revision (v2.1): ...
+Retest: participants ..., (fresh / returning), result ..., learning effect: ...
+```
+`[PENDING REAL DATA: no errors have been observed yet; if the redesign shows none, report that and still retest nothing — do not invent an error.]`
+
+**Small-sample caveats to state in the final text.** n = 6 surrogate users, not clinicians; fixed task order; the redesign prototype clears the prior case by design, so T1 does not test noticing stale values; the baseline preset is staged by the evaluator; times from a mouse-driven simulation are not bedside times. Counts are descriptive only; **no statistical claim, no clinical-effectiveness claim and no adverse-event rate** is made.
+
+### How this was derived
+- Trial count: 6 participants × 6 tasks × 2 conditions = 72; variant rule gives 3 baseline-A and 3 baseline-B participants.
+- All numerical fields are empty because no sessions have been run.
+
+### Oral defense questions
+1. Why is the pilot excluded, and why are no think-aloud prompts used?
+2. Define "wrong-but-confident" and explain why it matters more than a plain failure.
+3. Cross-task: which F6 task checks the same failure as PCA-1 stopping point 2, and what would count as a critical error there?
 
 
 ---
