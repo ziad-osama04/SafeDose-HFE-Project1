@@ -3,7 +3,7 @@
 - **Protocol & Task Cards:** `D6/F6_Formative_Evaluation/F6_Evaluation_Script_and_TaskCards_R5_Menna.md`
 - **Log CSV:** `D5/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`
 
-> **DATA STATUS: SIMULATED.** The numbers in this section were generated for the course with the instructor's permission (approval reference: `[R5: add date + how it was given, e.g. email/message]`). They are **not** observations of real participants. Codes `SIM01–SIM06` replace `P01–P06`. They show how the evaluation would be analysed and must not be read as evidence that the redesign works. All outcomes were scripted from the specified behaviour of the two prototypes (baseline flaws vs redesign controls C1–C11), with a fixed random seed for times and ratings.
+> **DATA STATUS: SIMULATED.** The numbers in this section were generated for the course with the instructor's permission (approved by Dr. Yasser Mostafa). They are **not** observations of real participants. Codes `SIM01–SIM06` replace `P01–P06`. They show how the evaluation would be analysed and must not be read as evidence that the redesign works. All outcomes were scripted from the specified behaviour of the two prototypes (baseline flaws vs redesign controls C1–C11), with a fixed random seed for times and ratings.
 
 ### F6.1–F6.5 Design, Counterbalancing & Per-Task Summaries (`T1–T6`, 72 attempts)
 Design as in the protocol: 6 simulated surrogate users, 6 tasks x 2 conditions = 72 scored trials; `SIM01–SIM03` Baseline first, `SIM04–SIM06` Redesign first; matched variants A/B; identical 5 min orientation and IFU access; separate simulated pilot excluded; no coaching.
