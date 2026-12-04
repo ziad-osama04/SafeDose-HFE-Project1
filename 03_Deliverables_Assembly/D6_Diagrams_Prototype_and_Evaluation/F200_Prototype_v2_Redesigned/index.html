@@ -153,7 +153,7 @@ function render(){
      var steps={'OCCL':'Check line and clamp, clear the blockage. Infusion is stopped and will NOT restart by itself.','AIR':'Remove air per IFU. Infusion is stopped.','DOOR':'Close and latch the door. Infusion is stopped.','BAT LOW':'Connect mains power. Delivery continues.','BAT END':'Connect mains power now. Infusion is stopped.','VTBI END':'VTBI complete. KVO 1.0 mL/h running. Decide next step.'}[S.alarm];
      h='<div class="big">'+S.alarm+'</div><p>'+steps+'</p><p>SILENCE gives at most 2 min; the alarm then returns. Audio cannot be switched off.</p>'+btn('CAUSE CLEARED','clear'); break;
    case 'handover':  // S8
-     h='<div><b>SHIFT HANDOVER</b> (one screen)</div><table style="width:100%;font-size:13px">'+
+     h='<div><b>SHIFT HANDOVER</b> (one screen)</div><div class="big">'+(S.running?'DELIVERING':'NOT DELIVERING')+'</div><table style="width:100%;font-size:13px">'+
        '<tr><td>Mode</td><td><b>'+(D.mode||'-')+'</b></td><td>State</td><td><b>'+(S.running?'DELIVERING':'NOT DELIVERING')+'</b></td></tr>'+
        '<tr><td>Rate / unit</td><td><b>'+(D.rate||'-')+' '+(D.unit||'')+'</b></td><td>Concentration</td><td><b>'+(D.conc||'-')+' mg/mL</b></td></tr>'+
        '<tr><td>Infused / VTBI</td><td><b>'+S.infused.toFixed(1)+' / '+(D.vtbi||'-')+' mL</b></td><td>Audio</td><td><b>ON</b></td></tr>'+
@@ -236,7 +236,7 @@ $('kPow').onclick=function(){
   if(S.on){ if(S.running){ return say('Infusion is running. Press STOP first, then POWER (prevents accidental power-off).'); } S.on=false; clearTimers(); log('POWER OFF'); }
   else { S.on=true; S.D=d0(); S.screen = (S.D.rate||S.draftFlag)?'recovery':'newcase'; log('POWER ON: self-test passed; NEW CASE required, audio ON'); }
   render(); };
-$('copy').onclick=function(){ try{navigator.clipboard.writeText(L.join('\n'));}catch(e){} };
+$('copy').onclick=function(){ try{navigator.clipboard.writeText(L.join('\n')).catch(function(){});}catch(e){} };
 $('clr').onclick=function(){ L.length=0; $('log').innerHTML=''; };
 // ---- evaluator helpers ----
 function quick(q){

@@ -180,7 +180,7 @@ function raise(a){
   log('ALARM '+a+' raised'); setSound(S.audioOff?'NONE (Audio-Off persistent)':'ALARM TONE'); hist('Alarm '+a); render();
 }
 function preset(p){ S.rate=5.0; S.unit='mg/h'; S.conc=2.0; S.vtbi=50; S.infused=12.3; log('Scenario: previous patient left 5.0 mg/h @ 2.0 mg/mL, Infused 12.3 mL'); render(); }
-function copyLog(){ try{ navigator.clipboard.writeText(L.join('\n')); }catch(e){} }
+function copyLog(){ try{ navigator.clipboard.writeText(L.join('\n')).catch(function(){}); }catch(e){} }
 render();
 </script>
 </body>

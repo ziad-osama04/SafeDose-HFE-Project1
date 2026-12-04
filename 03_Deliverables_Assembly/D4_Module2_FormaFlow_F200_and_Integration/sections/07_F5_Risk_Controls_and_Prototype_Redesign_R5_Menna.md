@@ -34,14 +34,14 @@
 | C1 | NEW CASE clears everything | L1 | P8, P7 | Initiating event | P₁ ↓↓ | More re-entry; transcription error |
 | C2 | Unit-first entry; unit change clears value | L1 | P8, P3 | Initiating event | P₁ ↓↓ | Wrong first unit choice |
 | C3 | Demo cannot deliver (amber, START blocked) | L1 | P8, P6 | Hazardous situation | P₁ ↓↓ | No live rehearsal |
-| C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | P₁ ↓ (D↓) | Skimming |
+| C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | D ↓; P₂ ↓ (does not prevent the entry error itself) | Skimming |
 | C5 | Distinct START/STOP, START hold 1 s, STOP always active | L2 | P7, P6 | Initiating event | P₁ ↓ | Slow start; gloved release |
 | C6 | Hard limit; soft limit with reason and second ID | L2 | P5, P8 | Hazardous situation | P₁ ↓ | Delayed legitimate high rate; ID sharing |
-| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | P₂ ↓ | Nuisance alarms |
+| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | D ↓; P₂ ↓ (does not prevent the cause) | Nuisance alarms |
 | C8 | Draft preserved, UNCONFIRMED banner | L2 | P6, P8 | Initiating event | P₁ ↓ | Stale draft resumed |
-| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | P₂ ↓ | Screen read without bedside check |
+| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Screen read without bedside check |
 | C10 | Runtime range, transport checklist | L3 | P6, P5 | Hazardous situation | P₁ ↓ | Wrong estimate |
-| C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | P₂ ↓ | Banner blindness |
+| C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Banner blindness |
 
 Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D change. All revised scores are PROJECTED until verified (F6 provides only formative evidence).
 

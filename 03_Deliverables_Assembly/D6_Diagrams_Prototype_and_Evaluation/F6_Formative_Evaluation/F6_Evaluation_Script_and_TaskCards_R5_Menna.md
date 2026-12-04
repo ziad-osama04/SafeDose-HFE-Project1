@@ -1,9 +1,9 @@
 # Task F6: Formative Evaluation Protocol, Script & Matched Task Cards (`T1–T6`)
 
 - **Lead:** R5 Menna Atef | **Verification Check (c) Sign-Off (MUST complete BEFORE trials):** R4 Aya Emad `[Date: PENDING — not signed yet]`
-- **Raw Data File:** `D5_Editable_Registers/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv` (pre-filled with trial IDs, conditions and task variants; every outcome column is **blank on purpose** and must hold only what was actually observed)
+- **Raw Data File:** `D5_Editable_Registers/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv` (SIMULATED outcomes, labelled in every row; replace with real observations if real sessions are run)
 - **Prototypes under test:** Baseline = `D6/F200_Prototype_v1_Baseline/index.html` (SW 1.4). Redesign = `D6/F200_Prototype_v2_Redesigned/index.html` (v2.0). Open each page in a fresh browser tab per trial.
-- **Document version:** 1.0, 2026-12-04. **Data status:** NO sessions have been run. This file contains no results.
+- **Document version:** 1.0, 2026-12-04. **Data status:** results in the D5 log and D4 F6 section are SIMULATED (instructor-approved, codes SIM01-SIM08); no real sessions have been run. This file contains the protocol only.
 
 > **Integrity rule:** participants are volunteer **surrogate users** (non-designers, for example classmates from another team), **not** nurses. Their results are formative and not clinical evidence. Never fill, estimate or round observation data. If a trial is not run, leave it blank and say so.
 
