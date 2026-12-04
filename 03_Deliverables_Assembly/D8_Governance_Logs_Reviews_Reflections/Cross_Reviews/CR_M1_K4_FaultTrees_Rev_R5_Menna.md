@@ -1,14 +1,16 @@
 # Half-Page Peer Cross-Review: M1 Task K4
 
 - **Lead Author:** R4 Aya Emad Abdellatef
-- **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[PENDING: date of review of Aya's finished K4]` | **R0 Reference:** `v1.1 SIGNED`
-- **Status:** **PRE-REVIEW CHECKLIST ONLY.** On 2026-12-04 `04_K4_Fault_Tree_Analysis_R4_Aya.md` is still an unfilled template (6 `[TODO]`), so no defect in her work can be reported yet. Do not submit this file until the two issues below are replaced with real findings from her draft.
+- **Assigned Peer Reviewer:** R5 Menna Atef
+- **Review Date:** 2026-12-04 | **R0 Reference:** 1.1
+- **Status:** Issues sent to R4; pending revision.
+- **Reviewed file:** `M1_K4_FaultTree_R4.pdf` / `.tex` (TE-K1 quantified, TE-K2 qualitative). The repository section `04_K4_Fault_Tree_Analysis_R4_Aya.md` is still a template, so this review covers the PDF draft.
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each basic event converted to the top-event basis with `1-(1-p)^n`. Reference values recomputed by the reviewer: I1 = 0.15148 (`np` = 0.16425), I2 = 0.19670 (`np` = 0.219), I3 = 0.11491 (`np` = 0.122), I4 = 0.005988 (`np` = 0.006). **Note:** R4's role guide states I1 ≈ 0.15145; the exact value is 0.15148. If the draft copies 0.15145 it should be corrected.]
-2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: gate structure. G1 (0.70) applies only to I1, I2, I4; G2 (0.20) only to I5; G3 (0.01) only to I6; I3 has no device limit. CCF1 (0.03) must enter an OR gate above `H2 AND H3` (0.012) and not be multiplied as independent. Exact OR for H: 1 − 0.94 × 0.988 × 0.97 × 0.92 = 0.17121 (naive sum 0.182).]
+## Verification performed
+I recomputed the TE-K1 chain from the input record: I1 0.1515, I2 0.1967, I3 0.1149, I4 0.0060 (exact conversion); bolus-path 0.3225 x 0.70 = 0.2257; O = 0.3202; N = 0.0416; H = 0.1712; P(TE-K1) = O x H x 0.30 = 0.0164 per user-year. The rare-event comparison (O 0.349, H 0.182), the 197 users (12,000 x 0.0164), the contribution ranking (I2 31.8%, I3 27.6%, I1 23.2%, H4 42.1%, H1 30.9%, CCF1 15.0%, H2 5.9%) and the I5 sensitivity (0.0184) all match. Cut-set counts (6 x 4 = 24 for TE-K1, 6 x 2 = 12 for TE-K2) are correct.
 
-**Other items to verify:** top-event P × 12,000 users uses P₂ = 0.30; minimal cut sets listed; TE-K2 covers all six causes; comparison with the R0 per-user-year scale and Severity Critical/Catastrophic.
+## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
+1. **Issue 1 (Section 7 uses the superseded R0 v1.0 scale):** The report states "R0 version used: v1.0" and classifies 0.0164 per user-year as "Level 5, Frequent (>= 10^-2)". R0 v1.1 corrected Appendix A: the per-user-year bands are Probable 10^-2 <= p < 10^-1 and Frequent >= 10^-1, so 0.0164 is **Level 4, Probable**. Critical x Probable is still **Unacceptable**, so the decision is unchanged, but the level, the version and the section reference are wrong. Resolution: cite R0 v1.1, change to Level 4 Probable, and re-check the "decision does not change" sentence against the v1.1 matrix.
+2. **Issue 2 (the TE-K1 figure cannot be reconciled with its top value):** The top AND gate shows inputs 0.320 and 0.171, whose product is 0.0548, but the top event is labelled 0.0164. The difference is P2 = 0.30, which is not drawn as a node. A reader checking the figure arithmetic will see a mismatch. Resolution: show the gate output as 0.0548 (occurrence) and add P2 = 0.30 as a labelled conditional step to 0.0164 (harm), or add P2 as a third input.
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for K4 draft)
+**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Issues sent to R4; pending revision

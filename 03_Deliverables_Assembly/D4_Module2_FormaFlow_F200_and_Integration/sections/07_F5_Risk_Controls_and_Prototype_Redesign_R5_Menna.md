@@ -47,7 +47,7 @@ Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D ch
 
 ### F5.4–F5.6 Connected Screens, Physical Controls, State-Transition Diagram & 5 Device Behaviours
 
-**Nine connected screens/states in both prototypes** (baseline v1 mirrors Doc 3; redesign v2 implements C1–C11):
+**Nine required comparison points** (the redesign implements all nine; the baseline intentionally reproduces the legacy gaps described in Doc 3 rather than adding redesigned functions):
 
 | # | Required screen | v1 Baseline (SW 1.4) | v2 Redesign |
 |---|---|---|---|
@@ -56,10 +56,10 @@ Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D ch
 | S3 | Numeric Entry | keypad, "Save value? OK?", 20-s silent discard | unit beside value, 15-s warning, draft kept (C2, C8) |
 | S4 | Final Review | REVIEW shows rate and VTBI only | full review, limits, hold START (C4–C6) |
 | S5 | Running Status | green READY with tiny icon | DELIVERING banner, rate+unit+concentration (C11) |
-| S6 | Interruption Recovery | none (draft lost) | Recovery: resume, discard, review to restart (C8) |
+| S6 | Interruption Recovery | **No recovery screen**: after 20 s the draft is silently discarded; this is the baseline failure being demonstrated | Recovery screen: resume, discard, review to restart (C8) |
 | S7 | Alarm Response | red header; SILENCE 120 s; hold 3 s = Audio Off | no Audio Off, 2 min, re-arm (C7) |
 | S8 | Shift Handover | info over STATUS, DETAILS, OPTIONS, HISTORY | one Handover screen (C9) |
-| S9 | Power/Transport | 4 bars | runtime range, checklist (C10) |
+| S9 | Power/Transport | STATUS shows four battery bars; no runtime estimate or transport checklist | Runtime range and transport checklist (C10) |
 
 **Physical controls vs states (F5.5).** Diagram below; table summarises allowed and blocked actions.
 
@@ -157,9 +157,14 @@ Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it
 4. C10 and C5 have no pre-set acceptance criterion in AC1–AC5; their F6 evidence is descriptive only.
 - **M2_08 rows:** the proposed rows are in the file `M2_08_proposed_rows_from_R5.csv` (handed to R6 Nada, who owns `M2_08`). `[ACTION: R6 Nada to paste the rows; R5 does not edit that file.]`
 
+### Prototype verification note (source-level audit, 2026-12-04)
+- The v1 source contains the legacy screens `home`, `menu`, `program`, `unit`, `prof`, `modeSel`, `newcase`, `entry`, `save`, `limit`, `review`, `status`, `details`, `options` and `history`. It has **no Recovery screen** and **no dedicated Handover screen**; those omissions are intentional baseline behaviours, not claims that v1 implements C8/C9.
+- The v2 source contains the redesigned `newcase`, `context`, `entry`, `review`, `running`, `stopped/recovery`, `alarm`, `handover` and `power` states. The `recovery` and `handover` behaviours are present in the source.
+- Both inline JavaScript blocks passed `node --check` (syntax validation). A headless visual browser capture did not complete in this environment, so this audit does **not** claim a successful end-to-end visual or interaction test. Run the scripted unsafe-action checks U1–U8 manually in a browser before treating AC6 as verified.
+
 ### How this was derived
 - Risks chosen by severity from Doc 3 flaws; each control is mapped to the hazard-chain step it changes (initiating event, hazardous situation, detection).
-- Counts: 11 controls (3 L1, 5 L2, 3 L3), 9 screens, 3 alternatives per top risk, 6 criteria. Prototypes were tested with an automated browser script for the flaws (v1) and for blocks (v2).
+- Counts: 11 controls (3 L1, 5 L2, 3 L3), 9 required comparison points, 3 alternatives per top risk, 6 criteria. Redesign scores remain PROJECTED until independently verified.
 
 ### Oral defense questions
 1. Why is C3 (Demo cannot deliver) L1 while C9 (handover screen) is L3?
