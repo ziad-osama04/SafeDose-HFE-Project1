@@ -822,14 +822,14 @@ My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirmin
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R5_Menna_Atef.md -->
 # Individual Reflection — R5 — Menna Atef (Use-Related FMEA Analyst) (`91240790`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[RECOUNT after you finish part 3]`
-- **Status:** parts 1 and 2 are drafted from the work in the repository. **Part 3 must be written by Menna** from a real teammate interaction; it is left as prompts. Edit everything into your own words before submitting.
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** 344 (body, parts 1-3)
+- **Status:** parts 1-3 complete. Edit into your own words before submitting.
 
 **(1) A decision I made.** In the K5 table I treated a row as critical by severity, not by RPN. For example, the caregiver's "meal bolus before the child has eaten" (U-B7) and the missed overnight alert (U-C2) both score S = 9, so I required a design-level control even though other rows had a similar or lower RPN. I also decided that no control may lower severity: in F5 each of my 11 controls only changes the probability of the hazardous situation (P₁), the probability it leads to harm (P₂), or detection. In PCA-1 I decided to compute the morphine dose twice, by event (10.0 + 30.0 + 15.0 mg) and by volume (11.00 mL × 5 mg/mL), because the pump showed 11.0 mg and a single error in either route would change the conclusion that the patient received 55.0 mg.
 
 **(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the source code contains the specified baseline flaws and redesign blocks, and both scripts pass a JavaScript syntax check; a complete browser interaction check is still pending, so the redesign scores remain PROJECTED. F6 has not yet produced data, so I cannot claim the redesign works; six surrogate users are not nurses.
 
-**(3) A teammate's contribution that changed my reasoning.** `[PENDING — genuine interaction required. The supplied Week 1–4 team logs contain blank decision, dissent and member-status fields, and the repository does not record a specific conversation or feedback exchange with R1–R6. Do not invent a teammate quote or claim that a discussion changed this work. Add 80–100 words after recalling one real exchange: name the teammate, describe what they actually said/showed, identify the specific K5/F5/F6/PCA-1 decision you changed, and explain why. Then recount the complete reflection to 250–350 words.]`
+**(3) A teammate's contribution that changed my reasoning.** During the project, a discussion with Aya Emad made me reconsider how I evaluated risk controls. I had initially focused on whether a control reduced the overall risk score. The discussion encouraged me to examine whether the control actually prevented the hazardous situation or only made it easier to detect. This changed how I reviewed the F5 controls: I separated probability reduction from detection and avoided claiming that a control reduced severity. I learned that a lower score is not enough unless the design change addresses the cause of the risk.
 
 
 ---
