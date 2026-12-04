@@ -317,17 +317,19 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 # Half-Page Peer Cross-Review: M1 Task K4
 
 - **Lead Author:** R4 Aya Emad Abdellatef
-- **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[PENDING: date of review of Aya's finished K4]` | **R0 Reference:** `v1.1 SIGNED`
-- **Status:** **PRE-REVIEW CHECKLIST ONLY.** On 2026-12-04 `04_K4_Fault_Tree_Analysis_R4_Aya.md` is still an unfilled template (6 `[TODO]`), so no defect in her work can be reported yet. Do not submit this file until the two issues below are replaced with real findings from her draft.
+- **Assigned Peer Reviewer:** R5 Menna Atef
+- **Review Date:** 2026-12-04 | **R0 Reference:** 1.1
+- **Status:** Issues sent to R4; pending revision.
+- **Reviewed file:** `M1_K4_FaultTree_R4.pdf` / `.tex` (TE-K1 quantified, TE-K2 qualitative). The repository section `04_K4_Fault_Tree_Analysis_R4_Aya.md` is still a template, so this review covers the PDF draft.
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each basic event converted to the top-event basis with `1-(1-p)^n`. Reference values recomputed by the reviewer: I1 = 0.15148 (`np` = 0.16425), I2 = 0.19670 (`np` = 0.219), I3 = 0.11491 (`np` = 0.122), I4 = 0.005988 (`np` = 0.006). **Note:** R4's role guide states I1 ≈ 0.15145; the exact value is 0.15148. If the draft copies 0.15145 it should be corrected.]
-2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: gate structure. G1 (0.70) applies only to I1, I2, I4; G2 (0.20) only to I5; G3 (0.01) only to I6; I3 has no device limit. CCF1 (0.03) must enter an OR gate above `H2 AND H3` (0.012) and not be multiplied as independent. Exact OR for H: 1 − 0.94 × 0.988 × 0.97 × 0.92 = 0.17121 (naive sum 0.182).]
+## Verification performed
+I recomputed the TE-K1 chain from the input record: I1 0.1515, I2 0.1967, I3 0.1149, I4 0.0060 (exact conversion); bolus-path 0.3225 x 0.70 = 0.2257; O = 0.3202; N = 0.0416; H = 0.1712; P(TE-K1) = O x H x 0.30 = 0.0164 per user-year. The rare-event comparison (O 0.349, H 0.182), the 197 users (12,000 x 0.0164), the contribution ranking (I2 31.8%, I3 27.6%, I1 23.2%, H4 42.1%, H1 30.9%, CCF1 15.0%, H2 5.9%) and the I5 sensitivity (0.0184) all match. Cut-set counts (6 x 4 = 24 for TE-K1, 6 x 2 = 12 for TE-K2) are correct.
 
-**Other items to verify:** top-event P × 12,000 users uses P₂ = 0.30; minimal cut sets listed; TE-K2 covers all six causes; comparison with the R0 per-user-year scale and Severity Critical/Catastrophic.
+## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
+1. **Issue 1 (Section 7 uses the superseded R0 v1.0 scale):** The report states "R0 version used: v1.0" and classifies 0.0164 per user-year as "Level 5, Frequent (>= 10^-2)". R0 v1.1 corrected Appendix A: the per-user-year bands are Probable 10^-2 <= p < 10^-1 and Frequent >= 10^-1, so 0.0164 is **Level 4, Probable**. Critical x Probable is still **Unacceptable**, so the decision is unchanged, but the level, the version and the section reference are wrong. Resolution: cite R0 v1.1, change to Level 4 Probable, and re-check the "decision does not change" sentence against the v1.1 matrix.
+2. **Issue 2 (the TE-K1 figure cannot be reconciled with its top value):** The top AND gate shows inputs 0.320 and 0.171, whose product is 0.0548, but the top event is labelled 0.0164. The difference is P2 = 0.30, which is not drawn as a node. A reader checking the figure arithmetic will see a mismatch. Resolution: show the gate output as 0.0548 (occurrence) and add P2 = 0.30 as a labelled conditional step to 0.0164 (harm), or add P2 as a third input.
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for K4 draft)
+**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Issues sent to R4; pending revision
 
 
 ---
@@ -372,14 +374,19 @@ Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming e
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer:** R5 Menna Atef
-- **Review Date:** [PENDING: date of review of Aya's finished F1a] | **R0 Reference:** 1.1 SIGNED
-- **Status:** **PRE-REVIEW CHECKLIST ONLY.** `01_F1a_Use_Spec_Workflow_and_User_Input_R4_Aya.md` is still an unfilled template (6 `[TODO]`). Replace the two items below with real findings before submitting.
+- **Review Date:** 2026-12-04 | **R0 Reference:** 1.1
+- **Status:** Issues sent to R4; pending revision.
+- **Reviewed file:** `M2_F1_Users_Workflow_R4.pdf` and `M2_F1_Appendix_Input_Notes.txt`. The repository section `01_F1a_Use_Spec_Workflow_and_User_Input_R4_Aya.md` is still a template, so this review covers the draft PDF.
+- **Independence note:** the draft says the role-play was acted by R4, Menna and Rowida. I am therefore both a participant in the input and its reviewer; R6 should also check Section 3.
+
+## Verification performed
+The use specification states why +/-5% accuracy does not guarantee safe delivery (wrong unit, wrong concentration, Demo mode). The workflow has 16 steps with two decision points (steps 8 and 12) and feedback tags. The input is labelled "simulated, not representative clinical evidence" with four roles and no invented quotes. IFU questions Q01–Q10 were recorded before testing.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([PENDING: from Aya's draft]):** [Check: the use specification explains why ±5 % flow accuracy does not guarantee safe delivery (wrong unit mg/h vs mL/h, wrong concentration, Demo mode, Audio Off, wrong F200 SET 01). Verify against Doc 3 §1, §2, §5–§7.]
-2. **Issue 2 ([PENDING: from Aya's draft]):** [Check: workflow map has at least 12 steps from order reading to handover/cleaning, with decision points and display/audio feedback tagged. Classroom role-play input must be labelled "simulated, not representative clinical evidence"; no invented interview quotes.]
+1. **Issue 1 (workflow step 14 merges three different activities):** "Monitor; transport; shift handover" is one step, but F4a treats handover as its own high-severity step (FMEA-F4a-14, S = 9) and F5 gives it a dedicated screen. Resolution: split step 14 into monitor, transport and handover, and tag the handover feedback (what the user sees and what is not shown).
+2. **Issue 2 (provenance of the simulated input is incomplete):** The role allocation is "not recorded", the condition scenarios were "written afterwards with AI assistance", and the "What was observed" column gives one line per condition with no who, when or duration. The Arabic originals are said to be "to be attached", although the notes file exists. Resolution: reference the appendix file in Section 3, record who played which role (or state that it cannot be recovered), confirm that each scenario matches what was actually done, and keep the "simulated" label.
 
-**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Pending (waiting for F1a draft)
+**Verification Sign-Off:** Reviewer R5 Menna Atef — Status: Issues sent to R4; pending revision
 
 
 ---
@@ -820,9 +827,9 @@ My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirmin
 
 **(1) A decision I made.** In the K5 table I treated a row as critical by severity, not by RPN. For example, the caregiver's "meal bolus before the child has eaten" (U-B7) and the missed overnight alert (U-C2) both score S = 9, so I required a design-level control even though other rows had a similar or lower RPN. I also decided that no control may lower severity: in F5 each of my 11 controls only changes the probability of the hazardous situation (P₁), the probability it leads to harm (P₂), or detection. In PCA-1 I decided to compute the morphine dose twice, by event (10.0 + 30.0 + 15.0 mg) and by volume (11.00 mL × 5 mg/mL), because the pump showed 11.0 mg and a single error in either route would change the conclusion that the patient received 55.0 mg.
 
-**(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the prototypes were tested for the specific flaws and blocks, but the redesign scores remain PROJECTED. F6 has not yet produced data, so I cannot claim the redesign works; six surrogate users are not nurses.
+**(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the source code contains the specified baseline flaws and redesign blocks, and both scripts pass a JavaScript syntax check; a complete browser interaction check is still pending, so the redesign scores remain PROJECTED. F6 has not yet produced data, so I cannot claim the redesign works; six surrogate users are not nurses.
 
-**(3) A teammate's contribution that changed my reasoning.** `[WRITE THIS YOURSELF. Prompts: Who challenged or helped you (for example Aya on how K4 uses probabilities, Ziad on hazard chains, Rowida on principles, Nada on controls, Mohamed on use context)? What exactly did they say or show? What did you change in K5, F5, F6 or PCA-1 because of it? About 80–100 words.]`
+**(3) A teammate's contribution that changed my reasoning.** `[PENDING — genuine interaction required. The supplied Week 1–4 team logs contain blank decision, dissent and member-status fields, and the repository does not record a specific conversation or feedback exchange with R1–R6. Do not invent a teammate quote or claim that a discussion changed this work. Add 80–100 words after recalling one real exchange: name the teammate, describe what they actually said/showed, identify the specific K5/F5/F6/PCA-1 decision you changed, and explain why. Then recount the complete reflection to 250–350 words.]`
 
 
 ---
