@@ -1,7 +1,46 @@
 %% Task F4b Tree 2: Therapy Interruption Not Detected & Recovered Within 5 Min (Lead: R2 Rowida | Rev: R3 Ziad, R5 Menna)
-%% Exposure basis: per interruption event (>=6 distinct basic events + safeguard-failure branch)
+%% Exposure basis: per active-case interruption event | Case time limit = 5 min (teaching case only)
+%% Basic-event classes: [UA]=Use Action, [UO]=Use Omission, [DC]=Design Condition, [TF]=Technical Failure, [EC]=External Condition, [HE]=House/Exposure
 flowchart TD
-    TE["T2: Interruption Not Detected & Recovered Within 5 min (/interruption)"] --> AND_T2{{"AND"}}
-    AND_T2 --> INT_EV(("External/Conditioning: Delivery-Stopping Interruption Occurs [OCCL / AIR / DOOR / BAT END]"))
-    AND_T2 --> OR_REC{{"OR: Detection & Recovery Fail Within 5 min"}}
-    %% TODO: Expand >=6 distinct basic events (Audio Off persistent 3s SILENCE, 120s mute, Demo/READY mimicry, speaker covered, absent staff, delayed handover)
+    TOP2["TOP-2: Interruption Not Detected & Recovered Within 5 Min (/interruption)"] --> AND_T2{{"AND"}}
+    AND_T2 --> HE2[/"HE2 [HE]: Therapy stopped or not delivering during active case"/]
+    AND_T2 --> X["X: Interruption Not Detected and Recovered Within 5 Min"]
+    X --> OR_X{{"OR"}}
+    OR_X --> ND["ND: Interruption Not Detected Within 5 Min"]
+    OR_X --> NR["NR: Detected, But Delivery Not Recovered Within 5 Min"]
+
+    ND --> OR_ND{{"OR"}}
+    OR_ND --> NDS["ND-S: Stopped State Not Detected Within 5 Min"]
+    OR_ND --> NDD["ND-D: Demo Mode Not Noticed"]
+
+    NDS --> AND_NDS{{"AND"}}
+    AND_NDS --> N1(("N1 [DC]: Green READY header shown while stopped (IFU §3)"))
+    AND_NDS --> N2(("N2 [DC]: Stopped state shown only by 2-bar icon (IFU §3)"))
+    AND_NDS --> N4["N4: Nobody checks state symbol in time"]
+    AND_NDS --> AUD["AUD: Audible alarm does not reach staff"]
+    AND_NDS --> N8(("N8 [DC]: No remote alarm notification (IFU §2)"))
+
+    N4 --> OR_N4{{"OR"}}
+    OR_N4 --> N4a(("N4a [UO]: State symbol or STATUS not checked (IFU §6, §8)"))
+    OR_N4 --> EX1[/"EX1 [EC]: Workload, interruption, or handover"/]
+
+    AUD --> OR_AUD{{"OR"}}
+    OR_AUD --> N5(("N5 [DC]: Audio off kept after 3 s SILENCE hold (IFU §8)"))
+    OR_AUD --> N6(("N6 [UA]: 120 s silence active when alarm starts (IFU §8)"))
+    OR_AUD --> N7(("N7 [EC]: Ambient noise, distance, or blocked speaker (IFU §2)"))
+
+    NDD --> AND_NDD{{"AND"}}
+    AND_NDD --> N9(("N9 [DC]: Demo stays ON through NEW CASE & power cycle (IFU §7)"))
+    AND_NDD --> N10(("N10 [UO]: Small d marker missed while counters advance (IFU §3, §7)"))
+
+    NR --> AND_NR{{"AND"}}
+    AND_NR --> REC["REC-FAIL: Recovery Action Fails to Restore Delivery"]
+    AND_NR --> N17(("N17 [UO]: No check that triangle & Infused advance after restart (IFU §6, §8)"))
+
+    REC --> OR_REC{{"OR"}}
+    OR_REC --> DC1(("DC1 [DC]: 20 s entry timeout discards edit (IFU §7)"))
+    OR_REC --> N11(("N11 [UA]: ACK pressed believing it restarts delivery (IFU §8)"))
+    OR_REC --> N12(("N12 [UA]: START pressed against unresolved OCCL (IFU §2, §8)"))
+    OR_REC --> N14(("N14 [EC]: No external supply on BAT END (IFU §8, §9)"))
+    OR_REC --> N15(("N15 [TF]: Aged battery ends again; bars mislead (IFU §9)"))
+    OR_REC --> N16(("N16 [EC]: Set or clamp fault requires new set (IFU §2, §4)"))

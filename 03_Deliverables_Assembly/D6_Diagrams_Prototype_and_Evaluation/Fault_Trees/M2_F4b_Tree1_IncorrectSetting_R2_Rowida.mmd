@@ -1,13 +1,50 @@
 %% Task F4b Tree 1: Incorrect Programmed Delivery Setting Reaches Simulated Admin (Lead: R2 Rowida | Rev: R3 Ziad, R5 Menna)
-%% Exposure basis: per programming opportunity | Teaching dataset: U = A AND B, V = C AND D, T = U OR V, H|T = 0.10
+%% Exposure basis: per programming opportunity | Teaching dataset: U = A AND (B|A), V = C AND (D|C), T = U OR V, H|T = 0.10
+%% Basic-event classes: [UA]=Use Action, [UO]=Use Omission, [DC]=Design Condition, [EC]=External Condition, [HE]=House/Exposure
 flowchart TD
-    T["T: Incorrect Programmed Setting Reaches Administration (/prog opp)"] --> OR_UV{{"OR"}}
-    OR_UV --> U["U: Wrong Numeric Rate Reaches Start"]
-    OR_UV --> V["V: Wrong Unit/Conc Context Reaches Start"]
+    TOP1["TOP-1: Incorrect Programmed Delivery Setting Reaches Simulated Administration (/prog opp)"] --> AND_TOP{{"AND"}}
+    AND_TOP --> HE1[/"HE1 [HE]: Live mode, set loaded, START confirmed (exposure condition)"/]
+    AND_TOP --> T["T: Unsafe Setting Stored at START (T = U OR V)"]
+    T --> OR_UV{{"OR"}}
+    OR_UV --> U["U: Wrong Numeric Rate Reaches START (U = A AND B|A)"]
+    OR_UV --> V["V: Wrong Unit/Concentration Context Reaches START (V = C AND D|C)"]
+
     U --> AND_U{{"AND"}}
-    AND_U --> A(("A: Wrong numeric rate / decimal entered [0.020]"))
-    AND_U --> B(("B|A: Final check fails to intercept [0.25]"))
+    AND_U --> A["A: Wrong Numeric Rate Entered or Discarded [0.020]"]
+    AND_U --> BA["B|A: Final Check Fails to Intercept [0.25]"]
+
+    A --> OR_A{{"OR"}}
+    OR_A --> A1(("A1 [UA]: Digit or decimal slip on keypad (IFU §6)"))
+    OR_A --> A3(("A3 [UA]: Order misread or mis-transcribed (Brief §7)"))
+    OR_A --> A2["A2: 20 s timeout discards edit during interruption"]
+    A2 --> AND_A2{{"AND"}}
+    AND_A2 --> DC1(("DC1 [DC]: 20 s timeout silently discards digits (IFU §7)"))
+    AND_A2 --> EX1[/"EX1 [EC]: Workload, interruption, or handover"/]
+
+    BA --> AND_BA{{"AND"}}
+    AND_BA --> B1["B1: Start review OK? given without comparing order"]
+    AND_BA --> B2(("B2 [EC]: Second check missing or not independent"))
+    AND_BA --> B3["B3: Library limit does not block entry"]
+    B1 --> OR_B1{{"OR"}}
+    OR_B1 --> B1a(("B1a [UO]: Generic OK? accepted without check (IFU §3, §6)"))
+    OR_B1 --> EX1
+    B3 --> OR_B3{{"OR"}}
+    OR_B3 --> B3a(("B3a [DC]: Basic profile in use; no drug limits (IFU §6)"))
+    OR_B3 --> B3b(("B3b [UA]: CONTINUE pressed on Check value (IFU §6)"))
+    OR_B3 --> B3c(("B3c [DC]: Wrong value inside advisory range (IFU §6)"))
+
     V --> AND_V{{"AND"}}
-    AND_V --> C(("C: Wrong unit or conc context selected [0.010]"))
-    AND_V --> D(("D|C: Context check fails to intercept [0.40]"))
-    %% TODO: Expand full >=6 basic events + safeguard-failure branches per F4b.1-F4b.3
+    AND_V --> C["C: Wrong Unit or Concentration Context [0.010]"]
+    AND_V --> DC["D|C: Context Check Fails to Intercept [0.40]"]
+
+    C --> OR_C{{"OR"}}
+    OR_C --> C1(("C1 [DC]: Previous unit kept after NEW CASE (IFU §5)"))
+    OR_C --> C2(("C2 [DC]: Unit changed, numeric rate not converted (IFU §5)"))
+    OR_C --> C3(("C3 [DC]: Old concentration kept for new solution (IFU §5)"))
+
+    DC --> AND_DC{{"AND"}}
+    AND_DC --> D1(("D1 [DC]: Start review omits unit & concentration (IFU §6)"))
+    AND_DC --> D2["D2: STATUS > DETAILS not checked in time"]
+    D2 --> OR_D2{{"OR"}}
+    OR_D2 --> D2a(("D2a [UO]: STATUS > DETAILS not opened/compared (IFU §6)"))
+    OR_D2 --> EX1

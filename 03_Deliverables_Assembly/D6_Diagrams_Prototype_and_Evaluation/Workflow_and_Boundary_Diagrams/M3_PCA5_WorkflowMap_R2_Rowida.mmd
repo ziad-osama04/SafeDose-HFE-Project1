@@ -1,4 +1,13 @@
 %% Task PCA-5.1: 10-Stage PCA Clinical Workflow Map (Lead: R2 Rowida | Rev: R4 Aya)
+%% Shows all workflow stages from Prescription to Discontinuation & Review with Westbrook IR-2026-04417 failure points
 flowchart LR
-    W01["1. Prescribe"] --> W02["2. Dispense / Stock ADC"] --> W03["3. Retrieve Syringe"] --> W04["4. Program Pump"] --> W05["5. Verify (2nd Check)"]
-    W05 --> W06["6. Start Infusion"] --> W07["7. Monitor Patient"] --> W08["8. Respond to Alarms"] --> W09["9. Educate Visitors"] --> W10["10. Change Syringe / Discontinue"]
+    W01["1. Prescribe<br/>PU-01: 1 mg/mL order<br/>PU-02: No STOP-BANG"] --> W02["2. Dispense & Stock<br/>PU-03: 5 mg/mL in A4 next to A3<br/>PU-04: Look-alike labels"]
+    W02 --> W03["3. Retrieve<br/>PU-05: Call-bell interruption at ADC<br/>PU-06: Barcode DISABLED"]
+    W03 --> W04["4. Program<br/>PU-07/08: 1 mg/mL default + ENTER<br/>PU-09/10: Mass-only review"]
+    W04 --> W05["5. Verify 2nd Check<br/>PU-11: Hidden rear label<br/>PU-12: ENTER only, no ID"]
+    W05 --> W06["6. Start Infusion<br/>PU-13: Mass-based limits<br/>blind to 5x conc"]
+    W06 --> W07["7. Monitor Patient<br/>PU-14: O2 masks SpO2<br/>PU-15/16: Vol 3/10 & artefact<br/>PU-17/18: Missed check & sedation"]
+    W07 --> W08["8. Educate Visitors<br/>PU-19: Unlabelled handset;<br/>daughter proxy PCA"]
+    W08 --> W09["9. Respond to Alarms<br/>PU-20: 30-min delay<br/>to spot mismatch"]
+    W09 --> W10["10. Change Syringe<br/>PU-21: Gap on re-selection<br/>at swap"]
+    W10 --> W11["11. Discontinue & Review<br/>PU-22: Pump returned next day;<br/>no device hold"]
