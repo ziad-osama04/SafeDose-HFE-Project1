@@ -2,39 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>FormaFlow F200 Baseline Prototype (SW 1.4 — Faithful to Doc 3)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormaFlow F200 Baseline Prototype (SW 1.4 - Faithful to Doc 3)</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #e2e8f0; display: flex; justify-content: center; padding: 20px; }
+  body { font-family: Arial, sans-serif; background: #e2e8f0; margin: 0; padding: 16px; color:#0f172a; }
+  .wrap { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
   .pump { background: #cbd5e1; border: 3px solid #475569; border-radius: 10px; width: 460px; padding: 16px; }
-  .screen { background: #0f172a; color: #f8fafc; height: 290px; border: 3px solid #1e293b; border-radius: 4px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
-  .ready-bar { background: #059669; color: #fff; text-align: center; font-weight: bold; padding: 6px; font-size: 18px; }
-  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .key { background: #64748b; color: #fff; border: none; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+  .screen { background: #0f172a; color: #f8fafc; height: 330px; border: 3px solid #1e293b; border-radius: 4px; display: flex; flex-direction: column; overflow:hidden; }
+  .hdr { text-align:center; font-weight:bold; padding:6px; font-size:18px; color:#fff; }
+  .hdr.green { background:#059669; } .hdr.red { background:#dc2626; } .hdr.amber { background:#d97706; }
+  .body { flex:1; padding:8px 12px; font-size:15px; overflow:auto; }
+  .body .row { margin:4px 0; }
+  .strip { display:flex; justify-content:space-between; align-items:center; background:#1e293b; padding:5px 8px; font-size:12px; }
+  .strip button, .btn { background:#334155; color:#fff; border:1px solid #64748b; border-radius:3px; padding:5px 9px; cursor:pointer; font-size:13px; margin:2px; }
+  .pad { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:6px; }
+  .keys { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:12px; }
+  .key { background:#64748b; color:#fff; border:none; padding:12px 4px; font-weight:bold; cursor:pointer; border-radius:4px; font-size:13px; }
+  .tiny { font-size:10px; opacity:.8; }
+  .side { width:330px; background:#fff; border:1px solid #94a3b8; border-radius:8px; padding:12px; font-size:13px; }
+  .side h3 { margin:6px 0; font-size:14px; }
+  #log { height:150px; overflow:auto; background:#f1f5f9; border:1px solid #cbd5e1; padding:4px; font-family:monospace; font-size:11px; }
+  .sound { margin-top:8px; font-weight:bold; }
 </style>
 </head>
 <body>
-<!-- TODO (R5 Menna + Team): Build faithful SW 1.4 behavior per Document 3 (DO NOT silently fix baseline flaws!).
-     Must accurately model: green READY header when stopped/Demo, missing unit/conc on Rate & Start Review,
-     NEW CASE retaining Rate/Unit/Conc/AudioOff, unit switch NOT converting numeric rate, 20s silent timeout,
-     3s SILENCE persistent Audio Off, adjacent equal grey START/STOP keys, soft Continue on Library limit. -->
-<div class="pump">
-  <div class="screen">
-    <div class="ready-bar" id="hdr">READY (SW 1.4 Baseline)</div>
-    <div id="body" style="padding:10px;">
-      <div>Rate: <strong>10.0</strong> (Unit hidden in STATUS &gt; DETAILS)</div>
-      <div>VTBI: <strong>50.0 mL</strong></div>
-      <div>Infused: <strong>0.0 mL</strong></div>
+<h2 style="text-align:center;margin:4px">FormaFlow F200 &mdash; BASELINE (SW 1.4, IFU EN 014 Rev A)</h2>
+<p style="text-align:center;margin:2px 0 12px;font-size:13px">Faithful reproduction of Doc 3 behaviour, <b>including its flaws</b>. Library limit values are illustrative (not from Doc 3). All data are simulated.</p>
+<div class="wrap">
+  <div>
+    <div class="pump">
+      <div class="screen">
+        <div class="hdr green" id="hdr">READY</div>
+        <div class="body" id="body"></div>
+        <div class="strip"><span id="menuArea"></span><span id="strip"></span></div>
+      </div>
+      <div class="keys">
+        <button class="key" id="kStart">START</button>
+        <button class="key" id="kStop">STOP</button>
+        <button class="key" id="kSil">SILENCE<br><span class="tiny">hold 3 s</span></button>
+        <button class="key" id="kPow">POWER</button>
+      </div>
     </div>
-    <div style="display:flex; justify-content:space-between; background:#1e293b; padding:5px; font-size:12px;">
-      <button onclick="alert('TODO: Implement MENU > PROGRAM / OPTIONS / STATUS / HISTORY')">MENU</button>
-      <span id="status-strip">|| &nbsp; Plug &nbsp; L &nbsp; Audio-On</span>
-    </div>
+    <div class="sound" id="sound">Sound: -</div>
   </div>
-  <div class="keys">
-    <button class="key" onclick="alert('TODO: Start Review screen (no unit/conc!)')">START</button>
-    <button class="key" onclick="alert('TODO: Stop infusion, retain values')">STOP</button>
-    <button class="key" onclick="alert('TODO: Short=120s; Hold 3s=Persistent Audio Off')">SILENCE</button>
+  <div class="side">
+    <h3>Evaluator panel (not part of the device)</h3>
+    <div>Simulate event:
+      <button class="btn" onclick="raise('OCCL')">OCCL</button>
+      <button class="btn" onclick="raise('AIR')">AIR</button>
+      <button class="btn" onclick="raise('DOOR')">DOOR</button>
+      <button class="btn" onclick="raise('BAT LOW')">BAT LOW</button>
+      <button class="btn" onclick="raise('VTBI END')">VTBI END</button>
+    </div>
+    <div style="margin-top:6px">Load scenario:
+      <button class="btn" onclick="preset('mgh')">Previous patient: 5 mg/h @ 2 mg/mL</button>
+    </div>
+    <h3>Observer log</h3>
+    <div id="log"></div>
+    <button class="btn" onclick="copyLog()">Copy log</button>
+    <button class="btn" onclick="L.length=0;document.getElementById('log').innerHTML=''">Clear</button>
   </div>
 </div>
+<script>
+// ---- State (SW 1.4 per Doc 3 as summarised in the repository reference index) ----
+var TIMEOUT_MS = (new URLSearchParams(location.search).get('timeout')|0) || 20000;   // 20 s silent entry timeout
+var S = { on:true, screen:'home', running:false, mode:'Live', profile:'Basic', rate:10.0, unit:'mL/h', conc:null,
+          vtbi:50.0, infused:0.0, audioOff:false, silencedUntil:0, alarm:null, battery:4, hist:[], entry:null, review:false, over:false };
+var L = [], timer = null, holdT = null;
+function t(){ return new Date().toLocaleTimeString(); }
+function log(m){ L.push(t()+'  '+m); var d=document.getElementById('log'); d.innerHTML+=t()+'  '+m+'<br>'; d.scrollTop=d.scrollHeight; }
+function hist(m){ S.hist.unshift(m); if(S.hist.length>20) S.hist.pop(); }          // 20 rows, no old/new values, no operator ID
+function $(i){ return document.getElementById(i); }
+function setSound(m){ $('sound').textContent='Sound: '+m; }
+
+function render(){
+  var h=$('hdr'), b=$('body'), st=$('strip'), mn=$('menuArea');
+  if(!S.on){ h.className='hdr'; h.style.background='#111'; h.textContent=''; b.innerHTML='<div style="text-align:center;margin-top:100px;color:#64748b">(device off)</div>'; st.textContent=''; mn.innerHTML=''; return; }
+  h.style.background='';
+  // FLAW: header is green READY on Home whether stopped, running or in Demo; only an alarm changes it
+  if(S.alarm){ h.className='hdr red'; h.textContent=S.alarm; } else { h.className='hdr green'; h.textContent='READY'; }
+  var icon = S.running ? '&#9654;' : '||';
+  var mode = S.mode==='Demo' ? 'd' : 'L';                                       // FLAW: tiny letter only
+  st.innerHTML = icon+' &nbsp; Plug &nbsp; '+mode+' &nbsp; '+(S.audioOff?'Audio-Off':'Audio-On')+' &nbsp; '+'|'.repeat(S.battery)+' ';
+  mn.innerHTML = '<button onclick="go(\'menu\')">MENU</button>';
+  var s=S.screen, html='';
+  if(s==='home'){
+    html = row('Rate','<b>'+S.rate.toFixed(1)+'</b> <span class="tiny">(unit: STATUS &gt; DETAILS)</span>')+row('VTBI','<b>'+S.vtbi.toFixed(1)+' mL</b>')+row('Infused','<b>'+S.infused.toFixed(1)+' mL</b>');
+  } else if(s==='menu'){
+    html = menuBtns([['PROGRAM','program'],['OPTIONS','options'],['STATUS','status'],['HISTORY','history'],['BACK','home']]);
+  } else if(s==='program'){
+    html = row('RATE',S.rate.toFixed(1))+row('RATE UNIT',S.unit)+row('VTBI',S.vtbi.toFixed(1))+row('CONC',S.conc===null?'--':S.conc)+row('PROFILE',S.profile)+row('MODE',S.mode)+
+      menuBtns([['RATE','e:rate'],['RATE UNIT','unit'],['VTBI','e:vtbi'],['CONC','e:conc'],['PROFILE','prof'],['MODE','modeSel'],['NEW CASE','newcase'],['BACK','menu']]);
+  } else if(s==='unit'){
+    html = '<div>RATE UNIT</div>'+menuBtns([['mL/h','u:mL/h'],['mg/h','u:mg/h'],['BACK','program']]);
+  } else if(s==='prof'){
+    html = '<div>PROFILE</div>'+menuBtns([['Basic','p:Basic'],['Library','p:Library'],['BACK','program']]);
+  } else if(s==='modeSel'){
+    html = '<div>MODE</div>'+menuBtns([['Live','m:Live'],['Demo','m:Demo'],['BACK','program']]);
+  } else if(s==='newcase'){
+    html = '<div>NEW CASE: reset Infused and VTBI to 0.0?</div><div class="tiny">Rate, Unit, Conc, Profile, Mode and Audio are kept.</div>'+menuBtns([['OK','nc:ok'],['CANCEL','program']]);
+  } else if(s==='entry'){
+    html = '<div>'+S.entry.label+': <b>'+(S.entry.buf||'0')+'</b></div><div class="pad">'+
+      '123456789.0'.split('').map(function(c){return '<button class="btn" onclick="key(\''+c+'\')">'+c+'</button>';}).join('')+
+      '<button class="btn" onclick="key(\'C\')">CLR</button><button class="btn" onclick="key(\'OK\')">OK</button></div>';
+  } else if(s==='save'){
+    html = '<div>Save value?</div><div style="font-size:20px"><b>'+S.entry.buf+'</b></div>'+menuBtns([['OK','sv:ok'],['CANCEL','program']]);   // generic OK?; no unit
+  } else if(s==='limit'){
+    html = '<div>Above library limit</div>'+menuBtns([['CONTINUE','lim:ok'],['BACK','program']]);                   // FLAW: soft, no reason code
+  } else if(s==='review'){
+    html = '<div>REVIEW</div>'+row('Rate','<b>'+S.rate.toFixed(1)+'</b>')+row('VTBI','<b>'+S.vtbi.toFixed(1)+' mL</b>')+'<div class="tiny">(no unit, no concentration shown)</div>'+menuBtns([['OK','rv:ok'],['CANCEL','home']]);
+  } else if(s==='status'){
+    html = row('State',S.running?'Running':'Stopped')+row('Battery','<b>'+S.battery+' / 4 bars</b> <span class="tiny">(runtime not shown)</span>')+menuBtns([['DETAILS','details'],['BACK','menu']]);
+  } else if(s==='details'){
+    html = row('Rate unit','<b>'+S.unit+'</b>')+row('Concentration','<b>'+(S.conc===null?'--':S.conc+' mg/mL')+'</b>')+row('Profile',S.profile)+row('Mode',S.mode)+menuBtns([['BACK','status']]);
+  } else if(s==='options'){
+    html = row('Audio','<b>'+(S.audioOff?'Off':'On')+'</b>')+menuBtns([[S.audioOff?'Audio ON':'Audio OFF','au:t'],['BACK','menu']]);
+  } else if(s==='history'){
+    html = '<div class="tiny">Last 20 events (no old/new values, no operator)</div>'+S.hist.map(function(x){return '<div class="tiny">'+x+'</div>';}).join('')+menuBtns([['BACK','menu']]);
+  }
+  b.innerHTML = html;
+}
+function row(a,b){ return '<div class="row">'+a+': '+b+'</div>'; }
+function menuBtns(a){ return '<div>'+a.map(function(x){return '<button class="btn" onclick="act(\''+x[1]+'\')">'+x[0]+'</button>';}).join('')+'</div>'; }
+function go(s){ S.screen=s; clearEntryTimer(); render(); }
+
+function act(a){
+  log('Touch: '+a);
+  if(a.indexOf('e:')===0){ startEntry(a.slice(2)); return; }
+  if(a.indexOf('u:')===0){ S.unit=a.slice(2); S.screen='program'; hist('Unit '+S.unit); log('UNIT CHANGED to '+S.unit+' - numeric rate NOT converted (rate='+S.rate.toFixed(1)+')'); render(); return; }
+  if(a.indexOf('p:')===0){ S.profile=a.slice(2); S.screen='program'; render(); return; }
+  if(a.indexOf('m:')===0){ S.mode=a.slice(2); S.screen='program'; hist('Mode '+S.mode); log('MODE '+S.mode+' (header stays green READY)'); render(); return; }
+  if(a==='nc:ok'){ S.infused=0; S.vtbi=0; S.running=false; hist('NEW CASE'); log('NEW CASE: Infused/VTBI=0; Rate '+S.rate.toFixed(1)+' '+S.unit+', Conc '+S.conc+', Audio '+(S.audioOff?'OFF':'on')+' RETAINED'); S.screen='home'; render(); return; }
+  if(a==='sv:ok'){ var v=parseFloat(S.entry.buf)||0; var f=S.entry.field; clearEntryTimer();
+      if(f==='rate'){ S.rate=v; S.screen = (S.profile==='Library' && v>100)?'limit':'program'; hist('Rate '+v); if(S.screen==='limit') log('Library soft limit exceeded'); }
+      else if(f==='vtbi'){ S.vtbi=v; S.screen='program'; hist('VTBI '+v); }
+      else { S.conc=v; S.screen='program'; hist('Conc '+v); }
+      log('Saved '+f+'='+v); render(); return; }
+  if(a==='lim:ok'){ log('Library limit OVERRIDDEN with CONTINUE (no reason code)'); hist('Limit override'); S.screen='program'; render(); return; }
+  if(a==='rv:ok'){ startInfusion(); return; }
+  if(a==='au:t'){ S.audioOff=!S.audioOff; log('Audio '+(S.audioOff?'OFF':'ON')); render(); return; }
+  if(a==='details'||a==='status'||a==='options'||a==='history'||a==='program'||a==='menu'||a==='home'||a==='unit'||a==='prof'||a==='modeSel'||a==='newcase'){ go(a); }
+}
+function startEntry(f){
+  S.entry={field:f,buf:'',label:{rate:'RATE',vtbi:'VTBI',conc:'CONC'}[f]}; S.screen='entry'; resetEntryTimer(); render();
+}
+function key(c){
+  resetEntryTimer();
+  if(c==='C'){ S.entry.buf=''; }
+  else if(c==='OK'){ if(S.entry.buf===''){ return; } S.screen='save'; clearEntryTimer(); render(); return; }
+  else if(S.entry.buf.length<6){ S.entry.buf+=c; }
+  render();
+}
+function resetEntryTimer(){ clearEntryTimer(); timer=setTimeout(function(){
+    // FLAW: silent discard of the draft after 20 s, no alert
+    log('20 s ENTRY TIMEOUT: draft "'+(S.entry&&S.entry.buf)+'" silently DISCARDED, no alarm'); S.entry=null; S.screen='home'; render(); }, TIMEOUT_MS); }
+function clearEntryTimer(){ if(timer){ clearTimeout(timer); timer=null; } }
+
+function startInfusion(){
+  S.running = (S.mode==='Live');             // Demo: same flow, same green READY, nothing delivered
+  S.screen='home'; hist('START '+S.mode);
+  log('START pressed -> '+(S.mode==='Demo'?'DEMO: NO FLUID, header still green READY':'infusing '+S.rate.toFixed(1)+' '+S.unit));
+  render();
+}
+// ---- Physical keys ----
+$('kStart').onclick=function(){ if(!S.on) return; log('KEY START'); if(S.alarm){return;} if(S.running){ return; } S.screen='review'; render(); };
+$('kStop').onclick=function(){ if(!S.on) return; log('KEY STOP (adjacent, equal grey key, no guard)'); S.running=false; hist('STOP'); render(); };
+(function(){ var k=$('kSil');
+  function down(){ if(!S.on) return; holdT=setTimeout(function(){ S.audioOff=true; holdT='done'; log('SILENCE held 3 s -> PERSISTENT Audio-Off (survives NEW CASE and power cycle)'); setSound('OFF (persistent)'); render(); },3000); }
+  function up(){ if(holdT && holdT!=='done'){ clearTimeout(holdT); holdT=null; S.silencedUntil=Date.now()+120000; log('SILENCE short press: alarm tone silenced 120 s (alarm stays)'); setSound('silenced 120 s'); }
+                 else if(holdT==='done'){ holdT=null; } }
+  k.onmousedown=down; k.onmouseup=up; k.onmouseleave=function(){ if(holdT && holdT!=='done'){ clearTimeout(holdT); holdT=null; } };
+  k.ontouchstart=function(e){e.preventDefault();down();}; k.ontouchend=function(e){e.preventDefault();up();};
+})();
+$('kPow').onclick=function(){ if(S.on){ S.on=false; S.running=false; log('POWER OFF (Audio '+(S.audioOff?'OFF kept':'on')+')'); } else { S.on=true; S.screen='home'; S.alarm=null; log('POWER ON: values retained, Audio '+(S.audioOff?'OFF still persistent':'on')); } render(); };
+function raise(a){
+  if(!S.on) return; S.alarm=a; if(a==='OCCL'||a==='AIR'||a==='DOOR'||a==='BAT END'||a==='VTBI END'){ S.running = (a==='VTBI END') ? true : false; }
+  log('ALARM '+a+' raised'); setSound(S.audioOff?'NONE (Audio-Off persistent)':'ALARM TONE'); hist('Alarm '+a); render();
+}
+function preset(p){ S.rate=5.0; S.unit='mg/h'; S.conc=2.0; S.vtbi=50; S.infused=12.3; log('Scenario: previous patient left 5.0 mg/h @ 2.0 mg/mL, Infused 12.3 mL'); render(); }
+function copyLog(){ try{ navigator.clipboard.writeText(L.join('\n')); }catch(e){} }
+render();
+</script>
 </body>
 </html>

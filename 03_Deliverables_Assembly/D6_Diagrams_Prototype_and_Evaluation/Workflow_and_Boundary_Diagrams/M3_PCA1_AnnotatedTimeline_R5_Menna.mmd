@@ -1,8 +1,23 @@
 %% Task PCA-1.3: Annotated Timeline Marking Stopping Points & Failed Barriers (Lead: R5 Menna | Rev: R4 Aya)
-flowchart LR
-    T1["16:40 Rx 1mg/mL (X1)"] --> T2["18:10-14 ADC Interruption (X2,X3-a,X6)\n[STOP POINT 1: Matrix Drawer + Look-alike Label]"]
-    T2 --> T3["18:21-22 Pump Programmed 1mg/mL (X4,X5)\n[STOP POINT 2: Barcode OFF + Default Highlighted]"]
-    T3 --> T4["18:24 2nd Check ENTER (X3-b,X4,X5)\n[STOP POINT 3: Label Hidden + No Re-entry]"]
-    T4 --> T5["21:05-50 Proxy Presses (X3-e,X4,X5)\n[STOP POINT 4: Unlabelled Handset]"]
-    T5 --> T6["21:15-22:30 SpO2 Alarms & Missed Obs (X2,X9)\n[STOP POINT 5: O2 Masking + Vol 3/10 + Workload]"]
-    T6 --> T7["23:10 Arrest -> Next Day Returned (X8)\n[STOP POINT 6: Evidence Lost at 10:15]"]
+%% Sources: X1 incident report, X2 timeline, X3 interviews, X4 pump log, X5 UI, X6 shortage memo, X7 library, X8 CE report, X9 policy. DOC = fictional teaching material.
+%% Legend: red = stopping point where the event could have been stopped; grey = event; all failures are design/system-induced, NOT device faults (X8 +1.8% accuracy).
+flowchart TB
+    E0["16:40 Rx written (X1)<br/>Morphine 1 mg/mL, load 2 mg, demand 1 mg,<br/>lockout 8 min, 4-hr limit 20 mg, O2 2 L/min"]
+    E1["17:05 Arrival Ward 7B (X2)"]
+    S1{{"STOP 1 - 18:10-18:14 ADC pick (X2,X3-a,X6)<br/>FAILED BARRIER: 5 mg/mL pocket A4 next to 1 mg/mL A3,<br/>same white label + blue band; barcode scan OFF since 2024;<br/>nurse interrupted, 7 patients"}}
+    S2{{"STOP 2 - 18:21-18:22 concentration screen (X4,X5,X7)<br/>FAILED BARRIER: identical 14-pt text, 1 mg/mL pre-highlighted,<br/>screen accepted in 1.6 s, no unit/concentration challenge"}}
+    S3{{"STOP 3 - 18:24 2nd check (X3-b,X4,X5,X9)<br/>FAILED BARRIER: label on rear of syringe behind opaque locked door;<br/>review shows mass only; single shared ENTER, no user ID;<br/>X9 'independent' not enforced"}}
+    E4["18:25:10 LOAD 2.00 mL delivered = 10.0 mg actual<br/>(pump logs 2.0 mg) - POINT OF NO RETURN<br/>18:25-21:00: 6 demands = 30.0 mg actual (pump 6.0)"]
+    S4{{"STOP 4 - 21:05-21:50 proxy presses (X3-c,X3-e,X4,X5)<br/>FAILED BARRIER: unlabelled grey handset on 1.5 m cord,<br/>no 'patient only' marking, family never told;<br/>3 demands = 15.0 mg actual (pump 3.0)"}}
+    S5{{"STOP 5 - 21:15 / 21:18 / 21:20 SpO2 88% alarms (X2,X9,X1)<br/>FAILED BARRIER: silenced as 'artefact'; bedside volume 3/10,<br/>no central station; O2 2 L/min keeps SpO2 up while ventilation falls;<br/>capnography PACU only"}}
+    S6{{"STOP 6 - 22:30 obs missed (X2,X9)<br/>FAILED BARRIER: workload, no escalation trigger,<br/>no automatic reminder; cumulative actual dose already 55.0 mg"}}
+    E7["23:10 RR 4, SpO2 82%, pinpoint pupils (X1)<br/>naloxone 0.4 mg x2 + 36-hr ICU infusion; +4 days stay"]
+    E8["23:40 concentration mismatch found (X2)"]
+    S7{{"STOP 7 - 09:30-10:15 next day (X8)<br/>FAILED BARRIER (learning): pump tested and returned to service in 45 min;<br/>log preserved in extract only; syringe/label/door state not secured"}}
+    E0 --> E1 --> S1 --> S2 --> S3 --> E4 --> S4 --> S5 --> S6 --> E7 --> E8 --> S7
+    classDef stop fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#111;
+    classDef ev fill:#e5e7eb,stroke:#475569,color:#111;
+    classDef harm fill:#fecaca,stroke:#7f1d1d,stroke-width:3px,color:#111;
+    class S1,S2,S3,S4,S5,S6,S7 stop;
+    class E0,E1,E4,E8 ev;
+    class E7 harm;

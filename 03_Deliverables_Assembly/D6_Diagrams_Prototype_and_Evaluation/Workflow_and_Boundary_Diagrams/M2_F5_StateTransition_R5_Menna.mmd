@@ -1,6 +1,38 @@
-%% Task F5.5: FormaFlow F200 Redesigned State-Transition Diagram (Lead: R5 Menna | Partners: R4, R6)
+%% Task F5.5: FormaFlow F200 Redesigned State-Transition Diagram v2.0 (Lead: R5 Menna | Partners: R4, R6)
+%% Keys: STOP = always active. START = hold 1 s, valid only on Review or Stopped/Recovery. SILENCE = 2 min max. POWER = blocked while running.
+%% Saved values: committed only at START. Draft values: kept through timeout, alarm and power loss, flagged UNCONFIRMED.
 stateDiagram-v2
     [*] --> PoweredOff
-    PoweredOff --> SelfTest : POWER 1s
-    SelfTest --> NewCaseCleared : Pass (Clear old Rate/Unit/Conc/AudioOff!)
-    %% TODO: Define all states (NewCase, ContextLock, NumericEntry, StartReview, Running, Paused/InterruptionRecovery, AlarmStopped, DemoMode, HandoverSummary) + allowed/blocked actions & saved vs draft values
+    PoweredOff --> SelfTest : POWER on
+    SelfTest --> NewCase : pass, ALL old rate unit conc mode cleared, audio ON
+    SelfTest --> Recovery : unconfirmed draft or power loss found, no auto restart
+    NewCase --> Context : START NEW CASE
+    Context --> Entry : mode profile unit chosen
+    Entry --> Entry : keypad input, unit change clears value
+    Entry --> Recovery : 30 s idle, draft kept as UNCONFIRMED, warning at 15 s
+    Entry --> Review : rate conc VTBI all present
+    Review --> Entry : EDIT
+    Review --> Running : START hold 1 s, Live only, below hard limit, soft limit needs reason and second ID
+    Review --> DemoReview : mode is Demo
+    DemoReview --> NewCase : exit Demo only through NEW CASE
+    note right of DemoReview : START blocked, amber banner, no fluid
+    Running --> Stopped : STOP always works
+    Running --> AlarmStopped : OCCL AIR DOOR BAT END, delivery stops
+    Running --> AlarmRunning : BAT LOW or VTBI END, KVO 1.0 mL/h
+    Running --> Recovery : power loss, stops, no auto restart
+    Running --> Handover : HANDOVER view only
+    Running --> PowerInfo : BATTERY view only
+    Handover --> Running : BACK
+    PowerInfo --> Running : BACK
+    AlarmStopped --> AlarmStopped : SILENCE max 2 min then alarm re-arms
+    AlarmStopped --> Stopped : cause cleared, still not delivering
+    AlarmRunning --> Running : acknowledged
+    Stopped --> Review : START press leads to review only
+    Stopped --> NewCase : NEW CASE allowed only when stopped
+    Stopped --> Handover : HANDOVER
+    Recovery --> Entry : RESUME ENTRY for draft
+    Recovery --> Review : REVIEW TO RESTART after power loss
+    Recovery --> NewCase : DISCARD or NEW CASE
+    Running --> Running : START ignored, NEW CASE blocked, POWER blocked
+    Stopped --> PoweredOff : POWER
+    NewCase --> PoweredOff : POWER

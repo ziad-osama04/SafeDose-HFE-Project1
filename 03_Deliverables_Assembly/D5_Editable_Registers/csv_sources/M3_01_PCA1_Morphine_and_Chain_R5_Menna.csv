@@ -1,1 +1,9 @@
-﻿Item / Event Window,Volume Delivered (mL),Prescribed Dose (1 mg/mL),Pump Calculated (1 mg/mL),Actual Delivered (5 mg/mL),Discrepancy & Failure Point
+Item / Event Window,Volume Delivered (mL),Prescribed Dose (1 mg/mL),Pump Calculated (1 mg/mL),Actual Delivered (5 mg/mL),Discrepancy & Failure Point
+Loading dose 18:25:10 (X4),2.00,2.0 mg (X1),2.0 mg (2.00 x 1),10.0 mg (2.00 x 5),+8.0 mg (5x). Concentration accepted in 1.6 s with pre-highlighted default; label hidden behind door
+Patient-initiated demands 18:25-21:00 (6 delivered; X4 note),6.00,6.0 mg (6 x 1 mg),6.0 mg (6 x 1.00 x 1),30.0 mg (6 x 1.00 x 5),+24.0 mg. Each 1.00 mL demand = 5 mg not 1 mg
+Proxy demands by daughter 21:05-21:50 (3 delivered; X3-e/X4/X5),3.00,0 mg authorised (PCA-by-proxy not prescribed),3.0 mg (3 x 1.00 x 1),15.0 mg (3 x 1.00 x 5),+15.0 mg. Unlabelled handset; family not told (X3-e/X5)
+All demands subtotal (9 delivered of 31 attempted),9.00,9.0 mg if all pressed by patient (9 x 1 mg),9.0 mg,45.0 mg (9 x 5),22 attempts locked out (8-min lockout worked as designed)
+TOTAL delivered 18:25-21:50 (X4: 11.00 mL),11.00,11.0 mg (same volumes at 1 mg/mL),11.0 mg (11.00 x 1),55.0 mg (11.00 x 5),Excess 44.0 mg; actual/pump = 5.0x
+Comparison to Rx 4-hr limit 20 mg (X1),11.00,20 mg,11.0 mg = 55% of limit -> NO ALERT,55.0 mg = 2.75x limit (all inside first 3 h 25 min),Pump check 'read 11.0 mg < 20 mg' (X4) - limit logic worked on wrong number
+Comparison to library 4-hr hard max 40 mg (X7),11.00,40 mg (library),11.0 mg = 27.5% of hard max,55.0 mg = 1.375x hard max,Hard max never engaged because pump mass was computed from programmed concentration
+Counterfactual: no proxy presses (load + 6 demands),8.00,8.0 mg,8.0 mg,40.0 mg,Still 2x the 20 mg Rx limit and = library hard max even without daughter's presses
