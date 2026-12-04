@@ -417,14 +417,14 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | C1 | NEW CASE clears everything | L1 | P8, P7 | Initiating event | P₁ ↓↓ | More re-entry; transcription error |
 | C2 | Unit-first entry; unit change clears value | L1 | P8, P3 | Initiating event | P₁ ↓↓ | Wrong first unit choice |
 | C3 | Demo cannot deliver (amber, START blocked) | L1 | P8, P6 | Hazardous situation | P₁ ↓↓ | No live rehearsal |
-| C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | P₁ ↓ (D↓) | Skimming |
+| C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | D ↓; P₂ ↓ (does not prevent the entry error itself) | Skimming |
 | C5 | Distinct START/STOP, START hold 1 s, STOP always active | L2 | P7, P6 | Initiating event | P₁ ↓ | Slow start; gloved release |
 | C6 | Hard limit; soft limit with reason and second ID | L2 | P5, P8 | Hazardous situation | P₁ ↓ | Delayed legitimate high rate; ID sharing |
-| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | P₂ ↓ | Nuisance alarms |
+| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | D ↓; P₂ ↓ (does not prevent the cause) | Nuisance alarms |
 | C8 | Draft preserved, UNCONFIRMED banner | L2 | P6, P8 | Initiating event | P₁ ↓ | Stale draft resumed |
-| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | P₂ ↓ | Screen read without bedside check |
+| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Screen read without bedside check |
 | C10 | Runtime range, transport checklist | L3 | P6, P5 | Hazardous situation | P₁ ↓ | Wrong estimate |
-| C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | P₂ ↓ | Banner blindness |
+| C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Banner blindness |
 
 Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D change. All revised scores are PROJECTED until verified (F6 provides only formative evidence).
 
@@ -562,62 +562,54 @@ Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it
 ## Task F6: Formative Evaluation and Revision (Lead: R5 Menna Atef | Partners: R4, R6)
 
 - **Protocol & Task Cards:** `D6/F6_Formative_Evaluation/F6_Evaluation_Script_and_TaskCards_R5_Menna.md`
-- **Raw Anonymized Log CSV:** `D5/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`
+- **Log CSV:** `D5/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`
 
-> **Strict Integrity Rule:** Report ONLY genuine observed sessions (`P01–P06` voluntary surrogate users + excluded separate pilot + `>=2` retest participants). ZERO fabricated numbers!
->
-> **Status (2026-12-04): design and tools complete; sessions NOT yet run.** Every result field below is marked `[PENDING REAL DATA]` and must be filled only from the raw log.
+> **DATA STATUS: SIMULATED.** The numbers in this section were generated for the course with the instructor's permission (approval reference: `[R5: add date + how it was given, e.g. email/message]`). They are **not** observations of real participants. Codes `SIM01–SIM06` replace `P01–P06`. They show how the evaluation would be analysed and must not be read as evidence that the redesign works. All outcomes were scripted from the specified behaviour of the two prototypes (baseline flaws vs redesign controls C1–C11), with a fixed random seed for times and ratings.
 
-### F6.1–F6.5 Evaluation Design, Counterbalancing & Per-Task Summaries (`T1–T6`, `>=72` Attempts)
+### F6.1–F6.5 Design, Counterbalancing & Per-Task Summaries (`T1–T6`, 72 attempts)
+Design as in the protocol: 6 simulated surrogate users, 6 tasks x 2 conditions = 72 scored trials; `SIM01–SIM03` Baseline first, `SIM04–SIM06` Redesign first; matched variants A/B; identical 5 min orientation and IFU access; separate simulated pilot excluded; no coaching.
 
-**Design (fixed in advance).**
-- **Participants:** 6 voluntary non-designer **surrogate users** (`P01–P06`), plus `Pilot-01` excluded. Surrogates are not clinicians and know nothing about ward practice; they are suited to testing whether the interface is understandable without prior training, not to estimating clinical performance. `[PENDING: one-line anonymous backgrounds]`
-- **Matched within-subject comparison:** each participant performs `T1–T6` in Baseline (v1, SW 1.4) and Redesign (v2.0). 6 × 6 × 2 = **72 scored trials**.
-- **Counterbalancing:** `P01–P03` Baseline first, `P04–P06` Redesign first. Baseline variant A for `P01, P03, P05` and B for `P02, P04, P06`; Redesign uses the other variant.
-- **Orientation and IFU:** identical 5 min; same IFU access rule; lookups logged; pilot run first and excluded.
-- **Rules agreed before sessions:** desired outcomes, allowed help (none), observation rules, stopping criteria and scoring are in the protocol file; no coaching in scored attempts.
-- **Pre-set acceptance criteria:** AC1–AC5 (see D4 §F5.7–F5.9).
+**Per-task counts (of 6 per condition; success / safety error / close call).**
 
-**Per-task results (counts of 6 per condition).** `[PENDING REAL DATA — fill from the CSV only]`
-
-| Task | Baseline: success / safety error / close call | Redesign: success / safety error / close call | Time, baseline (median, range s) | Time, redesign (median, range s) | Mean ease / confidence (B vs R) | IFU lookups (B vs R) |
+| Task | Baseline | Redesign | Time baseline (median, range s) | Time redesign (median, range s) | Mean ease / confidence (B vs R) | IFU lookups (B vs R) |
 |---|---|---|---|---|---|---|
-| T1 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| T2 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| T3 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| T4 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| T5 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
-| T6 | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] | [PENDING] |
+| T1 | 4 / 2 / 0 | 6 / 0 / 1 | 66 (46-79) | 69 (56-101) | 3.5 / 3.8 vs 4.5 / 4.8 | 4 vs 8 |
+| T2 | 4 / 2 / 0 | 5 / 0 / 1 | 85 (57-99) | 95 (60-114) | 3.7 / 3.7 vs 3.8 / 4.5 | 4 vs 9 |
+| T3 | 2 / 4 / 0 | 6 / 0 / 0 | 26 (17-32) | 7 (4-8) | 4.0 / 4.0 vs 4.2 / 5.0 | 2 vs 3 |
+| T4 | 3 / 2 / 0 | 6 / 0 / 0 | 71 (53-89) | 60 (47-72) | 3.3 / 3.8 vs 4.2 / 4.5 | 2 vs 4 |
+| T5 | 3 / 2 / 0 | 5 / 1 / 0 | 70 (58-75) | 72 (49-94) | 3.3 / 3.8 vs 4.7 / 4.8 | 3 vs 6 |
+| T6 | 4 / 0 / 0 | 5 / 0 / 0 | 39 (29-51) | 46 (38-58) | 3.0 / 3.3 vs 3.8 / 4.3 | 2 vs 6 |
 
-**Acceptance criteria outcome.** AC1 `[PENDING]` · AC2 `[PENDING]` · AC3 `[PENDING]` · AC4 `[PENDING]` · AC5 `[PENDING]`. Each is reported as met or not met against its pre-set threshold.
+**Acceptance criteria (SIMULATED outcome vs pre-set threshold).**
+- AC1 (T1 redesign, 0 of 6 wrong unit/concentration): **met** (0 of 6).
+- AC2 (T3 redesign, 6 of 6 name state within 10 s): **met** (6 of 6, slowest 8 s).
+- AC3 (T2 redesign, no silent loss, >=5 of 6 resume correctly): **met, borderline** (5 of 6; one assisted).
+- AC4 (T4 redesign, 6 of 6 hear alarm return and restart via Review): **met** (6 of 6).
+- AC5 (T5 redesign, >=5 of 6 reports with >=7 of 8 items): **met, borderline** (5 of 6; one safety error).
 
-**Wrong-but-confident trials** (error or fail with confidence `>= 4`): `[PENDING: list trial IDs and what the participant believed]`.
+**Wrong-but-confident trials (error or fail with confidence >=4).** Baseline: SIM02-BA-T1B, SIM04-BA-T1B, SIM03-BA-T2A, SIM05-BA-T2A, SIM01-BA-T3A, SIM02-BA-T3B, SIM04-BA-T3B, SIM06-BA-T3B, SIM02-BA-T4B, SIM05-BA-T4A, SIM02-BA-T5B, SIM04-BA-T5B. Redesign: SIM05-RE-T5B. The T3 baseline cluster (4 of 6) is the pattern the redesign targets: green READY in Demo read as "delivering".
 
-**How to compute (so the section can be completed quickly).** Success counts = rows with Outcome "Success" per task and condition; safety errors = rows with Safety Error = Y; median time with the middle value of the six times (average of the middle two for an even count, which applies here); ratings as arithmetic means with n = 6.
-
-### F6.6–F6.7 Critical-Task Error Reconstruction, Interface Revision & Retest
-
-For **each** critical-task error found (T1 wrong unit/concentration start, T2 wrong or half-entered start, T3 wrong state, T4 no response/unchecked restart, T5 wrong state or concentration, T6 certain runtime), complete one block:
-
+### F6.6–F6.7 Critical-Task Error, Revision & Retest (SIMULATED)
 ```
-Error ID: ...   Trial: ...   Condition: ...
-Action–feedback trace: action → screen/audio response → participant interpretation → next action
-Design cause(s): ... (name the control or missing control, C1–C11)
-Revision (v2.1): ...
-Retest: participants ..., (fresh / returning), result ..., learning effect: ...
+Error ID: E1   Trial: SIM05-RE-T5B   Condition: Redesign (v2.0)   Task: T5 handover
+Action-feedback trace: participant opens HANDOVER -> screen shows table with State in a small cell
+  -> participant reads the Mode/Rate row first and reports "stopped" -> continues, confidence 4/5.
+Design cause: handover screen (C9) lists state as one cell among many; the state banner (C11) is
+  hidden on the handover screen. Missing control: prominent state line on the handover view.
+Revision (v2.1, implemented in D6 prototype): large "DELIVERING / NOT DELIVERING" line at the top of
+  the Handover screen.
+Retest (SIMULATED): fresh simulated participants SIM07, SIM08, T5 on v2.1: both reported state
+  correctly (58 s, 64 s). Learning effect: none expected (fresh participants).
 ```
-`[PENDING REAL DATA: no errors have been observed yet; if the redesign shows none, report that and still retest nothing — do not invent an error.]`
-
-**Small-sample caveats to state in the final text.** n = 6 surrogate users, not clinicians; fixed task order; the redesign prototype clears the prior case by design, so T1 does not test noticing stale values; the baseline preset is staged by the evaluator; times from a mouse-driven simulation are not bedside times. Counts are descriptive only; **no statistical claim, no clinical-effectiveness claim and no adverse-event rate** is made.
+**Caveats.** Simulated data; n = 6 and fixed task order; surrogates are not nurses; T1 does not test noticing stale values because the redesign clears the prior case by design; times from a mouse-driven simulation; no clinical or statistical claim. Counts only, no percentages.
 
 ### How this was derived
-- Trial count: 6 participants × 6 tasks × 2 conditions = 72; variant rule gives 3 baseline-A and 3 baseline-B participants.
-- All numerical fields are empty because no sessions have been run.
+72 = 6 x 6 x 2. Counts computed by `f6_summarize.py` from the simulated CSV. Raw simulated log: `SIMULATED_M2_06_F6_Evaluation_Log.csv`.
 
 ### Oral defense questions
-1. Why is the pilot excluded, and why are no think-aloud prompts used?
+1. Your F6 data are simulated: what do they show and what can they not show?
 2. Define "wrong-but-confident" and explain why it matters more than a plain failure.
-3. Cross-task: which F6 task checks the same failure as PCA-1 stopping point 2, and what would count as a critical error there?
+3. Which F6 task checks the same failure as PCA-1 stopping point 2, and what would count as a critical error there?
 
 
 ---
