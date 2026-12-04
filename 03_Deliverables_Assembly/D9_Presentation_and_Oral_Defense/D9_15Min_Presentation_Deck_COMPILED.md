@@ -89,12 +89,23 @@
 ### Slide B — Quantitative / Engineering Evidence & Takeaway
 - **Bullet Points (Max 4, concise):**
   - F5: 11 controls (3 L1, 5 L2, 3 L3) from 3 top risks, 2+ alternatives each
-  - Two clickable prototypes: baseline SW 1.4 with its flaws, redesign v2.0 that blocks unsafe actions (live demo)
-  - F6: 72-trial matched design, surrogate users, pre-set criteria AC1–AC5
-  - `[FILL AFTER SESSIONS: real counts per task; wrong-but-confident cases; retest]`
-- **Visual / Table / Chart to Embed:** screenshot of v2 banner states + table of per-task counts `[PENDING REAL DATA]`
-  - **Ready images (real screenshots of the prototypes):** `S04_assets/v1_baseline_home_READY.png` (green READY), `v2_redesign_newcase.png`, `v2_redesign_demo_amber.png`, `v2_redesign_U1_start_in_demo_blocked.png`, `v2_redesign_running_banner.png`, and `F5_state_transition.png`. The per-task table must still come from `f6_summarize.py` after the real sessions.
-- **Speaker Notes (~60 sec):** "For the infusion pump I built two prototypes. The baseline reproduces the manual faithfully, flaws included: the green READY screen even when stopped, values kept at New Case, silence that stays on. The redesign clears the case, locks the unit, shows a full review, needs a one-second hold to start and never lets audio be switched off. In the demo I try to start in Demo mode and it is blocked. We set our success criteria before testing: for example zero wrong-unit starts in six trials. `[Say the real results here. If not yet collected, say so; do not estimate.]` With six students, this is formative evidence, not clinical proof."
+  - Two clickable prototypes: baseline SW 1.4 with its flaws, redesign v2.1 that blocks unsafe actions (live demo)
+  - F6: 72-trial matched design, pre-set criteria AC1–AC5. **Data are SIMULATED (instructor-approved), not real users**
+  - Simulated result: T3 baseline 2/6 success vs redesign 6/6; AC1–AC5 met (AC3, AC5 borderline 5/6)
+  - One simulated critical error (T5 handover) led to v2.1: a large state line; retest 2/2
+- **Visual / Table / Chart to Embed:** screenshot of v2 banner states + table of per-task counts **(SIMULATED)**:
+
+| Task | Baseline success / safety error | Redesign success / safety error |
+|---|---|---|
+| T1 | 4 / 2 | 6 / 0 |
+| T2 | 4 / 2 | 5 / 0 |
+| T3 | 2 / 4 | 6 / 0 |
+| T4 | 3 / 2 | 6 / 0 |
+| T5 | 3 / 2 | 5 / 1 |
+| T6 | 4 / 0 | 5 / 0 |
+
+  - **Ready images (real screenshots of the prototypes):** `S04_assets/v1_baseline_home_READY.png` (green READY), `v2_redesign_newcase.png`, `v2_redesign_demo_amber.png`, `v2_redesign_U1_start_in_demo_blocked.png`, `v2_redesign_running_banner.png`, and `F5_state_transition.png`. The per-task table comes from `f6_summarize.py` run on the simulated log; label it SIMULATED on the slide.
+- **Speaker Notes (~60 sec):** "For the infusion pump I built two prototypes. The baseline reproduces the manual faithfully, flaws included: the green READY screen even when stopped, values kept at New Case, silence that stays on. The redesign clears the case, locks the unit, shows a full review, needs a one-second hold to start and never lets audio be switched off. In the demo I try to start in Demo mode and it is blocked. We set our success criteria before testing: for example zero wrong-unit starts in six trials. Our F6 data are simulated, with the instructor's permission, so they show how the analysis works, not how real people perform. In the simulation, the baseline fails most on T3, where four of six think a Demo pump is delivering, while the redesign has six of six correct. One simulated error on the handover task led me to add a large DELIVERING or NOT DELIVERING line, version 2.1. These numbers are not clinical or user evidence."
 
 
 ---
