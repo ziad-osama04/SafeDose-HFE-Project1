@@ -1,5 +1,6 @@
 %% Task F4b Tree 1: Incorrect Programmed Delivery Setting Reaches Simulated Admin (Lead: R2 Rowida | Rev: R3 Ziad, R5 Menna)
 %% Exposure basis: per programming opportunity | Teaching dataset: U = A AND (B|A), V = C AND (D|C), T = U OR V, H|T = 0.10
+%% Note: 21 Minimal Cut Sets are conditional on deterministic house exposure HE1; EX1 is a stochastic basic event (circle).
 %% Basic-event classes: [UA]=Use Action, [UO]=Use Omission, [DC]=Design Condition, [EC]=External Condition, [HE]=House/Exposure
 flowchart TD
     TOP1["TOP-1: Incorrect Programmed Delivery Setting Reaches Simulated Administration (/prog opp)"] --> AND_TOP{{"AND"}}
@@ -19,7 +20,7 @@ flowchart TD
     OR_A --> A2["A2: 20 s timeout discards edit during interruption"]
     A2 --> AND_A2{{"AND"}}
     AND_A2 --> DC1(("DC1 [DC]: 20 s timeout silently discards digits (IFU §7)"))
-    AND_A2 --> EX1[/"EX1 [EC]: Workload, interruption, or handover"/]
+    AND_A2 --> EX1(("EX1 [EC]: Workload, interruption, or handover"))
 
     BA --> AND_BA{{"AND"}}
     AND_BA --> B1["B1: Start review OK? given without comparing order"]

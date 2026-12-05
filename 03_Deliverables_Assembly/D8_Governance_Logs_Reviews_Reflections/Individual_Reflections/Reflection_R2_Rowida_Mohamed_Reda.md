@@ -1,8 +1,9 @@
 # Individual Reflection — R2 — Rowida Mohamed Reda (Design Principles Analyst) (`91240303`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `270`
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+A central engineering decision I made as Design Principles Analyst was how to prioritize risk controls in Module 2 (`F4b`) and Module 3 (`PCA-5`) rather than relying solely on raw numerical leverage or RPN rankings. In `F4b`, halving numeric entry error (`A`) or final-check failure (`B|A`) produced identical mathematical reductions in $P(T)$ (`-27.73%`, Rank #1 tied). However, instead of recommending another advisory confirmation dialog to reduce `B|A`, I prioritized Level 1–2 interface redesigns acting on `A` and `C` (clearing unit and concentration context on `NEW CASE`, 3/4-height decimal typography, and non-overridable hard limits). Similarly, in `PCA-5`, I applied the `R0 v1.1` `S >= 9` override across 21 of 22 workflow rows so that lower-RPN but catastrophic steps—such as `PU-01` and `PU-09` (`RPN = 252`)—still required design-level controls.
+
+This decision is supported by `F2` external evidence (`E04`, MAUDE `23591262`), where a clinician overrode a soft smart-pump warning, and by `PCA-5` Exhibits `X4`–`X7`, where a pre-highlighted default and a `1.6 s` `ENTER` press defeated both nurses. The main remaining uncertainty is that `F4b`'s quantitative parameters are an invented teaching dataset, and `PCA-5`'s revised `S'/O'/D'` scores are model projections rather than measured clinical reductions.
+
+Two teammate contributions directly changed my reasoning. During `F4b` peer review, R3 Ziad and R5 Menna challenged my unqualified `"Exact Union"` label (`0.00898`) and pointed out that `EX1` (workload/handover) is a stochastic basic event—not a deterministic house event—that couples Paths $U$ and $V$. Consequently, I converted `EX1` to a circle node, paired `P(T)` with relaxed-independence bounds (`[0.00500, 0.00900]`), and added the `R0 v1.1` `Level 4 Probable` classification showing that even an `-86.08%` projected reduction still demands formal residual-risk review.

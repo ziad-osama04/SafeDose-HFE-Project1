@@ -71,4 +71,4 @@ Both F2 and PCA-6 query **MAUDE** + **at least one other Section 12 database**, 
 - **R1 Lead (Mohamed Badawy):** `Confirmed / 2026-12-03`
 - **R6 Co-Lead (Nada Mostafa):** `[Pending R6 confirmation / Date]`
 - **R3 Reviewer (Ziad Osama Ismail):** `[Pending R3 review & sign-off / Date]`
-- **R2 Reviewer (Rowida Mohamed Reda):** `[Pending R2 review & sign-off / Date]`
+- **R2 Reviewer (Rowida Mohamed Reda):** `Confirmed / 2026-12-05`
