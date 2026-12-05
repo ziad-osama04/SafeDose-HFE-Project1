@@ -3,7 +3,7 @@
 - **Course:** Human Factors Engineering in Medical Device Design (`HFE Team Project 1 v2.0`)
 - **Team:** SafeDose (6 Members) | **Role in Scenario:** Human-Factors & Risk Team at Talvera Biomedical (3 months before design freeze)
 - **Coordinator:** R6 — Nada Mostafa (`91240813`)
-- **Governing Plan:** `R0_Risk_Management_Plan_v1.1_SIGNED` (Signed: `[TODO: R6 enter the signing date shown on the signed PDF]`)
+- **Governing Plan:** `R0_Risk_Management_Plan_v1.1_SIGNED` (Approved personally by all 6 members; no printed dates — see `D1/R0_Risk_Management_Plan_v1.1_SIGNED.pdf`)
 - **Suggested Page Limit:** 20 pages max excluding appendices (+ 2-page DRB Memo in Task K7)
 
 ## Executive Summary
