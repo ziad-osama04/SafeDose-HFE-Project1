@@ -1,25 +1,26 @@
 %% Task K1.3: KestrelDose K3 5-Component Distributed Boundary Diagram (Lead: R1 Mohamed | Rev: R3 Ziad)
-%% Status: Complete per R0 v1.1 Annex A & Brief K1.3
+%% Status: Updated per R3 CR_M1_K1 (IT-4, IT-5, Time-Zone Sync W-34, and User Body node added)
 flowchart LR
     classDef inside fill:#E6F4F1,stroke:#16808D,stroke-width:2px,color:#1F3A5F
     classDef iface fill:#FFF4CC,stroke:#B7791F,stroke-width:2px,stroke-dasharray: 5 5,color:#1F3A5F
-    classDef task fill:#F7FAFC,stroke:#4A5568,stroke-width:1px,color:#1A202C
 
-    PORTAL["1. Kestrel Clinic Portal 3.1<br/>(INSIDE - Web Portal)<br/>Uploads basal, CR, ISF, target<br/>(NO unit field in upload!)"]:::inside
+    PORTAL["1. Kestrel Clinic Portal 3.1<br/>(INSIDE - Web Portal)<br/>Uploads Basal, CR, ISF, Target<br/>(NO unit field in upload!)"]:::inside
     APP["2. KestrelDose App 2.0<br/>(INSIDE - Mobile SW)<br/>Units mg/dL or mmol/L, Remote Bolus 60s,<br/>Sync Quiet Hours, Training Mode"]:::inside
-    OS["Smartphone Hardware & OS<br/>(EXTERNAL INTERFACE)<br/>iOS/Android Critical Alerts, DND,<br/>BLE stack, Android Battery Optimization"]:::iface
-    PUMP["3. K3 Insulin Pump SW 1.4<br/>(INSIDE - Durable Pump)<br/>300U U-100, 2.4in screen, swipe wheel,<br/>25U default cap, Auto/Safe/Manual modes"]:::inside
+    OS["Smartphone Hardware & OS<br/>(EXTERNAL INTERFACE)<br/>iOS/Android Critical Alerts (60%), DND,<br/>BLE stack, Android Battery Optimization"]:::iface
+    PUMP["3. K3 Insulin Pump SW 1.4<br/>(INSIDE - Durable Pump)<br/>25U Cap, Swipe Wheel, Auto/Safe/Manual,<br/>PIN Lock OFF default"]:::inside
     CGM["4. KS10 CGM Sensor<br/>(INSIDE - 10-day Wearable)<br/>5-min glucose, 2h warm-up,<br/>9.0% MARD, Vit C/pressure drift"]:::inside
     SET["5. KestrelFlow Infusion Set<br/>(INSIDE - 3-day Disposable)<br/>60/110 cm tubing, 6/9 mm cannula,<br/>Fill Tubing 30U max / Fill Cannula 0.3-0.7U"]:::inside
-    FOLLOW["Caregiver Follow App<br/>(INSIDE - Read-Only SW)<br/>Mirrors glucose/alerts via internet<br/>(delayed; cannot bolus)"]:::inside
-    CONTEXT["Home, School, Sport, Travel, Hospital<br/>& Insulin Supply (EXTERNAL INTERFACE)<br/>Heat >37-40C, MRI/X-ray, Time Zones"]:::iface
+    FOLLOW["Caregiver Follow App & Training Mode<br/>(INSIDE - Companion SW)<br/>Delayed internet alerts (W-33);<br/>Grey TRAINING watermark (Sec 9.3)"]:::inside
+    BODY["User Body / Subcutaneous Site<br/>(EXTERNAL INTERFACE)<br/>Infusion site (8cm from CGM);<br/>Child 7-13 (18%), Older Adults 65+ (9%)"]:::iface
+    CONTEXT["Use Contexts & Insulin Supply<br/>(EXTERNAL INTERFACE)<br/>Sleep, School, Sport/Swim, Air Travel,<br/>Hospital/MRI (W-35), Heat >37-40C (C-04/11)"]:::iface
 
     PORTAL -->|"IT-1: Clinic uploads settings;<br/>User accepts '7 changes. Accept?'<br/>without seeing values/units"| APP
-    APP <-->|"IT-2: User grants BLE, Notifications,<br/>Critical Alerts & disables Battery Opt.<br/>Sets mg/dL vs mmol/L & Sync Alert"| OS
+    APP <-->|"IT-2: Grant BLE, Notifications, Critical Alerts<br/>& disable Battery Opt; set mg/dL vs mmol/L<br/>& Sync Alert Settings (88% ON -> CCF1)"| OS
     OS <-->|"BLE 5.0 (~6m) / 6-digit Pairing<br/>Remote Bolus (60s timeout -> Try again?)"| PUMP
-    CGM -->|"BLE 5.0 (same-side body):<br/>5-min glucose -> Auto Mode / Safe Basal"| PUMP
-    CGM -->|"BLE 5.0: Glucose trend"| APP
-    PUMP -->|"IT-3: Rewind, Fill Reservoir,<br/>Disconnect before Fill Tubing (30U),<br/>Insert Set, Fill Cannula"| SET
-    APP -.->|"Internet (delayed alerts;<br/>no remote bolus per W-26)"| FOLLOW
-    CONTEXT -.->|"Environmental & storage demands<br/>(wet/gloved hands, >40C heat, MRI)"| PUMP
-    CONTEXT -.->|"Storage / compression / meds<br/>(Vit C >500mg, hydroxyurea)"| CGM
+    CGM -->|"IT-4: BLE 5-min same-side wear;<br/>2h warm-up; restart Auto Mode;<br/>calibrate in right units"| PUMP
+    CGM -->|"IT-4: BLE 5-min glucose & trend"| APP
+    PUMP -->|"IT-3: Rewind, Fill Reservoir,<br/>Verify Disconnect -> Fill Tubing (30U)"| SET
+    SET -->|"IT-3 Target: Subcutaneous delivery<br/>(Fill Tubing while connected = 30U bolus)"| BODY
+    APP -.->|"IT-5: Internet Follow alert relay (no bolus W-26)<br/>& Toggle Training Mode OFF before live use"| FOLLOW
+    CONTEXT -.->|"Time-Zone Sync (W-34): Manual Menu>Time update<br/>+ MRI removal (W-35) / Wet-Gloved Touch (D7)"| PUMP
+    CONTEXT -.->|"Vit C >500mg / Hydroxyurea / Compression (W-21)"| CGM

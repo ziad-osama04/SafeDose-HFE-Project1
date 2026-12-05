@@ -1,8 +1,9 @@
 # Individual Reflection — R1 — Mohamed Badawy (Use & Context Analyst) (`91240644`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `305 words`
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+During Module 2 (`Task F2`), a concrete engineering decision I made was rejecting soft advisory dose-library alerts (`Check value: BACK / CONTINUE`, `F200 IFU §6`) as an adequate safeguard for ten-fold numeric entry errors and instead recommending **non-overridable Hard Limits** (`R06`, modeled on ICU Medical Plum 360 `IFU0000340 §5.3`) paired with distinct three-quarter-height fractional decimal typography (`§2.2`) and magnitude-jump checks.
+
+Initially, I assumed that placing `FormaFlow F200` in `Library` mode with clearer confirmation text would reliably intercept ten-fold programming errors (`B|A` in `F4b`). That assumption was overturned by real post-market evidence retrieved under our `SP.1` protocol—specifically FDA MAUDE report `MDR 23591262` (`E04`), in which a critical-care clinician entered `1` instead of `0.1 mcg/kg/min` of remifentanil, clicked `YES` to override the Guardrails soft-limit warning, and infused the full syringe over 22–24 minutes, causing refractory hypotension and chest-wall rigidity. Supporting records (`E01` `MW5107040` on B. Braun Infusomat Space and `E18` Plum 360) further demonstrated that advisory prompts collapse under ward alert fatigue. Significant uncertainty remains because MAUDE is a passive surveillance system lacking exposure denominators (`Brief §12.5`), meaning `E04` proves the failure mechanism but cannot establish clinical error incidence on fictional `F200`, and hard limits introduce a potential new delay risk if pharmacy library ranges lag behind new drug strengths (`F7` Card `G1`).
+
+A teammate challenge that directly changed my reasoning came from **Ziad Osama (`R3`)** during his peer review of `PCA-4` (`CR_M3_PCA4`). After computing `2.464 × 10⁻⁸` per initiation for our `PCA-7` controls, I initially labelled the result *"R0 Improbable"*, implying near-acceptance. Ziad challenged that `R0 v1.1 §5` pairs probability with worst-case severity (`S4/S5`), meaning `L1 × S5` still requires formal benefit–risk justification rather than automatic acceptance, and showed that shortcut pressure during label shortages (`X3-d`) couples `PB1'` and `PB2'` via a common-cause bypass. Revising `PCA-4.4` taught me that quantitative reductions never replace hierarchical engineering reasoning.
