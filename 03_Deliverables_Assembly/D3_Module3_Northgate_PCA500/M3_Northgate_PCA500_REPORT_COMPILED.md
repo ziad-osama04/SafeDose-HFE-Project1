@@ -22,7 +22,7 @@
 
 **Post-market evidence (PCA-6).** openFDA for product code MEA in the SP1 window (2021-12-03 to 2026-12-03) returns 21,023 reports (Malfunction 20,953; Injury 44; Death 24; Other 1; not coded 1). Ten in-window MAUDE reports were read in full (E25–E34): one design-induced programming error after a scan failure, three undetermined (overridable soft limits, key access, workaround), and six device or mixed failures. Two Class 1 Alaris PCA Module recalls (E39, E40) were found. Counts cannot become PCA-4 probabilities because there is no denominator, reporting is passive, and causality is unverified.
 
-**Recommendations (PCA-7).** To Westbrook: remove 5 mg/mL from Ward 7B's open drawer, remove the pre-selected default, restore a barcode hard stop, require an independent second entry of the concentration, fix packaging, add capnography with alarm volume of at least 6/10 and central notification, and replace the punitive response to Nurse A with a just-culture review. To Northgate: no pre-selected concentration for high-alert drugs, independent re-entry with the checker's identity, mL beside mg, a syringe label visible without unlocking the cover, mandatory barcode verification, a "patient only" handset, an optional SpO₂/EtCO₂ link, and an event log that cannot be cleared. The event meets the serious-injury threshold and should be reported to Northgate and the regulator. Two items are open: PCA-7 does not cover repeated soft-limit overrides (E26), and the draft regulator report is in PCA-6.
+**Recommendations (PCA-7).** To Westbrook: remove 5 mg/mL from Ward 7B's open drawer, remove the pre-selected default, restore a barcode hard stop, require an independent second entry of the concentration, fix packaging, add capnography with alarm volume of at least 6/10 and central notification, and replace the punitive response to Nurse A with a just-culture review. To Northgate: no pre-selected concentration for high-alert drugs, independent re-entry with the checker's identity, mL beside mg, a syringe label visible without unlocking the cover, mandatory barcode verification, a "patient only" handset, an optional SpO₂/EtCO₂ link, and an event log that cannot be cleared. The event meets the serious-injury threshold and should be reported to Northgate and the regulator. Repeated soft-limit overrides (E26) are now addressed by Memo 2 Item 9 (recorded reason + user ID + supervisor/pharmacy alert; kept uncredited in TE-PCA until Item 3 is implemented), and the draft regulator report is in PCA-6.
 
 
 ---
@@ -34,7 +34,7 @@
 - **Editable CSV Source:** `D5_Editable_Registers/csv_sources/M3_01_PCA1_Morphine_and_Chain_R5_Menna.csv`
 - **Timeline Diagram:** `D6/Workflow_and_Boundary_Diagrams/M3_PCA1_AnnotatedTimeline_R5_Menna.mmd`
 - **Evidence basis:** all exhibit numbers below are `DOC` (fictional teaching material, Brief §9, X1–X12). No external (`EXT`) data is used in this task.
-- **Status:** DRAFT v1 (2026-12-04) — author to re-check every quoted figure against Brief §9 pp. 23–27 before submission.
+- **Status:** v2 (2026-12-05) — Finalized after R4 Aya's `CR_M3_PCA1` review and full figure/quote verification against Brief §9 (`HFE_Team_Project_1_v2.pdf`, pp. 23–27).
 
 ### PCA-1.1 Morphine Delivery Arithmetic (`X1`, `X2`, `X4`, `X6`)
 
@@ -45,7 +45,7 @@
 | Loading dose 18:25:10 | 2.00 | 2.0 mg | 2.00 × 1 = **2.0 mg** | 2.00 × 5 = **10.0 mg** | +8.0 mg |
 | Patient demands 18:25–21:00 (6) | 6.00 | 6 × 1 = 6.0 mg | 6 × 1.00 × 1 = **6.0 mg** | 6 × 1.00 × 5 = **30.0 mg** | +24.0 mg |
 | Daughter's proxy demands 21:05–21:50 (3) | 3.00 | 0 mg (proxy use not authorised) | 3 × 1.00 × 1 = **3.0 mg** | 3 × 1.00 × 5 = **15.0 mg** | +15.0 mg |
-| **Total** | **11.00** | 11.0 mg intended volumes (8.0 mg if proxy excluded) | **11.0 mg** | **55.0 mg** | **+44.0 mg** |
+| **Total** | **11.00** | **8.0 mg** (2.0 mg load + 6 × 1.0 mg patient demands; proxy = 0 mg) | **11.0 mg** | **55.0 mg** | **+44.0 mg** |
 
 **Cross-check (two independent routes).** Route 1 by event: 10.0 + 30.0 + 15.0 = 55.0 mg. Route 2 by volume: 11.00 mL × 5 mg/mL = 55.0 mg. The routes agree. Pump figure: 11.00 × 1 = 11.0 mg. Ratio actual : pump = 55.0 / 11.0 = **5.0×**, which equals the concentration ratio 5 / 1, as it must.
 
@@ -79,9 +79,9 @@
 
 **Axiom 1 (hazardous situations arise without any device fault).** Fully satisfied: the sequence I-1 → harm contains zero device faults (X8). Every step is either a use error whose likelihood the design raised, or a system condition.
 
-**Axiom 3.** `[ACTION REQUIRED BY STUDENT: confirm the exact wording of Course Axiom 3 in the Course Notes / Brief §6. The repository defines only Axiom 1 in 00_SHARED_AGENT_SYSTEM_RULES §3.1.]` The classification above does not depend on the wording: the only element classed **N** is policy/supply, and every element a designer could have influenced is classed **UE-D**.
+**Axioms 1 and 3 (Brief §2 p. 2; §10 p. 27, citing Course Notes §1.2).** Brief §10 Task `PCA-1` operationalizes Axioms 1 and 3 by classifying each chain step into **device fault (`DF`)**, **design-induced use error (`UE-D`)**, or **neither / system-organisational condition (`N`)**, recognizing that hazardous situations routinely arise without device fault (`DF = 0`, Exhibit `X8`) and that foreseeable use errors are shaped by interface and system design rather than isolated "human error." In the table above, every step a designer could influence is classed `UE-D`, while supply/policy conditions are classed `N` (verbatim Course Notes §1.2 sentence is not archived in the repository and is not guessed).
 
-**P₁ / P₂ note.** P₁ (hazardous situation occurs) was driven by two independent design weaknesses acting in series (I-1, I-2) plus a barrier that could not work (I-3). P₂ (situation → harm) was raised by patient susceptibility and by the failed detection layer (I-5), not by any device behaviour.
+**P₁ / P₂ note.** P₁ (hazardous situation occurs) was driven by two design weaknesses acting in series that share common causes — ward interruption, reliance on pre-selected defaults, and disabled barcode verification (`I-1` maps to `PCA-4` event `PA1`, and `I-2` maps to `PA2`; in incident `IR-2026-04417` both occurred in series, whereas `PCA-4` models `PA1` and `PA2` in an OR gate because either alone creates a concentration mismatch) — followed by a second-check barrier (`I-3`) that shares the same missing syringe-label cues (consistent with `PCA-2.2` and `PCA-4` `PB1|PA` dependence sensitivity). P₂ (situation → harm) was raised by patient susceptibility and by the failed detection layer (`I-5`), not by any device behaviour.
 
 ### PCA-1.3 Annotated Timeline Figure (Stopping Points & Failed Barriers)
 
@@ -122,29 +122,29 @@ flowchart TB
 
 ### PCA-1.4 Exhibit Inconsistencies & Questionable Statements (`>=4` Required — 6 listed)
 
-> Quotations are condensed from the repository's exhibit map (`04_Reference_Documents_Index.md` §2). `[ACTION REQUIRED BY STUDENT: replace each paraphrase with the verbatim Brief §9 wording and page number.]`
+> All quotations below are verified verbatim against Brief §9 (`HFE_Team_Project_1_v2.pdf`, pp. 23–26).
 
 | Conflict ID | Conflicting Exhibits | Statement A | Statement B | Accepted Version & Forensic Reason |
 |---|---|---|---|---|
-| `CONF-01` | X10 vs X4, X5, X7, X6 | X10: "Classification: Human error. No device involvement. Not reportable." | Pump log and UI: barcode DISABLED, 1.6 s concentration screen, default pre-highlighted, label hidden, shared ENTER; library holds both 1 and 5 mg/mL | **B.** X10 is a conclusion written after blaming two nurses; X4/X5/X7 are objective records. "No device *fault*" (true, X8) is not "no device *involvement*": the interface shaped the error. |
-| `CONF-02` | X9 vs X3-b, X4, X5 | X9: policy requires an "independent double-check" | X3-b: nurse read the screen only; label behind locked door. X4: one ENTER, no user ID. X5: mass-only review | **B.** The check existed on paper only. Nothing recorded a second person or a label read; the screen cannot show the physical concentration. |
-| `CONF-03` | X3-a vs X4 | X3-a: "I always check the order against the pump" | X4: concentration screen accepted after **1.6 s** | **B for the concentration, A plausible for dose.** 1.6 s is too short to read and compare a concentration line. The nurse probably compared drug/dose, not concentration. The log is objective; the interview is recall after an adverse event (hindsight bias). |
-| `CONF-04` | X3-c vs X3-e, X5 | X3-c (charge nurse): "we tell families not to press the button" | X3-e (daughter): nobody told her. X5: handset unlabelled | **X3-e + X5.** A practice with no label and no record of telling is not a barrier. Accepting X3-c would blame the family for a design gap. |
-| `CONF-05` | X1 / X9 vs X2 | X1/X9: O₂ 2 L/min with continuous SpO₂ gives adequate monitoring ("oximetry mandatory") | X2: SpO₂ 88 % alarms silenced as artefact; X9: capnography only 2 PACU units; alarm volume 3/10; no central station | **B.** SpO₂ on supplemental O₂ lags hypoventilation, so oximetry alone was a weak detector. Policy compliance (A) does not show detection capability. |
-| `CONF-06` | X11 vs X5, X8 | X11: "No product issue"; Warning 14 in IFU §7.3 covers it | X5: Warning 14 sits in the IFU while the label is hidden at the bedside. X8: accuracy +1.8 % | **Partly both.** The pump met its accuracy specification (X8) but a Level 3 warning cannot substitute for Level 1/2 design when foreseeable misuse (default acceptance during interruption) is known. Detailed in PCA-3. |
+| `CONF-01` | X10 vs X4, X5, X7, X6 | X10 (p. 26): *"Classification: Human error. No device involvement. Not reportable to the regulator."* | X4 (p. 24): *"Barcode: DISABLED"*, *"1 mg/mL (screen displayed for 1.6 s)"*, *"ENTER pressed (no identity captured)"*; X5 (p. 25): *"identical 14-point text"*, *"pre-highlighted in reverse video"*; X7 (p. 25): Morphine *"1 mg/mL; 5 mg/mL"*, Default *"1 mg/mL"* | **B.** X10 is a conclusion written after blaming two nurses; X4/X5/X7 are objective records. "No device *fault*" (true, X8) is not "no device *involvement*": the interface shaped the error. |
+| `CONF-02` | X9 vs X3-b, X4, X5 | X9 (p. 26, item 5): *"An independent double-check is required for all high-alert infusions. Definition: a second registered nurse verifies the pump settings against the prescription."* | X3-b (p. 24): *"I read the review screen... The syringe is behind the locked cover, and the label faces the back of the pump. We never open the cover for the check. Nobody does; it takes a key."* + X4 (p. 24): *"ENTER pressed (no identity captured)"* + X5 (p. 25): *"Volumes in mL are not shown anywhere during programming."* | **B.** The check existed on paper only. Nothing recorded a second person or a label read; the screen cannot show the physical concentration. |
+| `CONF-03` | X3-a vs X4 | X3-a (p. 24): *"I always check the order against the pump."* | X4 (p. 24): *"18:21:16 Concentration accepted — 1 mg/mL (screen displayed for 1.6 s)."* | **B for the concentration, A plausible for dose.** 1.6 s is too short to read and compare a concentration line. The nurse probably compared drug/dose, not concentration. The log is objective; the interview is recall after an adverse event (hindsight bias). |
+| `CONF-04` | X3-c / X9 vs X3-e, X5 | X3-c (p. 24): *"We tell them not to, but there's no sign on the pump."* & X9 (p. 26, item 6): *"Staff should educate visitors accordingly."* | X3-e (p. 24): *"Nobody told me I shouldn't."* + X5 (p. 25): *"A grey button on a 1.5 m cord, with no label or warning against use by others."* | **X3-e + X5.** A practice with no label and no record of telling is not a barrier. Accepting X3-c would blame the family for a design gap. |
+| `CONF-05` | X1 / X9 vs X2 | X1 (p. 23) & X9 (p. 26, items 1–3): *"All patients receiving opioid PCA must have continuous pulse oximetry... Supplemental oxygen is given as prescribed."* | X2 (p. 23): *"21:15, 21:18 Bedside SpO₂ alarms at 88%; each resolves within 15 s... 21:20 Nurse A silences the monitor, repositions the probe, and records 'artefact'"* + X9 (p. 26): *"alarm volume on Ward 7B is set at level 3 of 10... no central monitoring station... two capnography monitors, both in the post-anesthesia care unit."* | **B.** SpO₂ on supplemental O₂ lags hypoventilation, so oximetry alone was a weak detector. Policy compliance (A) does not show detection capability. |
+| `CONF-06` | X11 vs X5, X8 | X11 (p. 26): *"Programming the concentration that matches the installed syringe is the responsibility of the clinician, as stated in IFU Section 7.3, Warning 14. The default-concentration feature is configured by the hospital's drug-library administrator. No product issue has been identified."* | X5 (p. 25): Warning 14 sits in IFU §7.3 while the syringe label is concealed behind an opaque locked door; X8 (p. 26): *"Volumetric delivery accuracy: +1.8% (specification ±5%)... No device malfunction."* | **Partly both.** The pump met its accuracy specification (X8) but a Level 3 warning cannot substitute for Level 1/2 design when foreseeable misuse (default acceptance during interruption) is known. Detailed in PCA-3. |
 
 ### PCA-1.5 Evidence Handling Commentary (`X8` Return to Service)
 
-**Facts (`DOC`, X8).** Clinical engineering tested pump `PCA5-018834` from 09:30 the next day and returned it to service at 10:15 (**45 min**). Accuracy was +1.8 %. The log was "preserved in extract only".
+**Facts (`DOC`, X8, Brief §9 p. 26).** Clinical engineering received pump `PCA5-018834` at 09:30 the next day and recorded *"Returned to service 10:15"* (**45 min**). Accuracy was *"+1.8% (specification ±5%)"* and occlusion/alarm tests passed; only an event-log extract (`X4`) was downloaded (*"Event log downloaded (Exhibit X4)"*).
 
-**What was lost or put at risk (reasoning, to be checked against X8 text).**
+**What was lost or put at risk (verified against Exhibit X8, Brief §9 p. 26: X8 reports only `'+1.8% (specification ±5%)'`, passed occlusion/alarm tests, downloaded log extract `X4`, and `'Returned to service 10:15'`).**
 1. **Physical state of the syringe and door:** which syringe was installed, its orientation and whether the label faced the rear (the heart of X3-b) — a test run normally opens the compartment and replaces the syringe.
 2. **Full native log:** an *extract* may omit key-press sequence, per-screen dwell time (the 1.6 s figure came from the log), alarm acknowledgement events and configuration changes. Testing and power cycling can overwrite volatile state.
 3. **Configuration at the time of the event:** library version (Adult Ward v2023-11), software 4.2.1, barcode setting, alarm volume, battery state.
 4. **Alarm-handler evidence:** who silenced the 21:15/21:18/21:20 alarms and from where.
 5. **Independent testing:** the manufacturer did not examine the device; clinical engineering tested a unit that is also part of the hospital's own incident. Conflict of interest weakens the "no device fault" finding.
 
-**Comparison with X12 F-4.** `[ACTION REQUIRED BY STUDENT: read narrative F-4 in Brief §9 and state in one sentence what it shows about evidence preserved or lost. X12 is fictitious teaching material; do not count it in PCA-6.]`
+**Comparison with X12 F-4 (`DOC`, Brief §9 p. 27 — fictitious teaching narrative, strictly excluded from `PCA-6` real MAUDE counts).** Report F-4 (*"PCA delivered more medication than expected. Device was returned to service before evaluation; log not retained"*) illustrates the extreme end of the same premature return-to-service failure seen in `X8` — whereas Westbrook retained at least an event-log extract (`X4`), returning a pump to service before forensic inspection completely destroys both volatile electronic logs and physical state, making it impossible to distinguish device malfunction from design-induced use error.
 
 **Required preservation protocol (what should have happened).**
 1. Tag the pump out of service and quarantine immediately after the event (23:40 mismatch found).
@@ -410,7 +410,7 @@ Expanding $(\text{PA}_1 \lor \text{PA}_2 \lor \text{PA}_3 \lor \text{PA}_4) \lan
 
 > **MCS Sum vs. Exact Top-Event Reconciliation Note (`R3 Check (b)`):** Summing the 12 individual cut-set columns above yields a **rare-event sum of $1.0028 \times 10^{-4}/\text{init}$ (`0.6017 events/yr`)**, whereas `§PCA-4.1` computes the exact **$7.989 \times 10^{-5}/\text{init}$ (`0.4794 events/yr`)**. The **$25.5\%$ (`0.1223/yr`) gap** occurs because the rare-event sum double- and triple-counts joint overlaps among non-rare `PC1 (0.35)`, `PC2 (0.20)`, and `PC3 (0.15)`; exact inclusion-exclusion (`1 - \prod(1 - PC_k) = 0.558` vs sum `0.70`) governs all `TE-PCA` reporting, while the MCS sum provides exact relative ranking shares (`PU-01..PU-22`).
 
-**Dominant Contributors:** `PA2` ($52.4\%$ of total mismatch rate) and `PA1` ($41.9\%$) together cause **94.2%** of initiating mismatches; `PC1` ($\text{O}_2$ masking $\text{SpO}_2$) accounts for **50.0%** of the rare-event detection failure share (`0.35 / 0.70`), and `PB2 = PB3 = 1.0` means two of three pre-start barriers offer **zero** protection.
+**Dominant Contributors:** `PA2` ($52.4\%$ of total mismatch rate) and `PA1` ($41.9\%$) together cause **94.2%** of initiating mismatches; `PC1` ($\text{O}_2$ masking $\text{SpO}_2$) accounts for **50.0%** of the rare-event detection failure share (`0.35 / 0.70`), and `PB2 = PB3 = 1.0` means two of three pre-start barriers offer **zero** protection. *(PCA-1 Reconciliation: In incident `IR-2026-04417`, `PA1` (`I-1`, wrong ADC syringe) and `PA2` (`I-2`, pre-highlighted `1 mg/mL` default accepted) occurred together in series; the `PA` OR gate captures their exact union $1 - \prod(1 - \text{PA}_i)$ without double-counting joint realisations.)*
 
 ---
 
@@ -575,7 +575,7 @@ Fields are those shown on each MAUDE page: MDR key, report number, FDA initial r
 
 - **“No malfunction” answers (E26, E27).** Manufacturers report devices working within specification and root cause undetermined or user access. This is the same pattern as Exhibit X11.
 
-- **Soft limits are overridable (E26).** The setting overrode two soft limits 15 times in a day, and the manufacturer found no malfunction. The PCA-500 also has soft limits (X7). PCA-7 covers overrides only for barcode checking (Memo 2, item 5) and for repeated handset presses (item 6); an alert on repeated soft-limit overrides is not in PCA-7 and is noted here as a gap for the manufacturer's own risk review.
+- **Soft limits are overridable (E26).** The setting overrode two soft limits 15 times in a day, and the manufacturer found no malfunction. The PCA-500 also has soft limits (X7). Memo 2 items 5–6 address barcode and handset overrides, and this gap was closed in PCA-7 Memo 2 Item 9 (recorded reason + user ID + supervisor/pharmacy alert on repeated overrides, kept uncredited in TE-PCA until Item 3 is implemented, traced in `M3_06` row 14).
 
 - **Barcode failure leads to manual programming (E25).** The scan error forced manual entry, and Westbrook switched its scanners off for the same kind of reason (X3-d). Fix reliability; do not only mandate scanning (PCA-7, control 3).
 

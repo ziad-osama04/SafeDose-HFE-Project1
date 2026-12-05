@@ -13,13 +13,13 @@
 - **Suggested Page Limit:** 20 pages max excluding appendices (+ 2-page DRB Memo in Task K7)
 
 ## Executive Summary
-The team reviewed the K3 design against the eight Chapter 0 principles (K2), identified 16 hazard chains (K3), built the top-event fault tree TE-K1 (K4) and the URRA with 21 rows, 11 of them with S ≥ 9 (K5), and then designed controls (K6).
+The team reviewed the K3 design against the eight Chapter 0 principles (K2), identified 16 hazard chains (K3), built the top-event fault tree TE-K1 (K4) and the URRA with 23 rows, 12 of them with S ≥ 9 (K5), and then designed controls (K6).
 
 **Baseline.** TE-K1, severe hypoglycaemia from device-related over-delivery, is **0.0164 per user-year, about 197 of 12,000 users a year**. Under R0 v1.1 this is Level 4 Probable; with severity Critical (S = 4) it is **Unacceptable**. The conclusion is the same under R0 v1.0, but K4 must cite v1.1. The severity of 4 is a team judgment (ASM) that the team has to confirm.
 
 **Common-cause finding (CCF1).** The pump alert and the phone alert are meant to be two independent warnings, but one setting (Sync alert settings, with Quiet Hours and mute) can silence both. CCF1 is 0.03 in the baseline, so the two warnings are not truly redundant.
 
-**Mandatory redesigns (K6).** All 11 S ≥ 9 URRA rows are covered by at least one Level 1 or Level 2 control. Applied alone to the baseline, the groups that matter most are bolus entry (K6-1, −52.6%), alerts (K6-6, −29.2%), remote bolus (K6-2, −28.3%) and Fill Tubing (K6-3, −25.8%). Together the controls give a **projected TE-K1 of 7.0×10⁻⁴ per user-year (about 8 users, −95.8%)**. This is still Further reduction required, and every reduction is an assumption until verified. If every control works only half as well, the figure is 5.7×10⁻³ (about 69 users).
+**Mandatory redesigns (K6).** All 12 S ≥ 9 URRA rows (including `U-D1` for clinic-portal unit mismatch `I4`) are covered by at least one Level 1 or Level 2 control. Applied alone to the baseline, the groups that matter most are bolus entry (K6-1, −52.6%), alerts (K6-6, −29.2%), remote bolus (K6-2, −28.3%) and Fill Tubing (K6-3, −25.8%). Together the controls give a **projected TE-K1 of 7.0×10⁻⁴ per user-year (about 8 users, −95.8%)**. This is still Further reduction required, and every reduction is an assumption until verified. If every control works only half as well, the figure is 5.7×10⁻³ (about 69 users).
 
 **Catastrophic chains.** HC-03 (Fill Tubing), HC-05 (alerts silenced together) and HC-07 (pump over-delivery) carry severity 5. R0 allows no catastrophic risk to be accepted at any probability, so they remain Unacceptable by policy and cannot be closed by the benefit–risk statement.
 
@@ -509,7 +509,7 @@ Detection and response failures (OR): `DA` no effective alert (not generated for
 - **Editable CSV Source:** `D5_Editable_Registers/csv_sources/M1_04_K5_URRA_Critical_Tasks_R5_Menna.csv`
 - **Scales:** R0 v1.1 10-point S, O (ordinal, evidence tag `[T/R/SD/J]`) and D. Stage: **P** = Perception, **Pr** = Processing/interpretation, **E** = Execution.
 - **Evidence:** K3 IFU facts are `DOC` (Doc 2, Rev C: W-14–W-18, W-22–W-33, C-04–C-12); events and rates are those of Brief §5.8 D8 as quoted in the repository. `O` tags: `[R]` reported (D7), `[SD]` similar device (K2), `[J]` team judgment.
-- **Status:** DRAFT v1 (2026-12-04). Every S/O/D below is a **proposal for Menna to confirm or change**; the same author must be able to defend each one orally.
+- **Status:** v2 (2026-12-05) — Finalized after R4 Aya's `CR_M1_K5` review (added `U-C9` for `TE-K2` cause 4 battery depletion, added `U-D1` for `I4` clinic-portal unit mismatch, explained `H2` coverage, and stated Task (a) caregiver applicability).
 
 ### K5.1 Hierarchical Task Analysis (3 Critical Tasks — Adult & 9-Year-Old Caregiver)
 
@@ -525,6 +525,7 @@ Detection and response failures (OR): `DA` no effective alert (not generated for
 7.0 Resume and verify           7.1 resume delivery   7.2 check status screen
 ```
 Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
+*Caregiver-of-9-year-old branch:* the caregiver performs the same physical set-change steps for the child; no separate set-change row is required because `U-A1`–`U-A6` apply unchanged.
 
 **Task (b) Remote meal bolus sent from the app**
 ```
@@ -548,9 +549,18 @@ Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
 5.0 Confirm               5.1 verify glucose trend   5.2 clear alert
 ```
 *Adult branch:* the user is asleep and alone; steps 1.1–1.2, 2.1, 3.3 are critical (U-C1–C5).
-*Caregiver branch:* alert arrives by Follow after cloud delay (W-33), caregiver is in another room, must act remotely or go to the child; steps 1.3, 2.1, 4.1 are critical (U-C6–C8).
+*Caregiver branch:* alert arrives by Follow after cloud delay (W-33), caregiver is in another room, must act remotely or go to the child; steps 1.3, 2.1, 4.1 are critical (`U-C6–C8`). Including bedtime battery charging per IFU §3 C-03 gives `U-C9`.
 
-### K5.2 URRA Table (21 rows: 6 for (a), 7 for (b), 8 for (c); 11 rows with S ≥ 9)
+**Task (d) Clinic-portal settings upload** (clinician/user reviewing transferred therapy settings)
+```
+0   Upload & accept clinic-portal changes
+1.0 Upload from Portal 3.1        1.1 select profile, transmit settings without unit field (D3.4)
+2.0 Review on pump                2.1 read generic "7 changes. Accept?" prompt (W-32 / C-10)
+3.0 Confirm                       3.1 press Accept without verifying mg/dL vs mmol/L unit match
+```
+Critical step: 3.1 (`U-D1`).
+
+### K5.2 URRA Table (23 rows: 6 for (a), 7 for (b), 9 for (c), 1 for (d); 12 rows with S ≥ 9)
 
 | ID | Task / user | Step | Use error | Stage | S | O [tag] | D | RPN | S≥9 | K4 link |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -575,6 +585,8 @@ Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
 | U-C6 | (c) Auto Mode exit overnight - caregiver of 9-yo | Receive alert | Relies on Follow app alert delayed by internet lag (W-33) | P | 9 | 5 [J] | 7 | 315 | **YES** | H3 + H4 |
 | U-C7 | (c) Auto Mode exit overnight - caregiver of 9-yo | Respond | Acknowledges Follow alert from another room, does not check child | Pr | 9 | 5 [J] | 7 | 315 | **YES** | H4 |
 | U-C8 | (c) Auto Mode exit overnight - caregiver of 9-yo | Understand Safe Basal | Believes Safe Basal protects all night; it lasts 20 + 90 min then exits to Manual | Pr | 7 | 5 [J] | 8 | 280 | no | TE-K2 cause 5 |
+| U-C9 | (c) Auto Mode exit overnight - adult / caregiver | Charge & battery check (C-03) | Fails to charge before bed or ignores low-battery warning until overnight shutdown | P | 7 | 5 [J] | 6 | 210 | no | TE-K2 cause 4 (battery depletion) |
+| U-D1 | (d) Clinic-portal settings upload - clinician / user | Review & accept upload (W-32 / C-10) | Accepts "7 changes. Accept?" with mismatched mg/dL vs mmol/L ISF/carb-ratio units | Pr | 9 | 4 [J] | 8 | 288 | **YES** | I4 (G1) |
 
 Full columns (cause, hazardous situation, harm, existing control, summative flag) are in the CSV. Highest RPN: U-B7 (RPN 432); U-C2 (RPN 432); U-A1 (RPN 378); U-B2 (RPN 360); U-B4 (RPN 360). **RPN ranks work only**: for example U-A6 (S = 7, RPN 224) ranks above U-C4 (S = 9, RPN 216), yet only U-C4 carries the override; any S = 9 row needs a design control even if its RPN is modest (K5.3).
 
@@ -595,22 +607,24 @@ Every row below needs **at least one L1 or L2 control regardless of RPN**; text,
 | U-C4 | 216 | K6-6 alert architecture | Repeat alerts (L3) |
 | U-C6 | 315 | K6-6 alert architecture | W-33 text (L3) |
 | U-C7 | 315 | K6-6 alert architecture | None |
+| U-D1 | 288 | K6-4 unit selector / mismatch rejection / itemized acceptance | W-32 / C-10 text warnings (L3) |
 
 ### K5.4 Mapping to K4 Basic Events & O vs Probability
 
-K4 events (from R4's tree): `I1` pump bolus entry, `I2` remote bolus, `I3` Fill Tubing while connected, `I4` wrong-unit portal upload, `I5` CGM false high, `I6` pump mechanical/firmware over-delivery; `G1` (0.70, applies to I1, I2, I4), `G2` (0.20, I5), `G3` (0.01, I6); `H1` no CGM low alert, `H2` pump alert missed, `H3` phone alert missed, `H4` alert perceived but untreated, `CCF1` Sync setting defeating both alert channels. Each row's "Linked K4 Event" is in the table above. Rows with no K4 event and the reason: U-A4 (0.4 U cannot reach the TE-K1 severity), U-B5 (omission, hyperglycaemia only), U-B7 (dose was as intended; the hazard is in the detection branch H1/H4). Under-delivery rows map to **TE-K2** (qualitative DKA tree) cause numbers 1–6. No URRA row uses `I4` (portal upload is outside the three tasks) or `I5`/`I6` (not use errors); `[ACTION: confirm with Aya that K4 does not require a row for I4 in K5; if it does, add a portal-upload task]`.
+K4 events (from R4's tree): `I1` pump bolus entry, `I2` remote bolus, `I3` Fill Tubing while connected, `I4` wrong-unit portal upload, `I5` CGM false high, `I6` pump mechanical/firmware over-delivery; `G1` (0.70, applies to I1, I2, I4), `G2` (0.20, I5), `G3` (0.01, I6); `H1` no CGM low alert, `H2` pump alert missed, `H3` phone alert missed, `H4` alert perceived but untreated, `CCF1` Sync setting defeating both alert channels. Each row's "Linked K4 Event" is in the table above. `U-D1` maps `I4 (G1)` (`HC-04`), and `U-C9` maps `TE-K2` cause 4 (battery depletion, `HC-10`), so all six `TE-K2` causes (`1–6`) and every use-related `TE-K1` initiating event (`I1–I4`) have explicit URRA rows. `H2` (pump alert missed on the pump alone) is covered jointly across `U-C1` (low-salience single-beep exit alert), `U-C2` (`CCF1` synced mute silencing pump and phone together), and `U-C3` (Android app kill leaving the pump channel as the sole alert). Rows with no K4 event and the reason: `U-A4` (0.4 U cannot reach the TE-K1 severity), `U-B5` (omission, hyperglycaemia only), `U-B7` (dose was as intended; the hazard is in the detection branch H1/H4). `I5` (CGM sensor chemistry interference) and `I6` (pump motor/firmware single fault) are non-use-error technical events covered in `K3`/`K4`/`K6`.
 
 **Why O is not a probability.** O is an **ordinal rank** (O = 5 is not 5 %) assigned from evidence quality and safeguard strength. K4 uses **probabilities with an exposure basis**, converted to the top-event basis (e.g. I2 = 3.0×10⁻⁴ per remote bolus × 730 per year gives P ≈ 0.197 per user-year; I3 = 1.0×10⁻³ per set change × 122 = 0.115). Ranks cannot be multiplied by G or H, added in OR gates, or converted back to a rate. Two rows with the same O can have very different K4 probabilities because K4 also counts opportunities per year. RPN = S × O × D is therefore never fed into the fault tree, and the fault tree never overrides the S ≥ 9 rule.
 
 ### K5.5 Critical Tasks for IEC 62366-1 Summative Validation
 
-**Rule used:** a task is critical if a use error on it can plausibly lead to serious harm, here **S ≥ 7** (unplanned admission or worse), whatever the RPN. 18 of 21 rows qualify; they collapse to **five task groups** for summative testing with representative users:
+**Rule used:** a task is critical if a use error on it can plausibly lead to serious harm, here **S ≥ 7** (unplanned admission or worse), whatever the RPN. **20 of 23 rows** qualify; they collapse to **six task groups** for summative testing with representative users:
 
 1. **Fill Tubing while connected** (U-A1) — highest-severity task in set change.
 2. **Remote bolus entry and confirmation, including 60-s timeout and Try again?** (U-B1–B3).
 3. **Caregiver handoff and child-specific dosing** (U-B4, U-B6, U-B7) — validate with caregivers of children, not adults only.
-4. **Detecting and responding to Auto Mode exit overnight** (U-C1, U-C5, U-C8), including a sleeping participant condition.
+4. **Detecting and responding to Auto Mode exit overnight and bedtime charging** (U-C1, U-C5, U-C8, U-C9), including a sleeping participant condition.
 5. **Receiving and acting on exit/low alerts through Sync, Quiet Hours and Follow** (U-C2–C4, U-C6, U-C7).
+6. **Reviewing and accepting clinic-portal settings uploads with unit verification** (U-D1).
 
 Not critical (S < 7, 3 rows): U-A4 (S = 3), U-A5 (S = 5) and U-B5 (S = 5), correctable by routine care.
 
@@ -635,7 +649,7 @@ Not critical (S < 7, 3 rows): U-A4 (S = 3), U-A5 (S = 5) and U-B5 (S = 5), corre
 
 # K6.0 Inputs, and three consistency points to settle before submission
 
-K6 acts on every further-reduction or unacceptable item from K3 (HC-01…HC-16), K4 (TE-K1 baseline) and K5 (21 URRA rows, 11 with S ≥ 9). Baseline TE-K1 is taken unchanged from R4: **0.0164 per user-year (about 197 users per 12,000)**, which I re-derived (§K6.4) and reproduced.
+K6 acts on every further-reduction or unacceptable item from K3 (HC-01…HC-16), K4 (TE-K1 baseline) and K5 (23 URRA rows, 12 with S ≥ 9). Baseline TE-K1 is taken unchanged from R4: **0.0164 per user-year (about 197 users per 12,000)**, which I re-derived (§K6.4) and reproduced.
 
 - **R0 version.** R4 classified 0.0164 as Level 5 Frequent under R0 v1.0. Under R0 v1.1 (Brief Appendix A, per user-year) 0.0164 lies in 10⁻² ≤ p \< 10⁻¹, i.e. Level 4 Probable. With severity 4 (Critical) the cell is Unacceptable under both versions, so the conclusion stands, but K4 must cite v1.1. Under the signed R0 v1.0 the controlled value (7.0×10⁻⁴) would be Level 3 Occasional (10⁻⁴ to 10⁻³ per user-year); the region, Further reduction required, is the same under both versions.
 
@@ -645,7 +659,7 @@ K6 acts on every further-reduction or unacceptable item from K3 (HC-01…HC-16),
 
 - **G1 definition.** The Brief defined G1 as the share of users keeping the 25 U default (0.70). With the default removed (K6-1c), G1 is redefined as the probability that the clinician-set limit does not block the erroneous dose. 0.15 is an assumption and the weakest in this file. A maximum bolus cannot block a normal-sized duplicate (I2) unless the repeat itself exceeds the limit, so the benefit credited to K6-1c on I2 must be tested, not assumed (sensitivity: G1 = 0.30 gives 9.9×10⁻⁴).
 
-- **K5 mapping gap.** K6-4 (unit handling, event I4) acts on no K5 URRA row; R5 has flagged this. Until K5 gains a unit-handling row, HC-04 is covered only by K3 and K4 (I4).
+- **K5 mapping resolved.** `05_K5` v2 adds `U-D1` (`I4`, `S=9`, `RPN=288`) for `HC-04` (`K6-4`) and `U-C9` (`TE-K2` cause 4, `S=7`, `RPN=210`) for `HC-10` (`K6-10c`), closing the former `I4` URRA gap.
 
 # K6.1 Control register (K6.1–K6.3)
 
@@ -656,13 +670,13 @@ Hierarchy: L1 inherent safety by design · L2 protective measure built into the 
 | **K6-1** bolus entry and dose display<br> Targets: HC-01; I1, G1; U-B1, U-B6 | **1a** Remove hold-to-accelerate; fixed 0.05 U steps, 0.5 U only by an explicit "coarse" key, never 5 U by holding; numeric keypad alternative.<br> **1b** Fixed-format dose (always two decimals, e.g. 02.50 U / 25.00 U) shown in large type with a read-back screen; dose above twice the user's recent largest bolus needs the digits typed again.<br> **1c** No factory 25 U default: maximum bolus is set by the clinician at onboarding (hard limit). | 1a L1 (step 8→7) · 1b L2 (step 6, forced function) · 1c L2 (step 5)<br> P8, P3, P7, P5 | P1↓ (I1), P2 via G1↓. S unchanged. | Usability test with gloves, low light and interruption; keypad/limit software verification; criterion written before testing (R0 §8.2c). | Slower urgent correction; confirmation fatigue (habituation); limit set too low causes hyperglycaemia. |
 | **K6-2** remote-bolus confirmation<br> Targets: HC-02; I2, G1; U-B2, B3, B4, B6, B7 | **2a** Each remote bolus carries a unique ID; pump executes an ID at most once. "Try again?" is removed.<br> **2b** After 60 s the app shows "Check pump" and queries pump state (Delivered / Not delivered / Unknown); on Unknown, remote bolus is locked for 5 min.<br> **2c** Pump vibrates and shows "Remote bolus 4.65 U started"; Manual bolus screen shows any bolus in the last 30 min.<br> **2d** Users under 14: remote bolus needs a caregiver credential.<br> **2e** Meal bolus for ages 7–13 can be split (part now, rest after eating is confirmed). | 2a L1 · 2b L2 · 2c L2 · 2d L2 · 2e L2<br> P8, P6, P3, P5 | P1↓ (I2). Also I1 + I2 double-dose (U-B3). | Fault injection of BLE ack loss (engineering test, 1000 simulated retries: no duplicate delivery); formative test with caregivers of 7–13 users. | Legitimate retry blocked → delayed meal bolus; lock-out in emergency; BLE state ambiguity; caregiver burden. |
 | **K6-3** Fill Tubing step<br> Targets: HC-03; I3; U-A1, U-A5 | **3a** Fill stops automatically at the tubing volume for the selected tubing length (60/110 cm), not at 30 U.<br> **3b** Fill is moved away from the Next position; needs a full-screen pictogram "tube removed from body" and a swipe to confirm.<br> **3c** Pressure-signature check in the first 3 s: a connected (subcutaneous back-pressure) line stops the fill and alarms. | 3a L2 (step 7; limits the dose a mistaken fill can deliver but does not remove the hazard) · 3b L2 · 3c L2 (step 6). No L1 element exists; a true L1 would make filling impossible while the set is connected (for example a separate priming connector), offered as an option for the Board.<br> P8, P3, P6, P7 | P1↓ (I3 ×0.3); adds a safeguard where D3 had none (G = 1.0 → 0.20). S not reduced (conservative). | Engineering bench test of pressure signature (open air vs cannula in tissue phantom, cold/warm, 60/110 cm); formative test of the set change by adults and caregivers. | False stops waste insulin and sets; sensor limits; user bypass habit; late-night frustration. |
-| **K6-4** units and settings<br> Targets: HC-04; I4, G1; D3.4 | **4a** Portal ISF/carbohydrate-ratio fields have a mandatory unit selector; upload is rejected if it differs from the pump unit; range plausibility check.<br> **4b** Pump acceptance screen lists each changed value with unit and old→new, large changes highlighted, accepted per group (replaces "7 changes. Accept?").<br> **4c** Unit change in the app needs confirmation and shows which stored values are affected. | 4a L2 · 4b L2 · 4c L2 (step 5–6)<br> P8, P3, P7 | P1↓ (I4 ×0.1). Also lowers G1 effect for I4. | Portal software verification (unit mismatch cases); formative test with clinicians and users on acceptance screen. | Click-through on a longer screen; portal rejects valid settings; clinician workload. |
+| **K6-4** units and settings<br> Targets: HC-04; I4, G1; U-D1; D3.4 | **4a** Portal ISF/carbohydrate-ratio fields have a mandatory unit selector; upload is rejected if it differs from the pump unit; range plausibility check.<br> **4b** Pump acceptance screen lists each changed value with unit and old→new, large changes highlighted, accepted per group (replaces "7 changes. Accept?").<br> **4c** Unit change in the app needs confirmation and shows which stored values are affected. | 4a L2 · 4b L2 · 4c L2 (step 5–6)<br> P8, P3, P7 | P1↓ (I4 ×0.1). Also lowers G1 effect for I4. | Portal software verification (unit mismatch cases); formative test with clinicians and users on acceptance screen. | Click-through on a longer screen; portal rejects valid settings; clinician workload. |
 | **K6-5** mode transition<br> Targets: HC-09; TE-K2 cause 5; U-C1, U-C5, U-C8 | **5a** Auto Mode exit shows a full-screen amber "MANUAL MODE" takeover with repeating tone and vibration until acknowledged.<br> **5b** Safe Basal shows a visible countdown to exit.<br> **5c** Mode-exit notification is exempt from Quiet Hours and from Sync mute.<br> **5d** Resuming Auto asks the user to review the Manual basal. | 5a L2 · 5b L3 · 5c L2 · 5d L2<br> P8, P6, P3 | P2↓ (detection); acts on TE-K2 branches N1–N3. TE-K1 not credited. | Overnight scenario test with sleeping surrogate users and alarm noise; software verification of exemption. | Alarm fatigue and sleep disruption → users disable alerts; false confidence in Safe Basal. |
 | **K6-6** alert architecture, CCF1<br> Targets: HC-05; CCF1, H2, H3, H4; U-B7, C2, C4, C6, C7 | **6a** Sync alert settings default OFF; mute and Quiet Hours never apply to Urgent Low, Pump error, Occlusion, Battery empty or Auto Mode exit.<br> **6b** Onboarding cannot finish until Critical Alerts is explicitly allowed or refused; if refused, a persistent pump-side banner states "phone may not alert".<br> **6c** Vibrate-only is not allowed for Urgent Low (audible minimum level 3 with escalation).<br> **6d** Pump raises an alert if the app heartbeat is lost for 15 min (Android background kill).<br> **6e** Unacknowledged Urgent Low repeats and escalates to Follow after 5 min; Follow shows "last update" and raises "Follow link lost". | 6a L1 (removes CCF1 path) · 6b L2 · 6c L2 · 6d L2 · 6e L2<br> P8, P6, P5, P3 | CCF1 ×0.1; H2, H3, H4 lowered. P2 via detection. S unchanged. | Alert-delivery engineering test across 6 phone models/OS settings; night-time formative test; software verification that Urgent Low ignores Sync and DND. | Nuisance alarms, alarm fatigue; heartbeat battery drain; false escalations to caregivers; privacy. |
 | **K6-7** child access<br> Targets: HC-11; U-B4 | Pump lock ON by default for users under 14, PIN set at onboarding, auto-lock after 30 s; bolus above a set size needs the caregiver PIN. | L2 · P4, P6, P8 | P1↓. Probability remains Unknown until child data exist. | Formative test with children 7–13 and caregivers; school-staff scenario. | PIN forgotten or shared; school staff cannot dose in an emergency → workaround. |
 | **K6-8** Training Mode<br> Targets: HC-12 | Full-width amber "TRAINING – NOT YOUR GLUCOSE" banner with a different colour theme; auto-exit after 30 min; calculators and remote bolus disabled while on. | L2 (software: no command path, auto-exit) plus an L3 banner · P7, P8. The IFU already states that no commands are sent in Training Mode; the hazard is user confusion, so the banner is information for safety. | P1↓; probability Unknown stays flagged. | Software verification (no command path); formative test of mode recognition. | Less realistic practice; trainers need a workaround. |
 | **K6-9** CGM false-high<br> Targets: HC-06; I5, G2 | Auto corrections are suppressed when the rate of change is implausible or a fingerstick disagrees; correction cap becomes IOB-aware; interferent prompt (vitamin C, hydroxyurea) at sensor start. | L2 · L3 (prompt) · P3, P8 | G2 0.20→0.10 (ASM). | Algorithm test with injected false-high traces; clinical review. | Under-correction and hyperglycaemia; more prompts. |
-| **K6-10** silent under-delivery and DKA<br> Targets: HC-08, HC-10, HC-15; TE-K2 | **10a** Occlusion threshold tightened from 3.5 U to 1.0 U missed (engineering test).<br> **10b** Active alert (not text) at 90 min after a set change to check delivery response, and after 2 h above 250 mg/dL a ketone and "change set and insulin" prompt.<br> **10c** Battery alerts escalate at 20%, 10%, 5% and cannot be vibrate-only at 5%.<br> **10d** Heat: app flags "insulin may be degraded" when corrections fail to move glucose. | 10a L2 · 10b L3+L2 detection · 10c L2 · 10d L3<br> P8, P6, P5 | P2↓ (detection). TE-K2 not quantified. | Occlusion bench test; battery-depletion test; alert text tests. | More occlusion alarms and wasted sets; alert fatigue. |
+| **K6-10** silent under-delivery and DKA<br> Targets: HC-08, HC-10, HC-15; U-A2, U-A3, U-A6, U-C9; TE-K2 | **10a** Occlusion threshold tightened from 3.5 U to 1.0 U missed (engineering test).<br> **10b** Active alert (not text) at 90 min after a set change to check delivery response, and after 2 h above 250 mg/dL a ketone and "change set and insulin" prompt.<br> **10c** Battery alerts escalate at 20%, 10%, 5% and cannot be vibrate-only at 5%.<br> **10d** Heat: app flags "insulin may be degraded" when corrections fail to move glucose. | 10a L2 · 10b L3+L2 detection · 10c L2 · 10d L3<br> P8, P6, P5 | P2↓ (detection). TE-K2 not quantified. | Occlusion bench test; battery-depletion test; alert text tests. | More occlusion alarms and wasted sets; alert fatigue. |
 | **K6-11** time zone<br> Targets: HC-14 | Pump proposes clock change from the phone on zone change; user confirms; basal schedule shown against new local time. | L2 · P8, P6 | P1↓; Unknown stays flagged. | Travel scenario formative test. | Wrong change at daylight-saving time; no phone link. |
 | **K6-12** hospital admission, MRI<br> Targets: HC-13 | Persistent "MR UNSAFE: remove before scanner room" on Menu; printable hospital card produced by the app; settings export for staff. | L3 (L2 not available to manufacturer) · P5, P6 | Unknown; shifts to hospital stakeholder. | Review with hospital staff (simulated). | Card not carried; staff untrained. |
 | **K6-13** wet or gloved hands<br> Targets: HC-16 | Long-press (3 s) on the physical Wake/Home button opens "Suspend delivery" with confirmation. | L2 · P6, P8 | P2↓ (urgent suspend path). | Wet/glove formative test. | Accidental suspend → under-delivery; mitigated by confirmation and reminder at 15 min. |
@@ -670,7 +684,7 @@ Hierarchy: L1 inherent safety by design · L2 protective measure built into the 
 
 ## K6.2 Mandatory redesign check and S ≥ 9 override
 
-All six mandatory redesigns are present (K6-1…K6-6). The R0 override requires an L1 or L2 control for every row with S ≥ 9 regardless of RPN. K5 lists 11 such rows:
+All six mandatory redesigns are present (K6-1…K6-6). The R0 override requires an L1 or L2 control for every row with S ≥ 9 regardless of RPN. K5 lists 12 such rows:
 
 | **URRA row** | **RPN** | **Design-level control (L1/L2)** | **Existing control and why it fails alone**  |
 |--------------|---------|----------------------------------|----------------------------------------------|
@@ -685,8 +699,9 @@ All six mandatory redesigns are present (K6-1…K6-6). The R0 override requires 
 | U-C4         | 216     | K6-6e L2                         | Repeat alerts (L3)                           |
 | U-C6         | 315     | K6-6e L2                         | W-33 text (L3)                               |
 | U-C7         | 315     | K6-6e L2                         | None                                         |
+| U-D1         | 288     | K6-4a L2, 4b L2, 4c L2           | W-32 / C-10 text warnings (L3)               |
 
-**Result: 11 of 11 rows covered by at least one L1 or L2 control.** Of the 14 control groups, 13 contain an L1 or L2 element; K6-12 is L3 because the manufacturer cannot control the hospital context (the residual stays Unknown/flagged). Proportion of existing (pre-K6) controls at staircase steps 5–8 is K2 task, not repeated here.
+**Result: 12 of 12 rows covered by at least one L1 or L2 control.** Of the 14 control groups, 13 contain an L1 or L2 element; K6-12 is L3 because the manufacturer cannot control the hospital context (the residual stays Unknown/flagged). Proportion of existing (pre-K6) controls at staircase steps 5–8 is K2 task, not repeated here.
 
 # K6.3 TE-K1 re-estimation (K6.4): baseline vs controlled (PROJECTED)
 

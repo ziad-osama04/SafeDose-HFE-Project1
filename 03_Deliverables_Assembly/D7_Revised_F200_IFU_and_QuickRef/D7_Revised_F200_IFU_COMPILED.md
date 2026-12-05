@@ -6,7 +6,7 @@
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/01_F200_IFU_v2_Revised_Section_A_NewCase_Programming_R5_Menna.md -->
 # FormaFlow F200 — Revised IFU Section A: New Case, Units & Programming (Version 2.0 | Date: 2026-12-04)
 
-- **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
+- **Author:** R5 Menna Atef | **Review:** `R4 Aya Emad Abdellatef | R6 Nada Mostafa`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 5 & 6 (SW 1.4)
 - **Applies to:** redesigned prototype v2.0 (controls C1, C2, C4, C6, C8). Teaching document; all values illustrative.
 
@@ -57,7 +57,7 @@
 <!-- Source: 03_Deliverables_Assembly/D7_Revised_F200_IFU_and_QuickRef/sections/02_F200_IFU_v2_Revised_Section_B_Alarms_Audio_Handover_R5_Menna.md -->
 # FormaFlow F200 — Revised IFU Section B: Alarms, Audio State & Shift Handover (Version 2.1 | Date: 2026-12-04)
 
-- **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
+- **Author:** R5 Menna Atef | **Review:** `R4 Aya Emad Abdellatef | R6 Nada Mostafa`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 8 & 9 (SW 1.4)
 - **Applies to:** redesigned prototype v2.0 (controls C3, C7, C9, C10, C11). Teaching document; values illustrative.
 
@@ -87,7 +87,7 @@ The top line of every screen states what the pump is doing:
 After any alarm that stops delivery, the pump stays **STOPPED** until you review and restart. It never resumes by itself.
 
 ## B.3 SILENCE and audio
-1. Press **SILENCE** to silence the tone for **2 minutes**. The alarm text stays on screen and the tone **returns** after 2 minutes if the cause remains.
+1. Press **SILENCE** to silence the tone for **2 minutes**. The alarm text stays on screen and the tone **returns** after 2 minutes if the cause remains. **Any new, different alarm overrides an active silence and sounds immediately.**
 2. Holding SILENCE does **not** switch audio off. **Audio cannot be switched off.** The strip always shows **AUDIO ON** and the silence countdown.
 3. The audio state is reset to ON at every NEW CASE and every power-on.
 4. **Warning B-1:** Do not cover or block the loudspeaker. Report ward conditions in which alarms cannot be heard.
@@ -106,7 +106,7 @@ Demo is shown by an amber banner on every screen. START is disabled and no fluid
 2. Before transport: connect mains if the range is under 1 hour; check the door is latched, the line is clamped, there is no air; on arrival check the state banner.
 3. **Warning B-2:** the estimate can be wrong when the rate changes or the battery is old.
 
-*Change history:* v2.0 (2026-12-04) replaced Rev A §8–§9: state banner, no Audio Off, 2-min silence, one-screen handover, runtime range. v2.1 (2026-12-04): large DELIVERING / NOT DELIVERING line at the top of the Handover screen (response to simulated F6 critical error E1).
+*Change history:* v2.0 (2026-12-04) replaced Rev A §8–§9: state banner, no Audio Off, 2-min silence, one-screen handover, runtime range. v2.1 (2026-12-04): large DELIVERING / NOT DELIVERING line at the top of the Handover screen (response to simulated F6 critical error E1). v2.1 update (2026-12-05): added explicit rule in `B.3` that any new, different alarm overrides an active silence and sounds immediately (`C7` / `R04`).
 
 
 ---

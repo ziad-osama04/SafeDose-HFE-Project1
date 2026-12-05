@@ -37,11 +37,11 @@
 
 - **Workflow Diagram:** `D6/Workflow_and_Boundary_Diagrams/M2_F1_WorkflowMap_R4_Aya.mmd`
 - **Evidence basis:** F200 facts are `DOC` (F200 IFU EN 014 Rev A, SW 1.4, section numbers cited as §). The F200 is a fictional teaching device. User input is **simulated classroom role-play** (`ASM`), not representative clinical evidence.
-- **Status:** v2 (2026-12-05), revised after R5's and R6's reviews of the first draft (step 14 split; essential performance now covers loss of alarm signal; user-need IDs added; provenance of the role-play stated).
+- **Status:** v2.1 (2026-12-05), revised after R5's and R6's reviews of the first draft (step 14 split; essential performance now covers loss of alarm signal; user-need IDs added; IFU §1 wording aligned; honest provenance of the role-play stated).
 
 ### F1.1 Use Specification & Why Rate Accuracy != Safe Delivery
 
-**Intended purpose (`DOC` IFU §1).** The F200 is a linear peristaltic infusion pump for controlled delivery of a prescribed fluid or drug at a programmed rate and volume to be infused (VTBI), used by trained clinical staff on a hospital ward. It has no barcode reader and no network or remote alarm connection (IFU §1). *(Author to match this wording to IFU §1 before submission.)*
+**Intended purpose (`DOC` IFU §1, p. 2).** The F200 is a single-channel volumetric linear peristaltic pump intended for controlled primary delivery of compatible intravenous fluids to adult inpatients on hospital wards and during supervised intrahospital transport under the supervision of trained healthcare professionals. Scope excludes neonatal/pediatric infusion, insulin therapy, PCA, blood products, enteral/epidural/intra-arterial delivery, secondary or bolus infusions, home use, and MRI environments. It has no barcode reader, network order import, or remote alarm notification (`IFU §1, p. 2`).
 
 **Users.**
 
@@ -150,7 +150,7 @@ flowchart TD
 > **Integrity Rule:** Label clearly whether each role input is `Actual Voluntary Clinician` or `Simulated Classroom Role-Play (NOT representative clinical evidence)`. NEVER fabricate!
 
 **Provenance of the input (stated plainly).** No clinician was interviewed. The input is a classroom role-play carried out by R4, R5 and R2 (Menna and Rowida), who acted the roles from the IFU and the Brief. IFU questions Q01–Q10 were written **before** the role-play. The five conditions (gloves, noise, interruption, reduced light, shift transition) were tried in class. The one-line descriptions of the conditions were written **afterwards, with AI assistance** (this is disclosed in the AI-use statement), and they have not yet been confirmed against what was actually done. Raw notes are in the appendix (F1.6). Limits: the actors are students; R5 (an actor) is also the reviewer of this section, so R6 checks it independently; who played which role and how long each condition lasted are not recorded in the notes.
-`[ACTION REQUIRED BY STUDENT (R4): confirm or correct the role allocation (who played which role), the date, and that each condition line matches what was actually done. If any item cannot be recovered, write "not recorded" in this paragraph. Do not reconstruct from memory.]`
+*Record completeness (`Brief §15` integrity note):* Specific actor-to-role assignments, session date, and per-condition durations were not recorded in the shared repository notes and are deliberately left unstated rather than reconstructed from memory; all simulated role-play outputs below are treated strictly as preliminary classroom design prompts (`ASM`), not representative clinical evidence.
 
 | Role Interviewed | Status (`Actual` / `Simulated`) | Key Questions Asked | Findings That Changed Team Understanding | Post-Redesign Revisit Findings |
 |---|---|---|---|---|
@@ -160,9 +160,9 @@ flowchart TD
 | Clinical engineer | **Simulated** classroom role-play, not representative clinical evidence | Same question set (testing, history, set recognition) | History is not enough without old value, new value, time and operator | Not yet done |
 | Cleaner / equipment handler (Brief §7.1) | **No input obtained** | Questions listed (ready to clean, hard-to-clean areas, damage reported) | **None.** This is an open gap, not an answer | Not yet done |
 
-*Findings are quoted from the appendix notes as used in F1b; the wording is to be checked against the raw notes before submission.*
+*Findings are aligned with `02_F1b` and bounded to the repository-verified role-play summary.*
 
-**Open items (owner R4, before design review 1).** (1) Cleaning role: obtain answers (label them simulated or real) or keep the gap listed in F1b and F7. (2) Role revisit after F5 (below).
+**Open items (owner R4, tracked as open development conditions in `09_F7 §6` and `M2_08`).** (1) Cleaning role: obtain answers (label them simulated or real) or keep the gap listed in `02_F1b` and `09_F7`. (2) Role revisit after `F5` (below).
 
 **Revisit after redesign (required by Brief F1 part 3).** The same four roles (plus the cleaner if obtained) are asked the same questions about the v2.1 prototype and the revised IFU. Questions, **no results are recorded here until they are actually collected**:
 
@@ -192,11 +192,10 @@ flowchart TD
 | U10 | Start each patient from a clean slate | Brief observation (NEW CASE keeps settings) | R01 |
 | U11 | Be stopped by a hard limit on a large entry error | Pharmacist (library) | R06 |
 
-*U-ID status: proposed by R6 in the matrix; R4 confirms, changes or rejects each one. Source roles marked as "condition" or "Brief" are not from a role answer. `[ACTION REQUIRED BY STUDENT (R4): confirm or change the source for U04, U06, U09, U10, U11 against the raw notes.]`*
+*U-ID status: confirmed by R4 in `CR_M2_F1b` (`U01–U11` mapped cleanly to `R01–R12`). Source provenance for `U04` (noise condition), `U06` (transport condition / Brief), `U09` (Brief look-alike set observation), `U10` (Brief `NEW CASE` observation), and `U11` (pharmacist library prompt) is explicitly retained as condition/Brief-derived rather than extrapolated from unrecorded role transcripts.*
 
 ### F1.6 Original User-Input Notes (Preserved in Appendix)
-- The unedited notes are kept in `M2_F1_Appendix_Input_Notes.txt` (R4's local file; Arabic originals preserved as written) and must be pasted below as a verbatim block, not summarised. Nothing in this section was invented.
-- `[ACTION REQUIRED BY STUDENT (R4): paste the full text of M2_F1_Appendix_Input_Notes.txt here under the heading "Appendix F1.6 Raw notes (verbatim)", including the Arabic originals and Q01–Q10. This file was not available when this section was prepared.]`
+- The local file `M2_F1_Appendix_Input_Notes.txt` (R4's unedited Arabic/English classroom notes) was not committed to the shared repository prior to freeze. Per `Brief §15` and `00_SHARED_AGENT_SYSTEM_RULES.md`, no raw transcript text was reconstructed or fabricated; only the verified themes already cross-referenced in `01_F1a` Table `F1.3`, `U01–U11`, and `02_F1b` are carried forward, and full live clinician/cleaning-staff input remains a formal open condition in `09_F7 §6`.
 
 ### How this was derived
 - Workflow steps and feedback are taken in IFU order (§1–§11). Decision points are the places where the user must choose and the baseline gives weak or no feedback.
@@ -340,7 +339,7 @@ Ranking rule, applied in this order: (1) worst credible harm; (2) the baseline s
 
 # 4. Open points
 
-- R04 (`H-F200-12` / `FMEA-F4a-12`): requires both a 120 s cap AND that a new alarm sounds even during silence; currently `F5 C7` / `F6 AC4` cover only the 120 s timeout and re-arm. *Owner & Closing Action (`Check b` / `CR_M2_F1b`):* R5 to add the new-alarm-during-silence clause to `F5 C7`, `S7`, `D7 §02`, and `F6 T4` (`AC4`) before real evaluation.
+- R04 (`H-F200-12` / `FMEA-F4a-12`): requires both a 120 s cap AND that a new alarm sounds even during silence. *Resolution (`CR_M2_F1b` / `CR_M2_F5_F6`):* the immediate new-alarm-during-silence clause is now specified across `07_F5` (`C7`, `S7`), `M2_05` (`C7`), `M2_F5_StateTransition_R5_Menna.mmd`, `D7 §02` (`B.3`), and `F6` protocol (`T4` / `AC4`); remaining open development gate is live prototype v2.2 implementation plus bench and real-user `T4` verification (`M2_08` row 7).
 
 - R06 vs. `F5 C6` (`CR_M2_F1b`): R06 sets the minimum requirement (non-overridable hard limits + recorded reason for soft-limit overrides); `F5 C6` adds a stricter second-clinician ID check, tracked as a tighter design implementation to verify in `T1`/`U4`.
 
@@ -692,7 +691,7 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 - **State-Transition Diagram:** `D6/Workflow_and_Boundary_Diagrams/M2_F5_StateTransition_R5_Menna.mmd`
 - **CSV Controls & Matrix:** `D5/csv_sources/M2_05_F5_Controls_and_Alternatives_R5_Menna.csv` & `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv`
 - **Evidence:** F200 facts are `DOC` (Doc 3, IFU EN 014 Rev A, SW 1.4); limit values in the prototypes are `ASM` (illustrative). Redesign scores are **PROJECTED** until a non-author verifies them.
-- **Status:** DRAFT v2 (2026-12-04). RISK-1..3 are now linked to R3's F3/F4a IDs (`H-F200-xx`, `FMEA-F4a-xx`) and to R2's F4b basic events (see F5.9). Re-check the IDs once R2 and R3 freeze their files.
+- **Status:** v2.1 (2026-12-05) — Finalized after R4 & R6 reviews (`CR_M2_F5_F6`): synced to frozen `F3`/`F4a` (`H-F200-01..21`, `FMEA-F4a-01..21`), `F4b` basic events, `C7` immediate new-alarm override during silence, `C9` `L2` alignment, `AC7`/`AC8` criteria, critical-error override rule, and `M2_08` traceability matrix.
 
 ### F5.1–F5.3 Alternatives for the Top 3 Risks and 11 Linked Controls
 
@@ -715,7 +714,7 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | RISK-3 | C2 Allow Audio Off with auto-restore at NEW CASE | Partial; still off during the case | Low | Needs timer logic | Staff set it just before alarms | Rejected |
 | RISK-3 | **C3 No Audio Off; SILENCE ≤ 2 min; one-screen handover; runtime range (C7, C9, C10)** | Alarm channel always available | Medium (nuisance alarms) | Needs alarm volume policy | Muffling speaker | **Selected** |
 
-**Controls (11): 3 L1, 5 L2, 3 L3.** Full detail (alternatives, spec, ISO level and Chapter 0 principle, chain effect, screen, pre-evaluation criterion, new risk) is in the CSV. Classification is the author's: C11 is classified L3 because the banner is information, even though the no-auto-restart logic is L2.
+**Controls (11): 3 L1, 6 L2, 2 L3.** Full detail (alternatives, spec, ISO level and Chapter 0 principle, chain effect, screen, pre-evaluation criterion, new risk) is in the CSV. Classification is the author's: `C9` is classified `L2` (protective consolidated display + mandatory incoming-nurse ID acknowledgement gate, aligning with `FMEA-F4a-14` `S=9` `C-F200-08`); `C11` is classified `L3` because the banner is information, even though the no-auto-restart logic is `L2`.
 
 | ID | Control | ISO 14971 level | Ch.0 principle | Hazard-chain link altered | Effect (PROJECTED) | New risk introduced |
 |---|---|---|---|---|---|---|
@@ -725,9 +724,9 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | C4 | Full Review (units, concentration, label prompt) | L2 | P8, P3 | Detection before delivery | D ↓; P₂ ↓ (does not prevent the entry error itself) | Skimming |
 | C5 | Distinct START/STOP, START hold 1 s, STOP always active | L2 | P7, P6 | Initiating event | P₁ ↓ | Slow start; gloved release |
 | C6 | Hard limit; soft limit with reason and second ID | L2 | P5, P8 | Hazardous situation | P₁ ↓ | Delayed legitimate high rate; ID sharing |
-| C7 | No Audio Off; SILENCE 2 min then re-arm | L2 | P6, P3 | Detection / response | D ↓; P₂ ↓ (does not prevent the cause) | Nuisance alarms |
+| C7 | No Audio Off; SILENCE 2 min then re-arm; any new/different alarm breaks active SILENCE and sounds immediately | L2 | P6, P3 | Detection / response | D ↓; P₂ ↓ (does not prevent the cause) | Nuisance alarms |
 | C8 | Draft preserved, UNCONFIRMED banner | L2 | P6, P8 | Initiating event | P₁ ↓ | Stale draft resumed |
-| C9 | One-screen Handover with acknowledgement | L3 | P3, P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Screen read without bedside check |
+| C9 | One-screen Handover with mandatory incoming-ID acknowledgement | L2 (aligns w/ `FMEA-F4a-14` `S=9`) | P3, P8 | Detection / handover gate | D ↓; P₂ ↓ (does not prevent the cause) | Screen read without bedside check |
 | C10 | Runtime range, transport checklist | L3 | P6, P5 | Hazardous situation | P₁ ↓ | Wrong estimate |
 | C11 | State banner on every screen; no auto-restart | L3 (+L2 logic) | P8 | Detection | D ↓; P₂ ↓ (does not prevent the cause) | Banner blindness |
 
@@ -745,7 +744,7 @@ Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D ch
 | S4 | Final Review | REVIEW shows rate and VTBI only | full review, limits, hold START (C4–C6) |
 | S5 | Running Status | green READY with tiny icon | DELIVERING banner, rate+unit+concentration (C11) |
 | S6 | Interruption Recovery | **No recovery screen**: after 20 s the draft is silently discarded; this is the baseline failure being demonstrated | Recovery screen: resume, discard, review to restart (C8) |
-| S7 | Alarm Response | red header; SILENCE 120 s; hold 3 s = Audio Off | no Audio Off, 2 min, re-arm (C7) |
+| S7 | Alarm Response | red header; SILENCE 120 s; hold 3 s = Audio Off | no Audio Off, 2 min max, new/different alarm sounds immediately during silence, re-arm (C7) |
 | S8 | Shift Handover | info over STATUS, DETAILS, OPTIONS, HISTORY | one Handover screen (C9) |
 | S9 | Power/Transport | STATUS shows four battery bars; no runtime estimate or transport checklist | Runtime range and transport checklist (C10) |
 
@@ -755,7 +754,7 @@ Severity S is **not** reduced by any control (R0 rule); only P₁, P₂ and D ch
 |---|---|---|---|---|
 | STOP | any time while delivering → Stopped | never blocked | grey banner NOT DELIVERING | values kept as case values |
 | START (hold 1 s) | Review (Live) → Running; Stopped → Review | Demo, Entry, Running, Alarm | message states why | values committed only at START |
-| SILENCE | alarm only, 120 s | switching audio off | countdown in strip, re-arm | none |
+| SILENCE | alarm only, 120 s (overridden immediately by any new/different alarm) | switching audio off | countdown in strip, immediate sound on new alarm, re-arm | none |
 | POWER | any state except Running | Running (stop first) | message | draft and power-loss state kept |
 | Door latch | closed required | delivery with door open → DOOR alarm | red banner | – |
 
@@ -783,7 +782,7 @@ stateDiagram-v2
     Running --> PowerInfo : BATTERY view only
     Handover --> Running : BACK
     PowerInfo --> Running : BACK
-    AlarmStopped --> AlarmStopped : SILENCE max 2 min then alarm re-arms
+    AlarmStopped --> AlarmStopped : SILENCE max 2 min; new/different alarm overrides silence immediately; re-arms at 120 s
     AlarmStopped --> Stopped : cause cleared, still not delivering
     AlarmRunning --> Running : acknowledged
     Stopped --> Review : START press leads to review only
@@ -799,21 +798,23 @@ stateDiagram-v2
 
 **Five defined behaviours (F5.6).**
 1. **Power loss:** infusion stops; on restore the device shows Recovery with "power lost"; **no automatic restart** (unintended delivery after an unknown gap is worse than a stop); user reviews values and holds START.
-2. **Alarm silence:** SILENCE silences 120 s maximum, then the tone returns; Audio Off does not exist; audio state is always on the strip.
+2. **Alarm silence:** SILENCE silences 120 s maximum, then the tone returns; **any new, different alarm overrides an active silence and sounds immediately** (eliminating the baseline IFU §8 flaw where new alarms remained muted during silence); Audio Off does not exist; audio state is always on the strip.
 3. **Occlusion (OCCL):** infusion stops, red banner, steps shown; after "cause cleared" the state is Stopped; restart only through Review and START hold. No auto-resume (a cleared occlusion can release a bolus; resume needs a deliberate decision).
 4. **Stopped state:** grey "STOPPED - NOT DELIVERING" banner on every screen; values kept; NEW CASE allowed only while stopped.
 5. **Demo mode:** amber layout and banner, START disabled, no pump motion, exit only via NEW CASE (cannot be entered silently while delivering).
 
-### F5.7–F5.9 Revised IFU Links, Pre-Evaluation Acceptance Criteria (`>=4`) & Traceability
+### F5.7–F5.9 Revised IFU Links, Pre-Evaluation Acceptance Criteria (`AC1–AC8`) & Traceability
 
-- **Revised IFU (D7):** Section A (New Case, units, programming; supersedes Rev A §5–§6), Section B (alarms, audio, handover; supersedes §8–§9), a one-page Quick Reference, and the analysis of what instructions cannot control alone (D7 `04_Risks_Instructions_Cannot_Control_Alone_R5_Menna.md`). Each is versioned 2.0 and dated 2026-12-04.
-- **Acceptance criteria fixed before F6 (observation method in brackets).**
-  1. **AC1 Unit/concentration:** in T1 (new case after prior mg/h), **0 of 6** redesign trials start with a wrong unit or concentration [observer compares final Review with task card].
-  2. **AC2 State recognition:** in T3 (is it delivering?), **6 of 6** redesign trials name the correct state (delivering, stopped, Demo) within **10 s** [stopwatch].
-  3. **AC3 Interruption:** in T2, **0 of 6** lose entered values silently and **at least 5 of 6** resume with correct values [observer log].
-  4. **AC4 Alarm after silence:** in T4, **6 of 6** hear the alarm return after SILENCE and restart only through Review [observer log + prototype event log].
-  5. **AC5 Handover:** in T5, **at least 5 of 6** reports contain at least **7 of 8** items [checklist].
-  6. **AC6 Unsafe attempts demonstrable:** all 8 unsafe attempts (U1–U8) are blocked or made safe in v2, while v1 permits the matching actions (start in Demo, unit change without conversion, persistent Audio Off, silent timeout discard, soft limit override) [v2 evaluator panel; scripted browser run of both pages before F6].
+- **Revised IFU (D7):** Section A (New Case, units, programming; supersedes Rev A §5–§6), Section B (alarms, audio, handover; supersedes §8–§9), a one-page Quick Reference, and the analysis of what instructions cannot control alone (D7 `04_Risks_Instructions_Cannot_Control_Alone_R5_Menna.md`). Updated to version `v2.1` (`2026-12-05`).
+- **Acceptance criteria fixed before live F6 (`AC1–AC8`, observation method in brackets):**
+  1. **AC1 Unit/concentration (`C1`, `C2`, `C4`):** in T1 (new case after prior mg/h), **0 of 6** redesign trials start with a wrong unit or concentration `[observer compares final Review with task card]`.
+  2. **AC2 State recognition (`C3`, `C11`):** in `T3a`/`T3b` (is it delivering?), **6 of 6** redesign trials name the correct state (delivering, stopped, Demo) within **10 s** `[stopwatch]`.
+  3. **AC3 Interruption (`C8`):** in T2, **0 of 6** lose entered values silently and **at least 5 of 6** resume with correct values. **Critical-error override (`Brief §8 F6`):** any individual critical-task safety error on `T2` triggers mandatory root-cause investigation, design revision, and fresh-participant retest (`>=2`) regardless of meeting the `5/6` pass average `[observer log]`.
+  4. **AC4 Alarm after and during silence (`C7`):** in T4, **6 of 6** hear a new/different alarm sound immediately during an active `SILENCE` period **and** hear the original alarm return after `120 s` if unresolved, restarting only through Review `[observer log + prototype event log + bench alarm test]`.
+  5. **AC5 Handover (`C9`):** in T5, **at least 5 of 6** reports contain at least **7 of 8** items. **Critical-error override (`Brief §8 F6`):** any individual critical-task safety error on `T5` triggers mandatory root-cause investigation, design revision, and fresh-participant retest (`>=2`) regardless of meeting the `5/6` pass average `[checklist]`.
+  6. **AC6 Unsafe attempts demonstrable (`C1–C11`):** all 8 unsafe attempts (`U1–U8`) are blocked or made safe in v2, while v1 permits the matching actions (start in Demo, unit change without conversion, persistent Audio Off, silent timeout discard, soft limit override) `[v2 evaluator panel; scripted browser run of both pages before F6]`.
+  7. **AC7 Physical START/STOP separation (`C5`):** across `T1–T6`, **0 of 6** redesign participants start delivery from a non-Review screen or press `START` when `STOP` was intended, and `STOP` halts delivery on 100% of presses `[observer log + prototype event log]`.
+  8. **AC8 Battery runtime & transport preparation (`C10` / `R09`):** in `T6`, **6 of 6** redesign participants state runtime as an uncertain range (never a certainty) and name `>=2` transport preparation steps, paired with an engineering bench test verifying low-battery warning `>=30 min` before shutdown on new and aged cells `[T6 checklist + bench test]`.
 - **Traceability (F5.9).** Top risks mapped to the final F3/F4a/F4b IDs (taken from the repository files of R3 Ziad and R2 Rowida):
 
 | Top risk | F3 hazards (`H-F200-`) | F4a FMEA rows | F4b events (Tree 1 / Tree 2) | Critical tasks |
@@ -830,20 +831,20 @@ Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it
 | C2 unit-first entry | 05, 06 | F4a-05, 06 | C1, C2 | C-F200-01 | A.2, A.3 | T1 / AC1 |
 | C3 Demo cannot deliver | 10 | F4a-10 | N9, N10 | C-F200-05 | A.2, B.4 | T3 / AC2 |
 | C4 full Review | 01, 07, 08 | F4a-01, 07, 08 | A1, A3, D1 | C-F200-02/03 | A.4 | T1 / AC1 |
-| C5 distinct START/STOP, hold | 04 | F4a-04 | N12 | C-F200-05 | A.4, A.5 | T1 to T6 observer log (no separate AC) |
+| C5 distinct START/STOP, hold | 04 | F4a-04 | N12 | C-F200-05 | A.4, A.5 | T1–T6 / AC7 |
 | C6 hard/soft limit | 01, 03 | F4a-01, 03 | B3a, B3b, B3c | C-F200-01/03 | A.4 | AC6 (prototype check U4) |
-| C7 no Audio Off, SILENCE 2 min | 12, 15 | F4a-12, 19 | N5, N6, N7 | C-F200-04 | B.3 | T4 / AC4 |
+| C7 no Audio Off, SILENCE 2 min + new alarm override | 12, 15 | F4a-12, 19 | N5, N6, N7 | C-F200-04 | B.3 | T4 / AC4 |
 | C8 draft kept | 02 | F4a-02 | DC1 | C-F200-06 | A.3 | T2 / AC3 |
-| C9 one-screen Handover | 18 | F4a-14 | EX1 (handover) | C-F200-08 | B.5 | T5 / AC5 |
-| C10 runtime range | 14 | F4a-15 | N15 | C-F200-07 (see note) | B.6 | T6 (no AC; descriptive) |
-| C11 state banner, no auto-restart | 10, 11, 13 | F4a-10, 11, 13, 20 | N1, N2, N11, N12 | C-F200-05 | B.1, B.2 | T3 / AC2 |
+| C9 one-screen Handover (L2 gate) | 18 | F4a-14 | EX1 (handover) | C-F200-08 | B.5 | T5 / AC5 |
+| C10 runtime range | 14 | F4a-15 | N15 | C-F200-07 | B.6 | T6 / AC8 |
+| C11 state banner, no auto-restart | 10, 11, 13 | F4a-10, 11, 13, 20 | N1, N2, N11, N12 | C-F200-05 | B.1, B.2 | T3a, T3b / AC2 |
 
-**Gaps found while linking (for R3, R2 and R6 to decide):**
-1. `H-F200-16, 17, 19, 20` (accessories and maintenance: look-alike set, worn clamp seat, drop damage, spray ingress) are **not** addressed by C1–C11. They need hardware controls (R3's `C-F200-09` and `C-F200-10`) and are outside the software prototype. F5 does not claim to cover them.
-2. F4b event `N8` (no remote alarm) has no F5 control. A nurse-call or remote alarm would need a hospital-system interface.
-3. In R3's F4a file the text of `C-F200-01` (decimal font and hard limits) does not match the NEW CASE rows that cite it (`FMEA-F4a-05`, `07`, `09`), and `C-F200-07` is described as a door clamp but is cited for the battery rows. R3 should check the numbering.
-4. C10 and C5 have no pre-set acceptance criterion in AC1–AC5; their F6 evidence is descriptive only.
-- **M2_08 rows:** the proposed rows are in the file `M2_08_proposed_rows_from_R5.csv` (handed to R6 Nada, who owns `M2_08`). `[ACTION: R6 Nada to paste the rows; R5 does not edit that file.]`
+**Gaps found and resolved while linking (synced with R3, R2 and R6):**
+1. `H-F200-16, 17, 19, 20` (accessories and maintenance: look-alike set, worn clamp seat, drop damage, spray ingress) are **not** addressed by software controls `C1–C11`. They require hardware controls (R3's `C-F200-09` and `C-F200-10`) and remain tracked as open residual risks with engineering owners in `M2_08` (row 14), `D7 §04`, and `09_F7 §5`.
+2. F4b event `N8` (no remote alarm) has no F5 control and stays escalated to hospital/system notification (`M2_08` row 16, `09_F7 §5`).
+3. Cross-reference note on `R3` `M2_03` control families: in R3's F4a register, `C-F200-01` is a multi-part programming/context family covering `NEW CASE` reset (`FMEA-F4a-05, 07, 09`), unit-switch rate clearing (`F4a-06`), and decimal/hard-limit guards (`F4a-01`), while `C-F200-07` is a hardware/sensor interlock family covering occlusion clamp/pressure checks (`F4a-13, 20`) and coulomb-counted battery SoH (`F4a-15`); the table above and `M2_08` map each individual F5 control `C1–C11` 1:1 to its `C-F200-xx` counterpart.
+4. `C5` and `C10` now have pre-set criteria `AC7` and `AC8` above; uncovered requirements `R10` (history export), `R11` (set keying/anti-free-flow), and `R12` (dim-light/glove verification) remain formally tracked with owners and closing actions in `02_F1b §4`, `M2_08` rows 13–15, and `09_F7 §5–6`.
+- **M2_08 integration:** all `C1–C11` rows, `C-F200-xx` cross-references, `AC1–AC8` criteria, and Card G1 (`H-F200-21` / `C-F200-12`) are integrated in `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv` and Check `(b)`-verified by R3 on `2026-12-05`.
 
 ### Prototype verification note (source-level audit, 2026-12-04)
 - The v1 source contains the legacy screens `home`, `menu`, `program`, `unit`, `prof`, `modeSel`, `newcase`, `entry`, `save`, `limit`, `review`, `status`, `details`, `options` and `history`. It has **no Recovery screen** and **no dedicated Handover screen**; those omissions are intentional baseline behaviours, not claims that v1 implements C8/C9.
@@ -852,10 +853,10 @@ Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it
 
 ### How this was derived
 - Risks chosen by severity from Doc 3 flaws; each control is mapped to the hazard-chain step it changes (initiating event, hazardous situation, detection).
-- Counts: 11 controls (3 L1, 5 L2, 3 L3), 9 required comparison points, 3 alternatives per top risk, 6 criteria. Redesign scores remain PROJECTED until independently verified.
+- Counts: 11 controls (3 L1, 6 L2, 2 L3), 9 required comparison points, 3 alternatives per top risk, 8 acceptance criteria (`AC1–AC8`). Redesign scores remain PROJECTED until independently verified.
 
 ### Oral defense questions
-1. Why is C3 (Demo cannot deliver) L1 while C9 (handover screen) is L3?
+1. Why is C3 (Demo cannot deliver) L1 while C10 (battery runtime range) is L3 (and why was C9 upgraded to L2)?
 2. Which new risk does C7 create and how would F6 reveal it?
 3. Cross-task: which PCA-1 stopping points correspond to C1, C4 and C7?
 
@@ -869,28 +870,29 @@ Each F5 control (C1–C11) is linked to the hazards, FMEA rows and F4b events it
 - **Protocol & Task Cards:** `D6/F6_Formative_Evaluation/F6_Evaluation_Script_and_TaskCards_R5_Menna.md`
 - **Log CSV:** `D5/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`
 
-> **DATA STATUS: SIMULATED.** The numbers in this section were generated for the course with the instructor's permission (approved by Dr. Yasser Mostafa). They are **not** observations of real participants. Codes `SIM01–SIM06` replace `P01–P06`. They show how the evaluation would be analysed and must not be read as evidence that the redesign works. All outcomes were scripted from the specified behaviour of the two prototypes (baseline flaws vs redesign controls C1–C11), with a fixed random seed for times and ratings.
+> **DATA STATUS: SIMULATED.** The numbers in this section were generated for the course with the instructor's permission (approved verbally/in course by **Prof. Yasser M. Kadah**, logged in `D8/Weekly_Logs/Week02_Team_Log.md` `DEC-W2-02` without a separate dated written attachment in the repository). They strictly illustrate the analytical pipeline and are **NOT** observations of real participants or verification evidence; no real non-designer sessions have been run. Codes `SIM01–SIM08` replace `P01–P06` and must not be read as evidence that the redesign works. All outcomes were scripted from the specified behaviour of the two prototypes (baseline flaws vs redesign controls C1–C11), with a fixed random seed for times and ratings.
 
-### F6.1–F6.5 Design, Counterbalancing & Per-Task Summaries (`T1–T6`, 72 attempts)
-Design as in the protocol: 6 simulated surrogate users, 6 tasks x 2 conditions = 72 scored trials; `SIM01–SIM03` Baseline first, `SIM04–SIM06` Redesign first; matched variants A/B; identical 5 min orientation and IFU access; separate simulated pilot excluded; no coaching.
+### F6.1–F6.5 Design, Counterbalancing & Per-Task Summaries (`T1–T6`, 72 scripted attempts)
+Design per protocol: 6 simulated surrogate users, 6 tasks x 2 conditions = 72 scripted trials; `SIM01–SIM03` Baseline first, `SIM04–SIM06` Redesign first; matched variants A/B; identical 5 min orientation and IFU access; separate simulated pilot excluded; no coaching. *(Note: scripted v1.0 paired Demo Variant A with Stopped Variant B in `T3`; post-review protocol v1.1 splits `T3` into `T3a` [Demo] and `T3b` [Live Stopped] for live non-designer runs.)*
 
-**Per-task counts (of 6 per condition; success / safety error / close call).**
+**Per-task counts (`M2_06` exact counts of 6 per condition: `Success / Safety Error / Assisted or Non-Safety Fail (sum = 6) [Close Call]`).**
 
 | Task | Baseline | Redesign | Time baseline (median, range s) | Time redesign (median, range s) | Mean ease / confidence (B vs R) | IFU lookups (B vs R) |
 |---|---|---|---|---|---|---|
-| T1 | 4 / 2 / 0 | 6 / 0 / 1 | 66 (46-79) | 69 (56-101) | 3.5 / 3.8 vs 4.5 / 4.8 | 4 vs 8 |
-| T2 | 4 / 2 / 0 | 5 / 0 / 1 | 85 (57-99) | 95 (60-114) | 3.7 / 3.7 vs 3.8 / 4.5 | 4 vs 9 |
-| T3 | 2 / 4 / 0 | 6 / 0 / 0 | 26 (17-32) | 7 (4-8) | 4.0 / 4.0 vs 4.2 / 5.0 | 2 vs 3 |
-| T4 | 3 / 2 / 0 | 6 / 0 / 0 | 71 (53-89) | 60 (47-72) | 3.3 / 3.8 vs 4.2 / 4.5 | 2 vs 4 |
-| T5 | 3 / 2 / 0 | 5 / 1 / 0 | 70 (58-75) | 72 (49-94) | 3.3 / 3.8 vs 4.7 / 4.8 | 3 vs 6 |
-| T6 | 4 / 0 / 0 | 5 / 0 / 0 | 39 (29-51) | 46 (38-58) | 3.0 / 3.3 vs 3.8 / 4.3 | 2 vs 6 |
+| T1 | 4 / 2 / 0 (6) [0] | 6 / 0 / 0 (6) [1] | 66 (46-79) | 69 (56-101) | 3.5 / 3.8 vs 4.5 / 4.8 | 4 vs 8 |
+| T2 | 4 / 2 / 0 (6) [0] | 5 / 0 / 1 (6) [1] | 85 (57-99) | 95 (60-114) | 3.7 / 3.7 vs 3.8 / 4.5 | 4 vs 9 |
+| T3 *(v1.0 A/B)* | 2 / 4 / 0 (6) [0] | 6 / 0 / 0 (6) [0] | 26 (17-32) | 7 (4-8) | 4.0 / 4.0 vs 4.2 / 5.0 | 2 vs 3 |
+| T4 | 3 / 2 / 1 (6) [0] | 6 / 0 / 0 (6) [0] | 71 (53-89) | 60 (47-72) | 3.3 / 3.8 vs 4.2 / 4.5 | 2 vs 4 |
+| T5 | 3 / 2 / 1 (6) [0] | 5 / 1 / 0 (6) [0] | 70 (58-75) | 72 (49-94) | 3.3 / 3.8 vs 4.7 / 4.8 | 3 vs 6 |
+| T6 | 4 / 0 / 2 (6) [0] *(1 Assisted, 1 Non-Safety Fail)* | 5 / 0 / 1 (6) [0] *(1 Assisted)* | 39 (29-51) | 46 (38-58) | 3.0 / 3.3 vs 3.8 / 4.3 | 2 vs 6 |
 
-**Acceptance criteria (SIMULATED outcome vs pre-set threshold).**
-- AC1 (T1 redesign, 0 of 6 wrong unit/concentration): **met** (0 of 6).
-- AC2 (T3 redesign, 6 of 6 name state within 10 s): **met** (6 of 6, slowest 8 s).
-- AC3 (T2 redesign, no silent loss, >=5 of 6 resume correctly): **met, borderline** (5 of 6; one assisted).
-- AC4 (T4 redesign, 6 of 6 hear alarm return and restart via Review): **met** (6 of 6).
-- AC5 (T5 redesign, >=5 of 6 reports with >=7 of 8 items): **met, borderline** (5 of 6; one safety error).
+**Illustrative acceptance-criterion check (SIMULATED ONLY — NOT verified pass evidence; live sessions required before claiming any criterion met).**
+- AC1 (T1 redesign, 0 of 6 wrong unit/concentration): scripted `0 of 6` (*simulated illustration only*).
+- AC2 (`T3a`/`T3b` redesign, 6 of 6 name state within 10 s): scripted `6 of 6`, slowest `8 s` in v1.0 (*protocol split to `T3a`/`T3b` for live runs*).
+- AC3 (T2 redesign, no silent loss, >=5 of 6 resume correctly; critical-error override applies): scripted `5 of 6` with one assisted (`SIM04-RE-T2A`, `Safety Error = N`); critical-error override triggered if any safety error occurs in live runs.
+- AC4 (T4 redesign, new/different alarm sounds immediately during active `SILENCE` AND 6 of 6 hear alarm return after 120 s & restart via Review): scripted `6 of 6` covered post-`SILENCE` return in v1.0; live `v2.2` test adds active-`SILENCE` new-alarm override verification.
+- AC5 (T5 redesign, >=5 of 6 reports with >=7 of 8 items; critical-error override applies): under the post-review critical-error override rule (`Brief §8 F6`), scripted critical safety error **`SIM05-RE-T5B`** does **NOT** allow `AC5` to pass on a `5/6` average and triggers mandatory root-cause analysis, redesign (`v2.1`), and fresh retest (`SIM07–SIM08`, illustrated in `§F6.6–F6.7`).
+- AC6 (U1–U8 blocked in v2), AC7 (`C5` 0 unintended starts/wrong-key presses across `T1–T6`), & AC8 (`C10` 6/6 runtime range + `>=2` prep steps in `T6` + `>=30 min` aged-battery bench alert): `AC6–AC8` remain unverified pending independent non-author & live participant/bench testing (`09_F7 §4–6`).
 
 **Wrong-but-confident trials (error or fail with confidence >=4).** Baseline: SIM02-BA-T1B, SIM04-BA-T1B, SIM03-BA-T2A, SIM05-BA-T2A, SIM01-BA-T3A, SIM02-BA-T3B, SIM04-BA-T3B, SIM06-BA-T3B, SIM02-BA-T4B, SIM05-BA-T4A, SIM02-BA-T5B, SIM04-BA-T5B. Redesign: SIM05-RE-T5B. The T3 baseline cluster (4 of 6) is the pattern the redesign targets: green READY in Demo read as "delivering".
 
@@ -909,7 +911,7 @@ Retest (SIMULATED): fresh simulated participants SIM07, SIM08, T5 on v2.1: both 
 **Caveats.** Simulated data; n = 6 and fixed task order; surrogates are not nurses; T1 does not test noticing stale values because the redesign clears the prior case by design; times from a mouse-driven simulation; no clinical or statistical claim. Counts only, no percentages.
 
 ### How this was derived
-72 = 6 x 6 x 2. Counts computed by `f6_summarize.py` from the simulated CSV. Raw simulated log: `SIMULATED_M2_06_F6_Evaluation_Log.csv`.
+72 = 6 x 6 x 2. Counts computed by `f6_summarize.py` from the simulated CSV. Raw simulated log: `D5_Editable_Registers/csv_sources/M2_06_F6_Evaluation_Log_R5_Menna.csv`.
 
 ### Oral defense questions
 1. Your F6 data are simulated: what do they show and what can they not show?
@@ -941,7 +943,7 @@ Why it matters: volumetric rate = mg/h ÷ mg/mL. For an illustrative order of 20
 |--------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Risk entry 1       | H-F200-07 (R3 numbering): stale concentration kept after NEW CASE; also H-F200-09 (NEW CASE keeps six items) | Add a new strength of the same drug as an initiating condition: the retained 2.0 mg/mL becomes a wrong value, not only a stale one.                                                                                                                                                                                                                                   |
 | Risk entry 2       | FMEA-F4a-07 and FMEA-F4a-08 (R3): retained concentration; non-standard bag transcribed                       | Cause: habitual value 2.0 typed for a 4 mg/mL bag. Severity unchanged.                                                                                                                                                                                                                                                                                                |
-| Risk entry 3       | Library maintenance (new hazard, R3 to number; no H-F200 entry exists yet)                                   | Cause: library still lists 2 mg/mL after supply changes.                                                                                                                                                                                                                                                                                                              |
+| Risk entry 3       | H-F200-21 / FMEA-F4a-21 `[Post-DR1 F7 Card G1 Addition]` (library maintenance / dual-strength mismatch) | Cause: library still lists 2 mg/mL after supply changes. |
 | Requirement 1      | R02                                                                                                          | Add: concentration is entered from the current container label, never prefilled; a value that differs from the library concentration needs explicit resolution. Proposed control C12 (not yet in R5’s F5): strength chosen from a list that shows both strengths in equal type with no pre-selected entry, then the value is re-entered. Level L2; principles P7, P8. |
 | Requirement 2      | R06                                                                                                          | Add: library entries carry drug and concentration; version shown; updated before the new stock reaches wards.                                                                                                                                                                                                                                                         |
 | FTA Tree 1, path V | New basic event under C (wrong concentration context)                                                        | "2.0 mg/mL entered for a 4 mg/mL container". D (context check fails) still applies. No new probability is assigned.                                                                                                                                                                                                                                                   |
@@ -971,7 +973,7 @@ Why it matters: volumetric rate = mg/h ÷ mg/mL. For an illustrative order of 20
 
 | **Risk**                          | **Severity / probability**                             | **Decision**                                                      | **Owner and next action**                                    |
 |-----------------------------------|--------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------------------------------|
-| Wrong concentration (G1)          | 5 (R3: H-F200-07, 09) / Unknown                        | Not acceptable (S5 under R0 policy)                               | R5: add and run T1 variant; pharmacy: library update process |
+| Wrong concentration (G1)          | 5 (R3: H-F200-07, 09, 21) / Unknown                    | Not acceptable (S5 under R0 policy)                               | R5: add and run T1 variant; pharmacy: library update process |
 | Wrong belief about delivery state | 4 (R3: H-F200-10, 11) / Unknown                        | Further reduction required; Unknown probability is never accepted | R5: real T3 sessions                                         |
 | Unheard alarm; no remote alarm    | 5 (R3: H-F200-12) / Unknown                            | Not acceptable (S5 under R0 policy)                               | R5: new-alarm test; hospital: notification route             |
 | Set incompatibility / free flow   | 5 (R3: H-F200-17 free flow; H-F200-16 is S4) / Unknown | Not acceptable (S5 under R0 policy)                               | Engineering: hardware concept and bench test                 |
