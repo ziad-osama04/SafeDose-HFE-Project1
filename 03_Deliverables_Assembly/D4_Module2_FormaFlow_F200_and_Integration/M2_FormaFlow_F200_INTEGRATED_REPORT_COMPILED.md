@@ -48,18 +48,142 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D4_Module2_FormaFlow_F200_and_Integration/sections/02_F1b_Eight_Principle_Audit_and_Requirements_R6_Nada.md -->
-## Task F1 (Part 2): Eight-Principle Audit & Prioritized Requirements (Lead: R6 Nada | Partners: R4, R2)
+# Basis and limits of evidence
 
-- **Editable CSV Source:** `D5_Editable_Registers/csv_sources/M2_01_F1_Principle_Audit_and_Reqs_R6_Nada.csv`
+- Baseline facts come from IFU F200 EN 014 Rev A. The device is fictional.
 
-### F1.4 Baseline Eight-Principle Audit (`SW 1.4`)
-- [TODO: Summarize 8 rows (one per principle) citing exact Document 3 IFU feature/section, consequence, and measurable requirement (`R01+`).]
+- User input comes from R4's role-play (4 roles). It is simulated input, not representative clinical evidence. Cleaning-staff questions were not answered. Roles have not yet been revisited after redesign.
 
-### F1.5 Prioritized Requirements (`R01+` Minimum 5) & Two Trade-Offs
-- **Requirement ID Rule:** Always keep leading zero (`R01, R02...`) to keep distinct from Role IDs (`R1–R6`).
-- **Trade-Off 1 (e.g., Programming Speed vs. Critical-Action Confirmation):** [TODO]
-- **Trade-Off 2 (e.g., Ward Customization vs. Cross-Unit Interface Consistency):** [TODO]
-- **Preferences vs. Limitations vs. Safety Needs:** [TODO]
+- E IDs refer to the team evidence register (R1). They show that a mechanism has been reported in real infusion pumps. They do not show how often it happens or that it happens on the F200.
+
+- Pass levels in the requirements are design targets proposed by the team, not published standards.
+
+# 1. Eight-principle audit
+
+## P1 Seek user input
+
+*Question: Whose tasks are missing from the design assumptions?*
+
+| **Baseline feature / workflow**                                                                                                                                  | **IFU** | **Evidence**                                                                                          | **Consequence**                                                                                                                                        | **Requirement(s)**                                                                   |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| HISTORY keeps 20 events labelled START, STOP, SET, ALARM, ACK. SET shows no old or new value, field or operator; no export. Cleaning role has no recorded input. | §9, §10 | Clinical engineer (simulated): History is not enough without old value, new value, time and operator. | After an incident, the engineer cannot reconstruct what was changed. The cause stays unknown and the same error can recur. Cleaning needs are unknown. | R10. Also: collect cleaning-staff input before the next design review (open action). |
+
+## P2 Establish design priorities
+
+*Question: What happens when speed, safety and convenience conflict?*
+
+| **Baseline feature / workflow**                                                                                                                                                 | **IFU** | **Evidence**                                                     | **Consequence**                                                                                                                                                                           | **Requirement(s)** |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Holding SILENCE for 3 s selects Audio off for later patient-condition alarms; it survives NEW CASE and power cycling. Library "Check value" is passed with CONTINUE, no reason. | §8, §6  | E06; E04; classroom noise condition (alarm heard only close by). | Convenience wins over safety: a later occlusion or air alarm can be silent, and an out-of-limit value can be started with one touch. Therapy interruption or wrong dose can go unnoticed. | R04, R06           |
+
+## P3 Accommodate capabilities and limitations
+
+*Question: Does the design assume perfect memory, vision or mastery?*
+
+| **Baseline feature / workflow**                                                                                                                         | **IFU** | **Evidence**                                                                                                                            | **Consequence**                                                                                                                                     | **Requirement(s)** |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Rate is shown and edited without its unit. The start review shows Rate and VTBI but no unit or concentration. State and audio are shown by small icons. | §3, §6  | New nurse (simulated) looks for the unit beside the rate; pharmacist: mg/h and mL/h can be confused; E02, E03; reduced-light condition. | The user must remember the unit and concentration. A mg/h value can be run as mL/h or with the wrong concentration, giving over- or under-infusion. | R02, R12           |
+
+## P4 Accommodate needs and preferences
+
+*Question: Can different users work consistently without losing control?*
+
+| **Baseline feature / workflow**                                                                                                     | **IFU** | **Evidence**                                                                                                | **Consequence**                                                                                                                                            | **Requirement(s)** |
+|-------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Compact text is the factory display; density and brightness are user-changeable with a generic OK. Entry uses a 4-inch touchscreen. | §7, §11 | Classroom conditions: entry with gloves was difficult; unit, mode and audio could not be read in dim light. | Gloved or night-shift users may mis-enter a digit or misread a setting. Different display settings can make the same pump look different to the next user. | R12                |
+
+## P5 Set realistic expectations
+
+*Question: Which safeguards depend on vigilance, training or IFU recall?*
+
+| **Baseline feature / workflow**                                                                                             | **IFU** | **Evidence**                                                              | **Consequence**                                                                                                                                                 | **Requirement(s)** |
+|-----------------------------------------------------------------------------------------------------------------------------|---------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| NEW CASE clears volume only. Rate, unit, concentration, profile, mode and audio stay. The IFU asks the user to review them. | §5      | Brief case: user expects a new case to clear previous settings; E02, E03. | Safety depends on checking six retained items under interruption. One missed item can apply the previous case's unit, concentration or Demo mode to a new case. | R01                |
+
+## P6 Design for real-world demands
+
+*Question: What happens during interruption, handover and transport?*
+
+| **Baseline feature / workflow**                                                                                                                                                           | **IFU** | **Evidence**                                                                                                                             | **Consequence**                                                                                                                                                 | **Requirement(s)** |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| After 20 s without touch, the pump returns Home and discards the draft without a message. Handover items are split over Home, PROGRAM and STATUS. Battery shows four bars and no runtime. | §7, §9  | Experienced nurse (simulated): interrupted by colleagues, patients, alarms; interruption and shift-transition conditions; E07, E08, E12. | The user may believe a new rate was saved while the old one remains. Receiving staff may miss mode or audio state. The pump may stop during a delayed transfer. | R05, R08, R09      |
+
+## P7 Develop compatible designs
+
+*Question: Which familiar controls or terms could cause negative transfer?*
+
+| **Baseline feature / workflow**                                                                                                                                                | **IFU**    | **Evidence**                                                                                         | **Consequence**                                                                                                                                         | **Requirement(s)** |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Green READY header in both stopped and running states. Demo uses the same screen and colours. START and STOP are adjacent, equal grey keys. Other sets look similar to SET 01. | §3, §7, §2 | New nurse reads READY as ready to start; E05, E14; E10, E11; brief case: similar set on the trolley. | Habits from other devices (green means running) lead to a wrong belief about delivery. The wrong key can be pressed. A non-specified set can be loaded. | R03, R07, R11      |
+
+## P8 Optimize interactions
+
+*Question: Are state changes, critical controls and recovery paths clear?*
+
+| **Baseline feature / workflow**                                                                                                                                                         | **IFU** | **Evidence**                              | **Consequence**                                                                                                                  | **Requirement(s)** |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|--------------------|
+| Running is a small triangle and stopped is two bars in a status strip. The same generic OK? confirms saving, brightness and clearing volume. After an alarm, ACK alone does not resume. | §3, §8  | E05, E14; F4b Tree 2 events N2, N11, N17. | Stopped delivery can be missed. Habitual OK presses weaken confirmation. A user who only acknowledges may think therapy resumed. | R03, R02           |
+
+# 2. Prioritized requirements
+
+Ranking rule, applied in this order: (1) worst credible harm; (2) the baseline safeguard depends only on memory or vigilance; (3) number of workflow steps and hazards affected; (4) a design-level solution is possible. Probability is not used because it is unknown. This is an engineering judgement for the team to confirm.
+
+| **Rank** | **R ID** | **Requirement**                                                                                                                                                                                   | **Principle** | **Type**                                           | **Measure and pass level**                                                                                     | **Test**                        | **Why this rank**                                                             |
+|----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------|---------------------------------|-------------------------------------------------------------------------------|
+| 1        | R01      | At NEW CASE the pump shall make no previous rate, unit, concentration, mode or profile active, and shall block START until each needed item is entered.                                           | P5, P3        | Safety need                                        | Inspection of all fields: none retained. Formative test: 0 of 6 starts with a previous value.                  | T1                              | Carries a whole wrong prescription context; relies only on the user checking. |
+| 2        | R02      | The pump shall show every rate with its unit, clear the rate when the unit changes, and show rate + unit, concentration, calculated mL/h, VTBI, mode and audio on one review screen before START. | P3, P8        | Safety need (human memory limit)                   | Inspection: all items on one screen. T1: 0 of 6 starts with wrong unit or concentration.                       | T1                              | A unit or concentration error multiplies the dose.                            |
+| 3        | R03      | Every screen shall state DELIVERING, NOT DELIVERING or DEMO in words as well as colour. Demo shall be unable to be taken for delivery.                                                            | P7, P8        | Safety need                                        | 6 of 6 name the state correctly within 10 s.                                                                   | T3                              | Therapy may be absent while everyone believes it is running.                  |
+| 4        | R04      | No user action shall suppress alarm sound for more than 120 s. A new alarm shall sound even during a silence period.                                                                              | P2, P5        | Safety need (conflicts with quiet-ward preference) | Bench test of each alarm during and after silence: sound returns in all cases.                                 | T4                              | An interrupted infusion can go unheard.                                       |
+| 5        | R05      | Unconfirmed entry shall not be discarded silently. The pump shall warn before timeout, keep the draft, mark it as not active and require confirmation.                                            | P6, P3        | Safety need (interruption)                         | T2: 0 silent losses; at least 5 of 6 resume with correct values.                                               | T2                              | Interruptions are normal; the old value stays active unnoticed.               |
+| 6        | R06      | Library drugs shall have non-overridable hard limits. Passing a soft limit shall need a recorded reason.                                                                                          | P2, P5        | Safety need                                        | Boundary test just inside and outside each limit: 100% behave as specified.                                    | T1 variant / prototype check U4 | Catches large entry errors, but only inside a correctly chosen library entry. |
+| 7        | R07      | START and STOP shall differ in shape, size and position. START shall need a deliberate action from review; STOP shall work with one press at any time.                                            | P7            | Safety need                                        | 0 unintended starts or wrong-key presses in observed tasks; STOP works in all states.                          | T1 to T6 log                    | Slip can start or fail to stop delivery.                                      |
+| 8        | R08      | One handover view shall show state, mode, rate + unit, concentration, VTBI and infused, audio, power and unresolved alarms.                                                                       | P6, P8        | Safety need + user preference for one view         | At least 5 of 6 reports contain at least 7 of 8 items.                                                         | T5                              | Missed information carries errors into the next shift.                        |
+| 9        | R09      | On battery the pump shall show estimated remaining time and its uncertainty, and warn early enough to act before delivery stops.                                                                  | P6, P5        | Safety need                                        | Bench test with new and aged battery: warning at least 30 min before stop. T6: runtime range stated correctly. | T6                              | Affects transport; BAT LOW gives only partial protection now.                 |
+| 10       | R11      | The system shall prevent or clearly flag use of a set other than F200 SET 01, and prevent free flow when the door is opened.                                                                      | P7            | Safety need                                        | Look-alike set is rejected or flagged in every bench trial; no flow with door open.                            | New bench test                  | Severe harm possible; needs hardware work outside the software prototype.     |
+| 11       | R12      | State, unit, concentration and audio status shall be readable at 1 m in reduced light, and entry shall be usable with clinical gloves.                                                            | P3, P4        | Human limitation                                   | 6 of 6 read all four correctly within 5 s in dim light; no gloved entry error left uncorrected.                | Add to T1 and T3                | Raises error chance across many tasks.                                        |
+| 12       | R10      | History shall record time, changed field, old and new value, and case, and be exportable by engineering.                                                                                          | P1            | Stakeholder need (investigation)                   | Inspection: 100% of scripted changes recorded correctly.                                                       | New bench test                  | Does not stop an event directly; supports learning after it.                  |
+
+## Preferences, limitations and safety needs
+
+- User preference: what users like, for example keeping the last settings or a longer silence. Preferences are considered but do not override a safety need.
+
+- Human limitation: what users cannot reliably do, for example remember a hidden unit through an interruption or read a small icon in dim light.
+
+- Safety need: what the system must do to control a hazard, whatever users prefer.
+
+# 3. Two trade-offs
+
+## Trade-off 1: speed versus confirmation of critical values (R01, R02, R07)
+
+| **Item**                | **Content**                                                                                                             |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| Conflict                | Clearing the case, full review and a held START add steps. Urgent restarts become slower.                               |
+| Options                 | \(a\) Keep settings and highlight them. (b) Clear all and use a full review. (c) Confirm every single field.            |
+| Decision                | (b). Option (a) still relies on attention. Option (c) adds repeated prompts that users learn to accept without reading. |
+| What is lost / new risk | Re-entry can introduce a typing or transcription error; more time per case.                                             |
+| Check                   | T1 errors and completion time, baseline against redesign. STOP stays a single press.                                    |
+
+## Trade-off 2: alarm audibility versus noise and alarm fatigue (R04)
+
+| **Item**                | **Content**                                                                                       |
+|-------------------------|---------------------------------------------------------------------------------------------------|
+| Conflict                | Staff want quiet; patients need interruptions to be noticed.                                      |
+| Options                 | \(a\) Keep Audio off with a warning. (b) Longer silence. (c) 120 s limit, new alarms still sound. |
+| Decision                | (c). A warning still allows a silent pump for hours.                                              |
+| What is lost / new risk | More repeated sound; staff may cover the speaker or ignore alarms.                                |
+| Check                   | T4; ask participants about workarounds; review complaints about nuisance alarms.                  |
+
+# 4. Open points
+
+- R04: the current prototype description (F5, C7) does not say that a new alarm sounds during silence. R5 to check.
+
+- R10, R11, R12: no F5 control covers them yet. They remain open.
+
+- No remote alarm exists (IFU §2). It is outside the pump redesign and stays an unresolved residual risk.
+
+- User roles must be revisited after redesign (brief F1 part 3).
+
+- R1's F2 draft uses R01 to R07 with some different meanings. Align F2 to this list: F2 R01/R02 = R01/R02; F2 R03 = R06; F2 R04 = R04; F2 R05 = R03; F2 R06 = R09; F2 R07 = R11 (its drop-impact part is not covered here).
 
 
 ---
@@ -624,18 +748,105 @@ Retest (SIMULATED): fresh simulated participants SIM07, SIM08, T5 on v2.1: both 
 
 
 <!-- Source: 03_Deliverables_Assembly/D4_Module2_FormaFlow_F200_and_Integration/sections/09_F7_Lifecycle_Change_and_Final_Recommendation_All_Coord_R6_Nada.md -->
-## Task F7: Lifecycle Change Card & Final Recommendation (Whole Team | Coord: R6 Nada Mostafa)
+Card G1: Drug A now arrives at 4 mg/mL instead of 2 mg/mL. Orders stay in mg/h and the bag label looks similar. The brief asks for the card to be used after design review 1.
 
-- **Editable CSV Source:** `D5_Editable_Registers/csv_sources/M2_07_F7_Change_Card_Updates_R6_Nada.csv`
+Why it matters: volumetric rate = mg/h ÷ mg/mL. For an illustrative order of 20 mg/h, a 4 mg/mL bag needs 5.0 mL/h. If 2 mg/mL is entered, the pump runs 10.0 mL/h, which delivers 40 mg/h: twice the order.
 
-### F7.1–F7.3 Selected Change Card (`G1–G5` Post-DR1), Updates & New Risks
-- **Selected Card:** `[TODO: G1 | G2 | G3 | G4 | G5]`
-- [TODO: Detail >=3 updated risk entries, >=2 updated reqs/controls, 1 FTA branch update, 2 eval task updates, and newly introduced risks.]
+# 1. What the card challenges
 
-### F7.4–F7.7 Evidence Maturity Separation, Residual Risk, Final Recommendation & Monitoring Plan
-- **Evidence Split (`F7.4`):** Clearly separate (1) Demonstrated Implementation, (2) Observed Usability, (3) Modelled Reductions, (4) Unverified Projections.
-- **Residual Risk & Final Decision (`F7.5–F7.6`):** [TODO: Proceed / Proceed with Conditions / Return for Redesign + missing clinical/verification evidence + owners for unresolved serious risks.]
-- **Lifecycle Monitoring Plan (`F7.7`):** [TODO: Data collected, complaint owner, cadence, reopening triggers, SW/IFU version control, escalation.]
+| **Item**                | **Challenge**                                                                                      |
+|-------------------------|----------------------------------------------------------------------------------------------------|
+| Intended-use assumption | One familiar concentration per drug.                                                               |
+| R01 / C1                | Clearing old values does not stop a user typing 2.0 from habit.                                    |
+| R02 / C4                | Review shows the concentration, but protects only if it is compared with the bag.                  |
+| R06 / C6                | A twofold error may stay inside the limits.                                                        |
+| Hazard chain            | Habit or look-alike label → wrong concentration entered → excess delivery → possible serious harm. |
+
+# 2. Proposed updates
+
+| **Type**           | **Item**                                                                                                     | **Update**                                                                                                                                                                                                                                                                                                                                                            |
+|--------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Risk entry 1       | H-F200-07 (R3 numbering): stale concentration kept after NEW CASE; also H-F200-09 (NEW CASE keeps six items) | Add a new strength of the same drug as an initiating condition: the retained 2.0 mg/mL becomes a wrong value, not only a stale one.                                                                                                                                                                                                                                   |
+| Risk entry 2       | FMEA-F4a-07 and FMEA-F4a-08 (R3): retained concentration; non-standard bag transcribed                       | Cause: habitual value 2.0 typed for a 4 mg/mL bag. Severity unchanged.                                                                                                                                                                                                                                                                                                |
+| Risk entry 3       | Library maintenance (new hazard, R3 to number; no H-F200 entry exists yet)                                   | Cause: library still lists 2 mg/mL after supply changes.                                                                                                                                                                                                                                                                                                              |
+| Requirement 1      | R02                                                                                                          | Add: concentration is entered from the current container label, never prefilled; a value that differs from the library concentration needs explicit resolution. Proposed control C12 (not yet in R5’s F5): strength chosen from a list that shows both strengths in equal type with no pre-selected entry, then the value is re-entered. Level L2; principles P7, P8. |
+| Requirement 2      | R06                                                                                                          | Add: library entries carry drug and concentration; version shown; updated before the new stock reaches wards.                                                                                                                                                                                                                                                         |
+| FTA Tree 1, path V | New basic event under C (wrong concentration context)                                                        | "2.0 mg/mL entered for a 4 mg/mL container". D (context check fails) still applies. No new probability is assigned.                                                                                                                                                                                                                                                   |
+| Evaluation task 1  | T1 variant                                                                                                   | Order in mg/h with a 4 mg/mL label after a 2 mg/mL case. Pass: 0 starts with wrong concentration.                                                                                                                                                                                                                                                                     |
+| Evaluation task 2  | T5 variant                                                                                                   | Handover must report the concentration and match it to the label.                                                                                                                                                                                                                                                                                                     |
+
+# 3. New risks from the update
+
+| **Risk**          | **Comment**                                                                           |
+|-------------------|---------------------------------------------------------------------------------------|
+| Workaround        | Staff may choose Basic to avoid a library mismatch.                                   |
+| Excessive lockout | A correct new bag is blocked if the library is not updated.                           |
+| Nuisance prompts  | Mismatch prompts may be accepted by habit.                                            |
+| Delay             | Pharmacy and library update takes time.                                               |
+| Over-reliance     | Users may trust the library and skip reading the label; the pump cannot read the bag. |
+
+# 4. Evidence status
+
+| **Claim**                   | **Status**                                                                                                                                                                                                                            |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Controls implemented        | R5 reports prototype v2.1 passed 26 of 26 browser checks; this is the author’s own check and is not independent verification (R0 check (a) needs a non-author, proposed R4). Concentration-library check and C12 are not implemented. |
+| Observed usability findings | None from real participants.                                                                                                                                                                                                          |
+| Modelled reduction          | F4b teaching dataset projections only; invented teaching values, and they do not model G1.                                                                                                                                            |
+| Unverified projections      | All effects of the G1 updates.                                                                                                                                                                                                        |
+
+# 5. Residual risk against R0
+
+| **Risk**                          | **Severity / probability**                             | **Decision**                                                      | **Owner and next action**                                    |
+|-----------------------------------|--------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------------------------------|
+| Wrong concentration (G1)          | 5 (R3: H-F200-07, 09) / Unknown                        | Not acceptable (S5 under R0 policy)                               | R5: add and run T1 variant; pharmacy: library update process |
+| Wrong belief about delivery state | 4 (R3: H-F200-10, 11) / Unknown                        | Further reduction required; Unknown probability is never accepted | R5: real T3 sessions                                         |
+| Unheard alarm; no remote alarm    | 5 (R3: H-F200-12) / Unknown                            | Not acceptable (S5 under R0 policy)                               | R5: new-alarm test; hospital: notification route             |
+| Set incompatibility / free flow   | 5 (R3: H-F200-17 free flow; H-F200-16 is S4) / Unknown | Not acceptable (S5 under R0 policy)                               | Engineering: hardware concept and bench test                 |
+| Battery depletion in transport    | 4 (R3: H-F200-14) / Unknown                            | Further reduction required                                        | Engineering: aged-battery test                               |
+
+# 6. Recommendation
+
+Proceed with conditions, to further formative evaluation and engineering development only. Not for clinical use or purchase.
+
+Reason: the redesign addresses the main baseline mechanisms by design, but its effect has not been shown with real users or bench tests.
+
+Consistency with Module 1: K7 recommends return for redesign because the K3 is three months from release and carries S5 chains with no verified control. F7 recommends proceeding with conditions because the F200 case is a hospital decision about further development of a redesign, not a release. The two recommendations use the same rule: no S5 risk is accepted, and every control stays a projection until a non-author verifies it. Both stop at the first unmet condition.
+
+Conditions:
+
+- Real formative sessions with at least six participants, then correction and retest of critical errors.
+
+- New-alarm-during-silence and G1 concentration behaviour specified and tested.
+
+- Decision on set compatibility, history and remote alarm.
+
+- Representative nurses, engineering verification (flow, alarms, battery) and clinical evidence are still missing.
+
+- If a condition cannot be met, return to redesign.
+
+# 7. Lifecycle monitoring plan (proposed)
+
+| **Item**           | **Plan**                                                                                                                            |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Data collected     | Complaints, near misses, alarm-silence and override logs, library mismatches, battery failures, maintenance findings.               |
+| Complaint review   | Clinical engineering with nursing, pharmacy and the medication safety committee; one named owner per complaint.                     |
+| Frequency          | Monthly during pilot, then quarterly; serious events immediately.                                                                   |
+| Triggers to reopen | Any serious harm or near miss; new drug strength; software, set or battery change; repeated overrides or silences; relevant recall. |
+| Version control    | Each software and IFU version numbered and dated together; risk file updated before release.                                        |
+| Escalation         | Isolate the pump, preserve records, inform engineering and safety committee, report to the regulator as local rules require.        |
+
+# Annex A. Sensitivity of F4b path V to card G1 (illustrative, assumption only)
+
+F4b uses invented teaching values per programming opportunity: path U = A AND B\|A, path V = C AND D\|C, T = 1 − (1 − U)(1 − V). Card G1 does not change the model; it raises the chance that a wrong concentration context exists (more bags and look-alike labels). The stress row doubles C and D\|C as an assumption (ASM) to show leverage. It is not a measured effect and must not be reported as a result. Proposed control C12 is shown with assumed values.
+
+| Case                            | A / B\|A / C / D\|C         | P(U)    | P(V)    | P(T) exact | Harm (×0.10) | Per 10,000 |
+|---------------------------------|-----------------------------|---------|---------|------------|--------------|------------|
+| Baseline (F4b)                  | 0.020 / 0.25 / 0.010 / 0.40 | 0.00500 | 0.00400 | 0.008980   | 0.000898     | 8.98       |
+| F5 projected (F4b)              | 0.008 / 0.10 / 0.003 / 0.15 | 0.00080 | 0.00045 | 0.001250   | 0.000125     | 1.25       |
+| G1 stress, no new control (ASM) | 0.008 / 0.10 / 0.006 / 0.30 | 0.00080 | 0.00180 | 0.002599   | 0.000260     | 2.60       |
+| G1 with C12 (ASM)               | 0.008 / 0.10 / 0.002 / 0.10 | 0.00080 | 0.00020 | 0.001000   | 0.000100     | 1.00       |
+
+Reading: in the stress case path V (0.0018) exceeds path U (0.0008), so the largest lever moves from numeric entry to context (C and D\|C). Rare-event sum for the C12 case is 0.00100 against exact 0.001000. Because severity stays 5 for H-F200-07 and -09, none of these figures changes the R0 region (Unacceptable).
 
 
 ---
