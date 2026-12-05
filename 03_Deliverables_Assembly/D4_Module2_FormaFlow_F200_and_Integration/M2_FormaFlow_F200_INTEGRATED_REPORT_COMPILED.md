@@ -340,15 +340,17 @@ Ranking rule, applied in this order: (1) worst credible harm; (2) the baseline s
 
 # 4. Open points
 
-- R04: the current prototype description (F5, C7) does not say that a new alarm sounds during silence. R5 to check.
+- R04 (`H-F200-12` / `FMEA-F4a-12`): requires both a 120 s cap AND that a new alarm sounds even during silence; currently `F5 C7` / `F6 AC4` cover only the 120 s timeout and re-arm. *Owner & Closing Action (`Check b` / `CR_M2_F1b`):* R5 to add the new-alarm-during-silence clause to `F5 C7`, `S7`, `D7 §02`, and `F6 T4` (`AC4`) before real evaluation.
 
-- R10, R11, R12: no F5 control covers them yet. They remain open.
+- R06 vs. `F5 C6` (`CR_M2_F1b`): R06 sets the minimum requirement (non-overridable hard limits + recorded reason for soft-limit overrides); `F5 C6` adds a stricter second-clinician ID check, tracked as a tighter design implementation to verify in `T1`/`U4`.
 
-- No remote alarm exists (IFU §2). It is outside the pump redesign and stays an unresolved residual risk.
+- R10, R11, R12 (`Check b` / `CR_M2_F1b` owners & closing actions): **R10** (`H-F200-18` / `FMEA-F4a-14`, owner: `R6` + clinical engineering) added to post-redesign revisit plan & bench export check; **R11** (`H-F200-16, 17` / `FMEA-F4a-16, 17` at `S>=9`, owner: `R5`/`R6` + hardware engineering) tracked via `D7 §04` ("risks instructions cannot control alone") and `F7` open hardware/anti-free-flow residual risk; **R12** (owner: `R5`) dim-light & clinical-glove acceptance criteria added to `T1`/`T3`.
 
-- User roles must be revisited after redesign (brief F1 part 3).
+- No remote alarm exists (IFU §2; `H-F200-12`/`15`). It sits outside the F200 SW 1.4 redesign boundary and stays an unresolved hospital/system residual risk (`M2_08` row 16).
 
-- R1's F2 draft uses R01 to R07 with some different meanings. Align F2 to this list: F2 R01/R02 = R01/R02; F2 R03 = R06; F2 R04 = R04; F2 R05 = R03; F2 R06 = R09; F2 R07 = R11 (its drop-impact part is not covered here).
+- User roles must be revisited after redesign (brief F1 part 3), including cleaning-staff input and `R10` (`H-F200-18`) clinical-engineering history export review.
+
+- R1's F2 draft initially used R01 to R07 with differing meanings (`F2 R01/R02 = R01/R02`; `F2 R03 = R06`; `F2 R04 = R04`; `F2 R05 = R03`; `F2 R06 = R09`; `F2 R07 = R11`, plus `C-F200-10` drop impact outside R01–R12 SW scope); R1 synchronized `03_F2 §F2.6` and `Shared_04` to canonical `R01–R12` and `H-F200-01..20` in commit `5a43da0`.
 
 
 ---

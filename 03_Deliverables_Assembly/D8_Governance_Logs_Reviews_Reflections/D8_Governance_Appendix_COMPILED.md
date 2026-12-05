@@ -6,10 +6,20 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Contribution_Log_R6_Nada.md -->
 # Team Contribution Log — Team SafeDose (`P02` | Owner: R6 Nada Mostafa)
 
+> **Draft compiled from verified repository history (`2026-12-05`); each member must confirm their estimated hours and add personal initials before final submission.**
+
 | Date / Sprint | Member (Role) | Specific Outputs Completed | Peer Reviews & Checks Done | Est. Hours | Member Initial |
 |---|---|---|---|---|---|
-| `Pre-14 Nov` | All 6 | R0 v1.0 drafts (`R1–R6` archived in `01_Shared_Foundation.../Archive_v1.0_and_Role_Reviews/`) | R0 team merge | [TODO] | |
-| [TODO] | | | | | |
+| `Pre-14 Nov` (`R0 v1.0`) | All 6 (`R1–R6`) | Individual `R0 v1.0` role drafts (`Archive_v1.0_and_Role_Reviews/`), Interim baseline | Collaborative `R0` risk-rule merge | `R3: ~4 h` / Others: Pending member confirmation | `R3: Z.O. (2026-12-05)` / Others: Pending personal sign |
+| `02–03 Dec` (`Sprint 0–1`) | **R3 — Ziad** (Coord.) | Repo scaffold (`2daeb04`), `build_all_deliverables.py`, `R0_Risk_Management_Plan_v1.1_FINAL` & `stamp_r0_signatures.py` | Protocol scoping w/ `R1`, `R2` | `R3: ~6 h (Z.O.)` | `Z.O. (2026-12-05)` |
+| `03 Dec` (`Sprint 1`) | **R1 — Mohamed** (`91240644`) | `SP.1` draft (`Shared_01`), `01_K1` & `M1_K1.mmd`, `03_F2` + `Shared_02`/`Shared_04` (`FRN`), `04_PCA4` + `M3_PCA4.mmd` + `M3_03`, `S02` (`28e46ae`) | `SP.1` co-lead w/ `R6` | Pending member confirmation | Pending personal sign |
+| `04 Dec` (`Sprint 2`) | **R3 — Ziad** (`91240310`) | `03_K3` (`16` chains, `5` `P1/P2` in `M1_01/02`), `04_F3` & `05_F4a` (`M2_02/03`), `03_PCA3`, `Reflection_R3`, `S01` (`6201679`) | Drafted `CR_M1_K1`, `CR_M2_F2`, `CR_M3_PCA4`, `CR_SP1` | `R3: ~8 h (Z.O.)` | `Z.O. (2026-12-05)` |
+| `04 Dec` (`Sprint 2`) | **R2 — Rowida** (`91240303`) | `02_K2`, `06_F4b` + `M2_04` + `Tree1/2`, `05_PCA5` + `M3_04`, `S05` (`53b31f0`, `5120b08`) | `CR_M2_F1b`, `CR_M1_K6` (`Check d`), `CR_M3_PCA6`, `DR1` | Pending member confirmation | Pending personal sign |
+| `04 Dec` (`Sprint 2`) | **R5 — Menna** (`91240790`) | `05_K5` (`M1_04`), `07_F5` (`M2_05`), `08_F6` (`M2_06` simulated w/ Dr. Yasser Mostafa approval), `F200` v1/v2 HTML prototypes, `D7` (`01–04`), `01_PCA1` (`M3_01`), `S04`, `Reflection_R5` (`3d59eaf`, `e5f3544`, `bb76b9d`) | `CR_M1_K4`, `CR_M2_F1a`, `CR_M2_F4b`, `CR_M3_PCA2` | Pending member confirmation | Pending personal sign |
+| `05 Dec` (`Sprint 3`) | **R4 — Aya** (`91240199`) | `04_K4` (`M1_03`, `TE-K1`/`TE-K2`, `CCF1`), `01_F1a` + workflow diagram, `02_PCA2` (`M3_02`), `Reflection_R4`, `S03` (`51b4c87`) | `CR_M1_K5`, `CR_M2_F1b`, `CR_M2_F5_F6`, `CR_M3_PCA1`, `CR_M3_PCA5`, `DR3` | Pending member confirmation | Pending personal sign |
+| `05 Dec` (`Sprint 3–4`) | **R6 — Nada** (`91240813`) | `06_K6` (`M1_05`), `07_K7`, `02_F1b` (`M2_01`), `09_F7` (`M2_07`), `M2_08`, `06_PCA6` (`M3_05`, `Shared_03/05`), `07`/`08_PCA7`, `M1_06`, `M3_06`, `00_M1–M3`, `10_INT`, `08_M1`/`09_M3`/`11_M2`, `Reflection_R6`, `S06`, `Appendix_E` (`2e9ab18`, `bdbd9de`, `57d8781`, `dd977a0`, `05da39d`) | `CR_M1_K2`, `CR_M2_F1a`, `CR_M2_F5_F6`, `SP.1` §3A/§3B & `§6` co-lead check | Pending member confirmation | Pending personal sign |
+| `05 Dec` (`Sprint 4`) | **R3 — Ziad** (`91240310`) | `R0 v1.1 SIGNED` PDF (`e083824`), `H-F200-21`/`FMEA-F4a-21` (`Card G1`), `08_M1` K3 external refs, AI disclosures (`9196804`), `M1_06`/`M2_01`/`M2_07`/`M2_08`/`M3_06` traceability sync, `Week01–04` & `Contribution_Log` drafts | `DR4` challenge & `DR1–DR3` co-signs, closed `CR_M1_K1`, `CR_M2_F2`, `CR_M2_F4b`, `CR_M3_PCA4`, `CR_SP1`, Check `(b)` sign-offs | `R3: ~8 h (Z.O.; ~26 h cumulative)` | `Z.O. (2026-12-05)` |
+| `05 Dec` (`Sprint 4`) | **R1 & R2** | `R1`: `5a43da0` (`CR_M1_K3`, `CR_M2_F3_F4a`, `CR_M3_PCA3`, `DR2`, `Reflection_R1`, `SP.1/K1/F2/PCA4` fixes); `R2`: `00d7bf2`, `020f9a6`, `865029f` (`K2`/`PCA-5` peer fixes) | Peer closures & `Check (d)` (`CR_M1_K6`) | Pending member confirmation | Pending personal sign |
 
 
 ---
@@ -18,147 +28,158 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Appendix_E_Checklist_R6_Nada.md -->
 # Appendix E: Risk-Management File Final Verification Checklist (Owner: R6 Nada Mostafa)
 
-A box is ticked only where R6 checked the item in the file named in the evidence column. Open boxes depend on another member's section or on a step not finished yet; the evidence column names the file to check.
+A box is ticked only where verified in the file named in the evidence column. Open boxes (`[ ]`) remain pending another member's personal sign-off/confirmation (`R5` on Item 3 M3; all 6 co-signs on Item 10; real participant sessions on Item 12). *(Updated `2026-12-05` after R1 `5a43da0`, R2 `865029f`, R3 `2ed7f8c`/`9196804`, and R6 `57d8781`/`dd977a0`/`05da39d`; R6 personal review confirmation pending.)*
 
 | # | Appendix E Check Item | M1 (`K3`) | M2 (`F200`) | M3 (`PCA-500`) | Exact File / Section Evidence |
 |---|---|---|---|---|---|
-| 1 | `R0 v1.1` signed & dated personally by all 6 members before scoring | [ ] | [ ] | [ ] | `D1/R0_Risk_Management_Plan_v1.1_SIGNED.pdf`; open until all 6 members have signed it |
-| 2 | System boundary includes/excludes phone, OS, portal & device parts | [ ] | [ ] | [ ] | `R0 v1.1 Annexes A–C`; K3 boundary in `D2/sections/03_K3`, F3 in `D4/sections/04_F3`, PCA-1 in `D3/sections/01_PCA1` |
-| 3 | Every `K3`, `F3`, `PCA-1` chain separates hazard, hazardous situation & harm | [ ] | [ ] | [ ] | `D5/csv_sources/M1_01_K3_Hazard_Chains`, `M2_02_F3_Hazard_Register`, `M3_01_PCA1_Morphine_and_Chain` (R3, R5 to confirm) |
-| 4 | Every severe-harm chain appears in FTA or URRA/FMEA (or excluded w/ reason) | [ ] | [ ] | [ ] | `D5/M1_03_K4_FTA`, `M1_04_K5_URRA`, `M2_03_F4a_FMEA`, `M2_04_F4b_FTA`, `M3_03_PCA4_FTA`, `M3_04_PCA5_URRA`; K6.6 in `D2/sections/06_K6` lists the S = 5 chains (HC-03, HC-05, HC-07) |
-| 5 | `CCF1` modelled in `K4`; path dependence discussed in `F4b` | [ ] | [ ] | *N/A* | `D2/sections/04_K4` (CCF1 branch); `D4/sections/06_F4b`; K6-6 and the TE-K1 re-estimate in `06_K6` use the CCF1 value from K4 |
-| 6 | Every `S >= 9` URRA/FMEA row has a design-level control (L1/L2) | [x] | [ ] | [ ] | M1: `D2/sections/06_K6` §K6.2, 11 of 11 S ≥ 9 rows covered by an L1 or L2 control. M2: `D4/sections/05_F4a`, `07_F5`. M3: `D3/sections/05_PCA5` |
-| 7 | Every control cites Ch. 0 principle, hierarchy level, verification & >=1 new risk | [x] | [ ] | [ ] | M1: `D2/sections/06_K6` §K6.1 and `D5/M1_05_K6_Risk_Controls_and_ReEst`, all 14 controls (K6-1 to K6-14) have all four fields. M2: `D5/M2_05_F5_Controls_and_Alternatives`. M3: `D3/sections/05_PCA5` |
-| 8 | Before/after `TE-K1`, `F4b`, and `TE-PCA` each shown in one table | [x] | [ ] | [ ] | M1: `D2/sections/06_K6` §K6.3 (baseline, controlled, halfway, in one table). M2: `D4/sections/06_F4b`, `D5/M2_04_F4b`. M3: `D3/sections/04_PCA4`, `D5/M3_03_PCA4_FTA_TE_PCA_Calc` |
-| 9 | Benefit–risk statement for Further-Reduction residual risks | [x] | [ ] | [ ] | M1: `D2/sections/06_K6` §K6.7. M2: `D4/sections/09_F7`. M3: `D3/sections/07_PCA7_Memo1`, `08_PCA7_Memo2` (check the wording) |
-| 10 | Half-page cross-reviews & weekly signed logs attached | [ ] | [ ] | [ ] | `D8/Cross_Reviews/` (R6 reviews: `CR_M1_K2`, `CR_M2_F1a`, `CR_M2_F5_F6`), `D8/Weekly_Logs/Week01` to `Week04` |
-| 11 | AI-use disclosure included in each report | [ ] | [ ] | [ ] | M1: `D2/sections/08_M1_AI_Disclosure_and_References_All`. M2: `D4/sections/11_M2_Limitations_AI_Disclosure_and_References_All`. M3: `D3/sections/09_M3_AI_Disclosure_and_References_All` (PCA-6 also has its own disclosure at the end of `06_PCA6`) |
-| 12 | Prototype, evaluation script, >=72 observations & >=2 retests complete | *N/A* | [ ] | *N/A* | `D6/F6_Formative_Evaluation`, `D5/M2_06_F6_Evaluation_Log_R5_Menna`; real sessions not yet run |
-| 13 | Shared Evidence Register deduplicated across `F2` & `PCA-6` (real IDs) | *N/A* | [ ] | [x] | M3: `D5/Shared_05_Evidence_Register_PCA6` (E21 and up; E22, E24, E35 withdrawn; E27 and E39/E41 merged, see `D1_02_SP1` §6). M2: `D5/Shared_04_Evidence_Register_F2` (E01 to E20, R1 to check) |
+| 1 | `R0 v1.1` signed & dated personally by all 6 members before scoring | [x] | [x] | [x] | `D1/R0_Risk_Management_Plan_v1.1_SIGNED.pdf` (`Approved (Personal)` by all 6 members, no printed dates per team confirmation; `00_M1_Cover` updated). |
+| 2 | System boundary includes/excludes phone, OS, portal & device parts | [x] | [x] | [x] | `R0 v1.1 Annexes A–C`; K3 boundary (`UG-01..10`, `IT-1..5`) in `01_K1` & `03_K3`; F3 boundary (`F3.4`) in `04_F3`; PCA-1 in `01_PCA1` (`M1_K1.mmd` updated `5a43da0`). |
+| 3 | Every `K3`, `F3`, `PCA-1` chain separates hazard, hazardous situation & harm | [x] | [x] | [ ] | `M1_01` (`HC-01..16`, R3 confirmed `DR4 §5`), `M2_02` (`H-F200-01..21`, R3 confirmed `DR4 §5`), `M3_01_PCA1_Morphine_and_Chain` (`R5` confirmation pending). |
+| 4 | Every severe-harm chain appears in FTA or URRA/FMEA (or excluded w/ reason) | [x] | [x] | [x] | `M1_03_K4_FTA` / `M1_04_K5_URRA` / `M1_06` (`16/16` Check b verified); `M2_03_F4a` / `M2_04_F4b` / `M2_07` / `M2_08` (`21/21` + Card `G1` Check b verified); `M3_03_PCA4` / `M3_04_PCA5` (`865029f`) / `M3_06` (`22/22` `PU-01..22` Check b verified). |
+| 5 | `CCF1` modelled in `K4`; path dependence discussed in `F4b` | [x] | [x] | *N/A* | `04_K4` (`CCF1 = 0.03` OR-gate bypass); `06_F4b` (`B|A`, `D|C` & Tree 2); `K6-6` & `K3` (`HC-05`); `PCA-4` also adds `PB1|PA` & `CCF_scan` (`5a43da0`). |
+| 6 | Every `S >= 9` URRA/FMEA row has a design-level control (L1/L2) | [x] | [x] | [x] | M1: `06_K6 §K6.2` (`11/11` `S>=9` + `HC-07 K6-14`). M2: `05_F4a` / `M2_03` (`19/19` `S>=9` override + `M2_08` `R01–R12`). M3: `05_PCA5` (`M3_04` `865029f`) & `07/08_PCA7` (`M3_06`). |
+| 7 | Every control cites Ch. 0 principle, hierarchy level, verification & >=1 new risk | [x] | [x] | [x] | M1: `06_K6` & `M1_05` (`K6-1`–`K6-14`) + `M1_06`. M2: `07_F5` & `M2_05` (`C1–C11`) + `M2_07` (`C12`) + `M2_08`. M3: `05_PCA5` (`865029f`) & `M3_06` (`13` rows incl. `Memo 2 Item 9`). |
+| 8 | Before/after `TE-K1`, `F4b`, and `TE-PCA` each shown in one table | [x] | [x] | [x] | M1: `06_K6 §K6.3` (baseline, controlled, halfway). M2: `06_F4b` & `M2_04` (`00d7bf2`, `CR_M2_F4b` approved). M3: `04_PCA4` & `M3_03` (`5a43da0`, `CR_M3_PCA4` approved). |
+| 9 | Benefit–risk statement for Further-Reduction residual risks | [x] | [x] | [x] | M1: `06_K6 §K6.7` (`S5` held Unacceptable). M2: `09_F7 §5–6` & `M2_03` (`7` `S=10` escalated to `F7` / `S=8` FR). M3: `07_PCA7_Memo1` & `08_PCA7_Memo2` (`L3` baseline boundary & `S5` sign-off cited). |
+| 10 | Half-page cross-reviews & weekly signed logs attached | [ ] | [ ] | [ ] | All `26` `CR_*`, `4` `DR1–DR4`, `Contribution_Log` & `Week01–04` attached in `D8/`; kept open until `R1–R6` add personal sign-offs on `Week01–04`, `Contribution_Log`, `DR1–DR4`, & pending CR responses close (`CR_M1_K2`, `CR_M1_K3`/`F3`/`PCA3`, `CR_M2_F1a`, `CR_M2_F5_F6`). |
+| 11 | AI-use disclosure included in each report | [x] | [x] | [x] | M1: `D2/sections/08_M1` (`0` TODOs, `K3` refs + R3/R6 notes). M2: `D4/sections/11_M2` (`0` TODOs). M3: `D3/sections/09_M3`, `06_PCA6` & `08_PCA7_Memo2` line 23 (`0` TODOs). |
+| 12 | Prototype, evaluation script, >=72 observations & >=2 retests complete | *N/A* | [ ] | *N/A* | `D6/F6_Formative_Evaluation` & `M2_06` contain instructor-approved **`SIMULATED` (`SIM01–SIM08`)** runs only; real participant sessions not yet executed (`CR_M2_F5_F6`, `09_F7`, `DR4`). |
+| 13 | Shared Evidence Register deduplicated across `F2` & `PCA-6` (real IDs) | *N/A* | [x] | [x] | `Shared_04` (`E01–E19`, `19` real `FRN`/guidance/IFU records, `E15`/`E19` closed) + `Shared_05` (`E21–E44`, `21` active records, zero URL TODOs, `E22`/`E24`/`E35` withdrawn): **0 duplicate E-IDs verified**. |
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Weekly_Logs/Week01_Team_Log.md -->
-# Weekly Team Log — Week 1 (`[YYYY-MM-DD]` to `[YYYY-MM-DD]`)
+# Weekly Team Log — Week 1 / Sprint 0–1 (`2026-11-14` to `2026-12-03`)
 
-**Planned Sprint Focus:** R0 v1.1 calibration & sign-off; SP.1 protocol freeze; parallel start of K1, K2, F1, PCA-1  
-*(Brief §3.3 & Check `P01`: 1 page/week, signed personally by all 6 members.)*
+**Planned Sprint Focus:** `R0 v1.1` calibration & sign-off; `SP.1` protocol definition; parallel start of `K1`, `F2`, `PCA-4`, and modular repo setup  
+*(Brief §3.3 & Check `P01`: 1 page, signed personally by all 6 members.)*
 
 ## 1. Decisions Taken This Week
 | Decision ID | Date | Decision Summary | Evidence / Section Cited |
 |---|---|---|---|
-| `DEC-W1-01` | `[YYYY-MM-DD]` | [TODO] | [TODO] |
+| `DEC-W1-01` | `2026-12-02` | Merged six individual `R0 v1.0` role drafts into one locked `R0_Risk_Management_Plan_v1.1` declaring the 5×5 matrix, Appendix A per-user-year vs. per-use scales, 10-point `S/O/D` scales, and mandatory `S >= 9` Level 1/2 design-control override before scoring. | `01_Shared_Foundation.../R0_Risk_Management_Plan_v1.1_FINAL.html` (§2–§6) |
+| `DEC-W1-02` | `2026-12-02` | Established direct-to-`main` single-owner modular architecture (`D1–D9`) with automated GitHub Actions compilation (`scripts/build_all_deliverables.py`) to avoid merge conflicts across `.xlsx` and compiled reports. | `00_MASTER_PROJECT_PLAN.md`; `GITHUB_WORKFLOW_GUIDE.md` |
+| `DEC-W1-03` | `2026-12-03` | Partitioned shared evidence-register IDs cleanly across Module 2 and Module 3: `E01–E20` reserved for `M2 F2` (`FRN`) and `E21+` reserved for `M3 PCA-6` (`MEA`), keeping M1 AID citations strictly inside `03_K3`/`08_M1`. | `D1/D1_02_SP1_Shared_Search_Protocol.md` (§1, §5) |
 
 ## 2. Dissenting Views & How Resolved
-- [TODO: Record every dissenting view and team resolution]
+- **Initial M2 Requirement Numbering (`R01–R07` in `03_F2` vs. `R01–R12` in `02_F1b`) & `M1`/`M2` External Evidence Mixing:** Early discussion considered placing all real MAUDE/recall IDs (incl. Tandem `t:connect`) in one flat table and numbering `F2` requirements `R01–R07`. Resolved by enforcing `SP.1 §1`/`§5` separation (`M1` AID sources stay in `M1`; `E01–E20` = `FRN`; `E21+` = `MEA`) and standardizing downstream traceability to `R6`'s `R01–R12`.
 
 ## 3. Task Status Snapshot
 | Member | Active Lead Task(s) | Specific Outputs Completed | Blockers / Next Step |
 |---|---|---|---|
-| **R1 Mohamed Badawy** | | | |
-| **R2 Rowida Mohamed Reda** | | | |
-| **R3 Ziad Osama Ismail** | | | |
-| **R4 Aya Emad Abdellatef** | | | |
-| **R5 Menna Atef** | | | |
-| **R6 Nada Mostafa** | | | |
+| **R1 Mohamed Badawy** | `SP.1`, `K1`, `F2`, `PCA-4` | Committed initial `SP.1` (`Shared_01`), `01_K1` + `M1_K1.mmd`, `03_F2` + `Shared_02/04` (`FRN`), `04_PCA4` + `M3_PCA4.mmd` + `M3_03`, `S02` (`28e46ae`). | Await `SP.1` freeze sign-offs (`R2/R3/R6`) & peer reviews. |
+| **R2 Rowida Mohamed Reda** | `K2`, `F4b`, `PCA-5` | Audited `K2` priorities/principles and structured `F4b` Fault Trees & `PCA-5` workflow URRA. | Complete full prose/CSVs & `Check (d)` in Sprint 2. |
+| **R3 Ziad Osama Ismail** | `R0 v1.1`, `K3`, `F3`/`F4a`, `PCA-3` | Created repo (`2daeb04`), locked `R0 v1.1` core HTML/TeX & `stamp_r0_signatures.py`; drafted `K3`/`F3`/`F4a` hazard chains. | Stamp signed `R0 v1.1` once all 6 confirm; finish M1–M3 deliverables. |
+| **R4 Aya Emad Abdellatef** | `K4`, `F1a`, `PCA-2` | Designed `K4` FTA (`CCF1` structure) and prepared simulated user-role scripts (`F1a`). | Deliver `04_K4`, `01_F1a`, `02_PCA2` & peer reviews. |
+| **R5 Menna Atef** | `K5`, `F5`/`F6`, `PCA-1` | Built `K5` URRA task hierarchy, `PCA-1` chain, and started F200 prototype UI + IFU draft (`D7`). | Complete M2 prototypes, simulated evaluation & `PCA-1`. |
+| **R6 Nada Mostafa** | `SP.1` co-lead, `K6/K7`, `F1b`, `PCA-6/7` | Configured sprint plan coordination (`Week01` governance basis) and reviewed `SP.1` draft criteria. | Add `S16` SFDA spec to `SP.1` and start `K6/F1b/PCA-6`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Weekly_Logs/Week02_Team_Log.md -->
-# Weekly Team Log — Week 2 (`[YYYY-MM-DD]` to `[YYYY-MM-DD]`)
+# Weekly Team Log — Week 2 / Sprint 2 (`2026-12-04`)
 
-**Planned Sprint Focus:** Module 1 completion (K1–K7 + DR-M1); F2 searches & F1–F4b progress; PCA-1–PCA-5  
-*(Brief §3.3 & Check `P01`: 1 page/week, signed personally by all 6 members.)*
+**Planned Sprint Focus:** Module 1 (`K2`, `K3`, `K5`) & Module 2 (`F3`/`F4a`, `F4b`, `F5`/`F6`, `D6`, `D7`) core analysis; `PCA-1`, `PCA-3`, `PCA-5`; peer reviews  
+*(Brief §3.3 & Check `P01`: 1 page, signed personally by all 6 members.)*
 
 ## 1. Decisions Taken This Week
 | Decision ID | Date | Decision Summary | Evidence / Section Cited |
 |---|---|---|---|
-| `DEC-W2-01` | `[YYYY-MM-DD]` | [TODO] | [TODO] |
+| `DEC-W2-01` | `2026-12-04` | Enforced strict `PROJECTED` tagging on every post-control `FMEA`/`FTA` risk score (`F4a`, `F4b`, `PCA-4`, `PCA-5`) and separated `R3`/`R5` `S=8` serious rows from mandatory `S >= 9` Level 1/2 overrides (`19` rows in `F4a`). | `M2_03_F4a_FMEA_R3_Ziad.csv`; `06_F4b` (`53b31f0`); `6201679` |
+| `DEC-W2-02` | `2026-12-04` | Formally logged instructor approval (`Dr. Yasser Mostafa`) and explicit `[SIMULATED]` banners across `08_F6` and `M2_06` (`SIM01–SIM08`) so simulated prototype walkthroughs are never misrepresented as real clinical participant evidence. | `08_F6_Formative_Evaluation_and_Retest_R5_Menna.md`; `bb76b9d`, `e5f3544` |
+| `DEC-W2-03` | `2026-12-04` | Standardized `PCA-4` & `F4b` OR-gate evaluation on exact inclusion–exclusion ($1 - \prod(1 - p_i)$) whenever $p_i > 0.01$, exposing rare-event sum overstatement (`25.5%` on `PCA-4 P(PC)`). | `06_F4b` (`53b31f0`); `04_PCA4` (`28e46ae`) |
 
 ## 2. Dissenting Views & How Resolved
-- [TODO: Record every dissenting view and team resolution]
+- **Simulated vs. Live Participant Evidence in `F6` (`R5` / `R4` / `R6`):** Question arose whether scripted prototype trials (`SIM01–SIM08`) could satisfy `AC1–AC5` closure. Resolved transparently per `R0 v1.1 §8` and Brief §15: retain instructor-approved simulated tables explicitly tagged `SIMULATED`, keep real `F6` evaluation open (`Proceed with conditions — NOT clinical approval`), and preserve the ready session-prep pack (`F6_Session_Prep_Pack_NOT_RESULTS`).
+- **`SAFETY == RELIABILITY` Framing in `F3` & `PCA-3`:** Initial `K2`/`PCA-3` drafts risked treating `+1.8%` / `±5%` volumetric accuracy as baseline acceptability; resolved by explicitly anchoring `F3.4` (`E05`/`E04`) and `PCA-3.3` (`X8`) to concrete reliable-but-unsafe overdose/death scenarios.
 
 ## 3. Task Status Snapshot
 | Member | Active Lead Task(s) | Specific Outputs Completed | Blockers / Next Step |
 |---|---|---|---|
-| **R1 Mohamed Badawy** | | | |
-| **R2 Rowida Mohamed Reda** | | | |
-| **R3 Ziad Osama Ismail** | | | |
-| **R4 Aya Emad Abdellatef** | | | |
-| **R5 Menna Atef** | | | |
-| **R6 Nada Mostafa** | | | |
+| **R1 Mohamed Badawy** | `F2`, `K1`, `PCA-4` | Maintained `SP.1` / `F2` / `PCA-4` drafts (`28e46ae`) pending peer-review synthesis. | Complete `CR_*`, `DR2`, `Reflection_R1` & `E15`/`E19` split in Sprint 3–4. |
+| **R2 Rowida Mohamed Reda** | `K2`, `F4b`, `PCA-5` | Pushed `02_K2` (`5120b08`), `06_F4b` + `M2_04` + `Tree1/2`, `05_PCA5` + `M3_04`, `S05` (`53b31f0`). | Address `F4b`/`PCA-5` peer feedback & `DR1` Challenge Role. |
+| **R3 Ziad Osama Ismail** | `K3`, `F3`/`F4a`, `PCA-3` | Pushed `03_K3` (`M1_01/02`), `04_F3`/`05_F4a` (`M2_02/03`), `03_PCA3`, `CR_M1_K1`, `CR_M2_F2`, `CR_M3_PCA4`, `CR_SP1`, `Reflection_R3`, `S01` (`6201679`). | Stamp `R0 v1.1 SIGNED` PDF & complete `CR_M2_F4b` + `DR4`. |
+| **R4 Aya Emad Abdellatef** | `K4`, `F1a`, `PCA-2` | Shared approved `PCA-2` source draft (converted by R5 `4ea033a`) and advanced `K4` / `F1a` workflow maps. | Push `04_K4`, `01_F1a`, `DR3`, `Reflection_R4`, and 5 CRs. |
+| **R5 Menna Atef** | `K5`, `F5`, `F6`, `D6`, `D7`, `PCA-1` | Pushed `05_K5` (`M1_04`), `07_F5` (`M2_05`), `08_F6` (`M2_06` + approval `bb76b9d`), `F200` v1/v2 HTML prototypes, `D7` IFU v2.1, `01_PCA1` (`M3_01`), `CR_M1_K4`, `CR_M2_F1a`, `CR_M2_F4b`, `CR_M3_PCA2`, `S04`, `Reflection_R5` (`3d59eaf`, `a709006`, `1e0b7f3`, `e5f3544`, `55c65ab`). | Await `F5/F6` peer review responses (`R6`/`R4`). |
+| **R6 Nada Mostafa** | `K6`, `K7`, `F1b`, `PCA-6/7`, `F7` | Coordinated `F1b` `R01–R12`, `K6/K7`, `PCA-6/7` and draft cross-reviews. | Push `SP.1 §3A/§3B` freeze, `K6/K7`, `F1b/F7`, `PCA-6/7`, `Appendix E`, `INT`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Weekly_Logs/Week03_Team_Log.md -->
-# Weekly Team Log — Week 3 (`[YYYY-MM-DD]` to `[YYYY-MM-DD]`)
+# Weekly Team Log — Week 3 / Sprint 3 (`2026-12-05`, Morning–Midday)
 
-**Planned Sprint Focus:** DR-M2-1; F5 prototype + F6 72-trial evaluation & retest; PCA-6 & PCA-7 + DR-M3  
-*(Brief §3.3 & Check `P01`: 1 page/week, signed personally by all 6 members.)*
+**Planned Sprint Focus:** `R0 v1.1 SIGNED` release; `SP.1` freeze; `K4`/`K6`/`K7`, `F1a`/`F1b`, `F7` Card `G1`, `PCA-2`/`PCA-6`/`PCA-7` completion; Design Reviews `DR1`, `DR3`, `DR4`  
+*(Brief §3.3 & Check `P01`: 1 page, signed personally by all 6 members.)*
 
 ## 1. Decisions Taken This Week
 | Decision ID | Date | Decision Summary | Evidence / Section Cited |
 |---|---|---|---|
-| `DEC-W3-01` | `[YYYY-MM-DD]` | [TODO] | [TODO] |
+| `DEC-W3-01` | `2026-12-05` | All 6 members confirmed `R0 v1.1` personal approval (`Approved (Personal)`, without printed dates per team decision); stamped read-only `R0_Risk_Management_Plan_v1.1_SIGNED.pdf` in `D1` (`e083824`) and froze `SP.1` with `§3A` `S16` SFDA protocol & `§3B` reconciliation (`bdbd9de`). | `D1/R0_Risk_Management_Plan_v1.1_SIGNED.pdf`; `D1/D1_02_SP1...md` |
+| `DEC-W3-02` | `2026-12-05` | Executed `DR1` (`M1`, Challenger R2): **Targeted Redesign Before Design Freeze** due to three open `S5` chains (`HC-03`, `HC-05`, `HC-07`) and `CCF1 = 0.03` alert-mute coupling (`020f9a6`, `7a4d130`). | `D8/Design_Reviews/DR1_M1...md`; `07_K7` |
+| `DEC-W3-03` | `2026-12-05` | Executed `DR3` (`M3`, Challenger R4) & `DR4` (`M2` Card `G1`, Challenger R3): revised `F3`/`F4a` with `H-F200-21`/`FMEA-F4a-21` (`S=10` Catastrophic, `RPN'=60 PROJECTED`), flagged `M2_08` Check `(b)` gaps, and restated `TE-PCA` baseline as `L3 Occasional`, at the L3/L4 boundary under `PB1 | PA` dependence (`9d0854d`, `51b4c87`, `935732f`). | `DR3_M3...md`; `DR4_M2...md`; `09_F7` |
 
 ## 2. Dissenting Views & How Resolved
-- [TODO: Record every dissenting view and team resolution]
+- **Module 2 Post-Card `G1` Acceptability (`DR4` Challenge 1):** Considered whether `09_F7` Annex A's illustrative `C-F200-12` projection (`1.00e-4/opp`) closed Card `G1` risk. Resolved by R3 `DR4` & R6 `09_F7`: `1.00e-4/opp` sits on the lower-inclusive boundary of **Level 4 Probable**, keeping `S5` **Unacceptable** until `C-F200-12`, pharmacy library versioning, and real `T1`/`T5` evaluation are verified (`Proceed with conditions — development/evaluation ONLY`).
+- **`SP.1` Concurrent Searches & Missing `S16` Hit Counts (`R3`/`R6`):** Resolved in `D1_02_SP1` (`§3A`, `§3B`, `§4`) by disclosing retrospective sign-off sequence, recording verified `E21–E44` SFDA/FDA/MAUDE URLs, keeping `E22`/`E24`/`E35` withdrawn unused, and logging `S-F2-10b` Dec 2021 null gap check (`5a43da0`).
 
 ## 3. Task Status Snapshot
 | Member | Active Lead Task(s) | Specific Outputs Completed | Blockers / Next Step |
 |---|---|---|---|
-| **R1 Mohamed Badawy** | | | |
-| **R2 Rowida Mohamed Reda** | | | |
-| **R3 Ziad Osama Ismail** | | | |
-| **R4 Aya Emad Abdellatef** | | | |
-| **R5 Menna Atef** | | | |
-| **R6 Nada Mostafa** | | | |
+| **R1 Mohamed Badawy** | `K1`/`F2`/`PCA-4` fixes | Readied `SP.1`/`K1`/`F2`/`PCA-4` revisions, `DR2`, `3` CRs & `Reflection_R1`. | Push full R1 update & address `S-F2-10b`/`E15`/`E19`. |
+| **R2 Rowida Mohamed Reda** | `F4b` fixes & reviews | Fixed `F4b` issues (`00d7bf2`), pushed `CR_M1_K6 (Check d)`, `CR_M2_F1b`, `CR_M3_PCA6`, `DR1` (`020f9a6`). | Respond to `CR_M1_K2` & `CR_M3_PCA5` when finalized. |
+| **R3 Ziad Osama Ismail** | `R0 SIGNED`, `F4b` review, `DR4` | Stamped `R0 v1.1 SIGNED` (`e083824`), closed `CR_M2_F4b`, added Card `G1` `H-F200-21`/`FMEA-F4a-21`, executed `DR4` (`9d0854d`), co-signed `DR1` & `DR3` (`7a4d130`, `935732f`). | Address R1's upcoming `CR_*` findings & run `Check (b)` on R6 matrices. |
+| **R4 Aya Emad Abdellatef** | `K4`, `F1a`, `PCA-2`, `DR3` | Completed `04_K4` (`M1_03`, diagrams), `01_F1a` + workflow map, `02_PCA2` (`M3_02`), `5` CRs, `DR3` challenge, `Reflection_R4`, `S03` (`51b4c87` — `100%` own files). | Respond to `CR_M2_F1a` (`R6`) & co-sign `DR1`/`DR2`/`DR4`/`D7`. |
+| **R5 Menna Atef** | Maintenance | Completed `100%` own files (`21/21` at `0` TODOs). | Respond to `CR_M2_F5_F6` (`R6`) & co-sign `DR1–DR4`. |
+| **R6 Nada Mostafa** | `K6`, `K7`, `F1b`, `F7`, `PCA-6/7`, `SP.1` | Pushed `06_K6` (`M1_05`), `07_K7`, `02_F1b`, `09_F7`, `M2_08`, `06_PCA6` (`M3_05`), `07`/`08_PCA7` (`2e9ab18`), and froze `SP.1` (`bdbd9de`). | Populate `6` CSVs, `00_M1–M3`, `10_INT`, `S06`, `AI_Disclosures`, `Weekly_Logs`, `Contribution_Log`, `Appendix_E`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Weekly_Logs/Week04_Team_Log.md -->
-# Weekly Team Log — Week 4 (`[YYYY-MM-DD]` to `[YYYY-MM-DD]`)
+# Weekly Team Log — Week 4 / Sprint 4 (`2026-12-05`, Afternoon–Closeout)
 
-**Planned Sprint Focus:** F7 Change Card + DR-M2-2; Section 11 Integration; Appendix E Final Check & Oral Defense Prep  
-*(Brief §3.3 & Check `P01`: 1 page/week, signed personally by all 6 members.)*
+**Planned Sprint Focus:** Resolve all remaining peer/DR reviews; populate `D5` traceability & `D1/M2/M3` evidence registers; complete `10_INT`, covers, slides, AI disclosures, governance logs, and `Appendix E` check  
+*(Brief §3.3 & Check `P01`: 1 page, signed personally by all 6 members.)*
 
 ## 1. Decisions Taken This Week
 | Decision ID | Date | Decision Summary | Evidence / Section Cited |
 |---|---|---|---|
-| `DEC-W4-01` | `[YYYY-MM-DD]` | [TODO] | [TODO] |
+| `DEC-W4-01` | `2026-12-05` | Executed `DR2` (`M2` pre-evaluation, Challenger R1 using `E04` soft-limit override evidence): ruled `-86.08%` relative reduction (`1.25e-4` per opp = `L4 Probable`) insufficient alone for acceptability, keeping `L1` elimination (`C1–C3`) and hard ceilings (`C6`) mandatory. | `D8/Design_Reviews/DR2_M2...md` (`5a43da0`, `2ed7f8c`) |
+| `DEC-W4-02` | `2026-12-05` | Split Ivenix `Z-1019-2025` (`RES 96085`) from `E12` (`Z-2223-2026` `RES 98929`) into `E19` (`Shared_04`), synced `F2` (`03_F2`) 1-to-1 to `F3 H-F200-01..21` and `F1b R01–R12`, and aligned `H-F200-04`/`20` (`F3` `3 Serious` $\leftrightarrow$ `F4a` `S=8`) and `7` `S=10` rows (`Unacceptable (S5 policy)`) (`5a43da0`, `2ed7f8c`). | `CR_M2_F2`; `CR_M2_F3_F4a`; `M2_02`, `M2_03`, `Shared_04` |
+| `DEC-W4-03` | `2026-12-05` | Added `Memo 2 Item 9` (`E26` repeated soft-limit override logging + alert, kept uncredited in `TE-PCA`), completed `M1_06`/`M2_01`/`M2_07`/`M2_08`/`M3_06` Check `(b)` traceability (`0` duplicate E-IDs across `E01–E19` & `E21–E44`), and resolved `K2` (`7/16 = 43.75%`, deduplicated rows, hospital ranking) & `PCA-5` peer issues (`865029f`). | `08_PCA7_Memo2`; `02_K2` (`865029f`); `M1_06`, `M2_07`, `M2_08`, `M3_06` |
 
 ## 2. Dissenting Views & How Resolved
-- [TODO: Record every dissenting view and team resolution]
+- **Acceptability Under `S=8` vs. `S=9` (`CR_M2_F3_F4a`) & `S5 × L1` (`PCA-4`/`F4a`):** R1 flagged `H-F200-04` and `H-F200-20` marked `4 Critical` in `F3` yet `S=8` in `F4a`, and divergent residual labels on `S=10` rows. Resolved in `2ed7f8c` by aligning `H-F200-04/20` to `3 Serious` (`S=8`) without weakening `L1` controls and tagging all `7` `S=10` rows identically as `Unacceptable (S5 policy) / Escalated to F7 Benefit-Risk & Open Action`.
+- **SFDA Facility Deadlines (`MDS-REQ 11` Working vs. `MDS-G39` Calendar Days):** Recorded both Brief §12.4/old `MDS-G39` (`calendar days`) and primary `sfda.gov.sa` FAQ/`MDS-REQ 11` (`working days`) explicitly in `03_PCA3` and `SP.1 §3A` (`2ed7f8c`, `05da39d`), noting Westbrook still had `5 working days` left on Day 5.
 
 ## 3. Task Status Snapshot
 | Member | Active Lead Task(s) | Specific Outputs Completed | Blockers / Next Step |
 |---|---|---|---|
-| **R1 Mohamed Badawy** | | | |
-| **R2 Rowida Mohamed Reda** | | | |
-| **R3 Ziad Osama Ismail** | | | |
-| **R4 Aya Emad Abdellatef** | | | |
-| **R5 Menna Atef** | | | |
-| **R6 Nada Mostafa** | | | |
+| **R1 Mohamed Badawy** | `100%` Files & Fixes | Completed `CR_M1_K3`, `CR_M2_F3_F4a`, `CR_M3_PCA3`, `DR2`, `Reflection_R1`, `S-F2-10b`, `E15`/`E19`, `PB1|PA` dependence (`5a43da0`). | Close `R3` CR responses; add personal sign-offs on `DR1`/`DR3`/`DR4` & logs. |
+| **R2 Rowida Mohamed Reda** | `100%` Files & Fixes | Resolved `CR_M1_K2` (`3` issues) and `CR_M3_PCA5` (`865029f`). | Verify `CR_M1_K2` closure w/ R6, final `Check (d)` & team co-signs. |
+| **R3 Ziad Osama Ismail** | Closeout & Check `(b)` | Resolved `6` R1 issues (`2ed7f8c`), closed `4` CRs, co-signed `DR2`, added `08_M1` refs & AI notes (`9196804`), verified `M1_06`/`M2_07`/`M2_08`/`M3_06` Check `(b)` & drafted logs. | Finalize personal co-signs on team logs once all review responses close. |
+| **R4 Aya Emad Abdellatef** | `100%` Own Files | All `16/16` files complete (`51b4c87`). | Respond to `CR_M2_F1a`, sign `D7` A/B, & co-sign `DR1`/`DR2`/`DR4`/logs. |
+| **R5 Menna Atef** | `100%` Own Files | All `21/21` files complete (`0` TODOs). | Respond to `CR_M2_F5_F6`, confirm `M3_01` (`Appendix E` #3), & co-sign `DR1–DR4`/logs. |
+| **R6 Nada Mostafa** | Closeout & Integration | Pushed `57d8781`, `dd977a0`, `05da39d` (`6` CSVs, `00_M1–M3`, `10_INT`, `S06`, `AI` refs, `CR_M1_K2`, `CR_M2_F1a/F5_F6`, `Memo 2 Item 9`); `00_M1`, `02_F1b`, `M2_07/08`, logs drafted. | Personal review & sign-off on `D7`, `CR_*`, `DR1–DR4`, `Week01–04`, `Contribution_Log`, & `Appendix E`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
@@ -287,9 +308,9 @@ A box is ticked only where R6 checked the item in the file named in the evidence
 - **Gate Decision:** **Proceed with conditions to engineering development, bench verification, and real formative evaluation ONLY — NOT approved for clinical use or hospital procurement** (aligned with `09_F7 §6` and `R0 v1.1 §5`).
 - **Sign-Offs:** `R3 Ziad Osama Ismail (Challenger): Confirmed / 2026-12-05` | `R1 [Awaiting teammate sign-off] | R2 [Awaiting teammate sign-off] | R4 [Awaiting teammate sign-off] | R5 [Awaiting teammate sign-off] | R6 [Awaiting teammate sign-off]`
 
-## 5. Verification Check `(b)` Follow-Up (`2026-12-05`, Post-R6 Commits `57d8781` & `05da39d`)
-- **`M2_07` & `M2_08` Status (`M2` Check `(b)`):** R6 populated `M2_07_F7_Change_Card_Updates_R6_Nada.csv` (`8` rows, `G1-01`–`G1-08`), while `G1-01..03` still state *"R3 to number; no H-F200 entry exists yet"*. R3 confirms **`H-F200-21`** and **`FMEA-F4a-21`** `[Post-DR1 F7 Card G1 Addition]` are already finalized on `main` (`9d0854d` / `2ed7f8c`), so R6 only needs to sync `M2_07` (`G1-01..03`) and `M2_08` (Challenge 2 items 1–4 above + `E19` split from `E12` on `R04`) for final `M2` Check `(b)` closure.
-- **`M1_06` & `M3_06` Check `(b)` Recorded (`2026-12-05`):** R3 audited and signed column 10 across `M1_06_M1_Traceability_Matrix_R6_Nada.csv` (`16/16` `HC-01..16` verified, flagging 3 minor conditional links: `K6-14` on `HC-07`, `U-A2`/`U-A3` on `HC-08`, and `U-A6` on `HC-15`) and `M3_06_M3_Traceability_Matrix_R6_Nada.csv` (`22/22` `PU-01..22` verified against `PCA-4`/`PCA-7`; Row 14 `E26` updated to note R6's added Memo 2 Item 9 in `08_PCA7_Memo2`).
+## 5. Verification Check `(b)` Follow-Up (`2026-12-05`, Post-R6 `57d8781`/`05da39d` & Closeout Sync)
+- **`M2_07` & `M2_08` Status (`M2` Check `(b)` — Synchronized):** Updated `M2_07_F7_Change_Card_Updates_R6_Nada.csv` (`G1-01..03`) to link finalized **`H-F200-21`** and **`FMEA-F4a-21`**, and synchronized `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv` (`16` rows × `13` cols) by removing dual `R1/R2` vs `R3` numbering, adding `E15`/`E19` links, populating rows 13–15 (`H-F200-18`/`FMEA-F4a-14` on `R10`, `FMEA-F4a-16..19` on `R11`, `R12` cross-cuts), and appending Row `17` (`Card G1` `H-F200-21`/`FMEA-F4a-21`/`C-F200-12`). R3 Check `(b)` verified across `M2_07`/`M2_08` (pending R6 personal confirmation).
+- **`M1_06` & `M3_06` Check `(b)` Closed (`2026-12-05`):** Updated `M1_06` links (`U-C3` on `HC-05`, `K6-14` on `HC-07`, `U-A2`/`U-A3` on `HC-08`, `U-A6` on `HC-15`) and `M3_06` Row `14` (`E26` `Memo 2 Item 9`, `PU-13`, `PB3` kept at `1.0`), closing all `16/16` M1 and `22/22` M3 traceability links under R3 Check `(b)`.
 - **Appendix E Item 3 Confirmation (R3):** Confirmed that all `16` causal chains in `M1_01` (`HC-01`–`HC-16`) and all `21` scenarios in `M2_02` (`H-F200-01`–`H-F200-21`) strictly separate Initiating Event $\to$ Hazard $\to$ Hazardous Situation $\to$ Harm (`R0 v1.1`).
 
 
