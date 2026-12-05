@@ -14,4 +14,4 @@
   - *After (Updated Files `06_K6` §K6.0/K6.1 & `07_K7`):* `K7` recommendation locked as **targeted redesign before design freeze**; `G1 = 0.15` explicitly flagged as the weakest `ASM` with `G1 = 0.30` sensitivity disclosed (`9.9e-4`); `S=5` chains (`HC-03`, `HC-05`, `HC-07`) held **Unacceptable by policy**; and a true L1 separate priming connector offered for `K6-3`.
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** **Targeted Redesign Before Design Freeze** | `R1 [Pending] | R2 2026-12-05 | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+- **Decision:** **Targeted Redesign Before Design Freeze** | `R1 [Pending] | R2 2026-12-05 | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
