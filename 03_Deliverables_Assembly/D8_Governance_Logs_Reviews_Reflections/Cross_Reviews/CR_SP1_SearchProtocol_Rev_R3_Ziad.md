@@ -2,7 +2,7 @@
 
 - **Lead Author:** R1 Mohamed Badawy & R6 Nada Mostafa
 - **Assigned Peer Reviewer:** R3 Ziad Osama Ismail (`91240310`)
-- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Pending 6-Sign` (Protocol: `SP1_Shared_Search_Protocol_v1.0` + `Shared_01` + `Shared_02`)
+- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 SIGNED` (Protocol: `SP1_Shared_Search_Protocol_v1.0` + `Shared_01` + `Shared_02`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
 

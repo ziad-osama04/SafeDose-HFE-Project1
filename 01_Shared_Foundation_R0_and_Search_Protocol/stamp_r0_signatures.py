@@ -13,6 +13,7 @@ and marks the signed PDF files read-only on Windows.
 Usage examples:
   python stamp_r0_signatures.py --interactive
   python stamp_r0_signatures.py --dates R1=2026-12-03 R2=2026-12-03 R3=2026-12-03 R4=2026-12-03 R5=2026-12-03 R6=2026-12-03
+  python stamp_r0_signatures.py --no-dates
 """
 
 import argparse
@@ -93,7 +94,7 @@ def parse_dates_arg(items: list[str]) -> dict[str, str]:
 
 
 def stamp_html(html_text: str, dates: dict[str, str]) -> str:
-    updated = html_text.replace("v1.1 FINAL (Supersedes v1.0)", "v1.1 SIGNED (Supersedes v1.0)")
+    updated = html_text.replace("v1.1 FINAL", "v1.1 SIGNED")
     for role, name, sid in MEMBERS:
         old_row = f"<tr><td>{role}</td><td>{name}</td><td>{sid}</td><td>Pending personal sign</td><td></td></tr>"
         new_row = f"<tr><td>{role}</td><td>{name}</td><td>{sid}</td><td><strong>Approved (Personal)</strong></td><td>{dates[role]}</td></tr>"
@@ -104,7 +105,7 @@ def stamp_html(html_text: str, dates: dict[str, str]) -> str:
 
 
 def stamp_tex(tex_text: str, dates: dict[str, str]) -> str:
-    updated = tex_text.replace("v1.1 FINAL (Supersedes v1.0)", "v1.1 SIGNED (Supersedes v1.0)")
+    updated = tex_text.replace("v1.1 FINAL", "v1.1 SIGNED")
     for role, name, sid in MEMBERS:
         old_row = f"{role} & {name} & {sid} & Pending personal sign & \\\\"
         new_row = f"{role} & {name} & {sid} & \\textbf{{Approved (Personal)}} & {dates[role]}\\\\"
@@ -128,10 +129,16 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--interactive", action="store_true", help="Prompt interactively for each member's approval date.")
     group.add_argument("--dates", nargs="+", metavar="ROLE=YYYY-MM-DD", help="All 6 dates, e.g. R1=2026-12-03 ...")
+    group.add_argument("--no-dates", action="store_true", help="Confirm all 6 members as Approved (Personal) without dates.")
     args = parser.parse_args()
 
     try:
-        dates = collect_interactive() if args.interactive else parse_dates_arg(args.dates)
+        if args.no_dates:
+            dates = {r: "" for r, _, _ in MEMBERS}
+        elif args.interactive:
+            dates = collect_interactive()
+        else:
+            dates = parse_dates_arg(args.dates)
     except ValueError as err:
         print(f"Input error: {err}", file=sys.stderr)
         return 1

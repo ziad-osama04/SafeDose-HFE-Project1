@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>R0 Risk Management Plan — v1.1 SIGNED (Team SafeDose)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm 9mm 10mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 7.4pt;
+    line-height: 1.24;
+    color: #1a202c;
+    background: #fff;
+  }
+  .page {
+    width: 100%;
+    position: relative;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  /* Header bar */
+  .doc-header {
+    background: #1F3A5F;
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-header .title {
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .doc-header .sub {
+    font-size: 7.3pt;
+    color: #dce8f5;
+    margin-top: 1px;
+  }
+  .doc-header .meta {
+    text-align: right;
+    font-size: 7pt;
+    line-height: 1.25;
+    color: #e2ecf7;
+  }
+  .page-tag {
+    font-size: 6.7pt;
+    color: #4a5568;
+    border-top: 0.5pt solid #cbd5e0;
+    margin-top: 4px;
+    padding-top: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  h2 {
+    font-size: 8.3pt;
+    color: #1F3A5F;
+    border-bottom: 1.2pt solid #16808D;
+    padding-bottom: 1px;
+    margin: 4px 0 3px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+  h3 {
+    font-size: 7.5pt;
+    color: #16808D;
+    margin: 3px 0 1.5px 0;
+  }
+  p { margin-bottom: 2.5px; }
+  ul, ol { margin: 1.5px 0 2.5px 13px; }
+  li { margin-bottom: 1px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3px;
+    font-size: 6.95pt;
+    line-height: 1.18;
+  }
+  th, td {
+    border: 0.5pt solid #cbd5e0;
+    padding: 2px 3.5px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #1F3A5F;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f7fafc; }
+  .center { text-align: center; }
+  .bold { font-weight: 700; }
+  .callout {
+    background: #edf6f8;
+    border-left: 2.5pt solid #16808D;
+    padding: 3px 6px;
+    margin: 2.5px 0;
+    font-size: 7.1pt;
+  }
+  .warn {
+    background: #fffbeb;
+    border-left: 2.5pt solid #d69e2e;
+    padding: 3px 6px;
+    margin: 2.5px 0;
+    font-size: 7pt;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: start;
+  }
+  .grid-55-45 {
+    display: grid;
+    grid-template-columns: 56% 42%;
+    gap: 10px;
+    align-items: start;
+  }
+  .matrix-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 6.35pt;
+  }
+  .matrix-table th, .matrix-table td {
+    padding: 2.5px 2px;
+    word-wrap: break-word;
+  }
+  .grid-48-52 {
+    display: grid;
+    grid-template-columns: 47% 52%;
+    gap: 6px;
+    align-items: start;
+  }
+  /* Matrix cells */
+  .acc { background: #C6E0B4 !important; color: #1a330e; text-align: center; font-weight: 600; }
+  .red { background: #FFE699 !important; color: #4a3700; text-align: center; font-weight: 600; }
+  .una { background: #F4B183 !important; color: #5c1900; text-align: center; font-weight: 700; }
+  .unk-row td { background: #fff4cc !important; }
+  .badge {
+    display: inline-block;
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    font-size: 6.5pt;
+    font-weight: 700;
+  }
+  .b-in { background: #c6e0b4; color: #1d3c0e; }
+  .b-if { background: #ffe699; color: #573d00; }
+  .b-out { background: #e2e8f0; color: #2d3748; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 6.7pt; }
+  .annex-banner {
+    background: #16808D;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .annex-banner .atitle { font-size: 9.6pt; font-weight: 700; white-space: nowrap; }
+  .annex-banner .ameta { font-size: 6.9pt; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: COMMON CORE PART 1 ===================== -->
+<div class="page">
+  <div class="doc-header">
+    <div>
+      <div class="title">R0 — RISK MANAGEMENT PLAN (SHARED FOUNDATION)</div>
+      <div class="sub">Team SafeDose &middot; HFE Team Project 1 (v2.0) &middot; KestrelDose K3 &middot; FormaFlow F200 &middot; Northgate PCA-500</div>
+    </div>
+    <div class="meta">
+      <div><strong>Version:</strong> v1.1 SIGNED (Supersedes v1.0)</div>
+      <div><strong>Coord.:</strong> R3 (Ziad Osama)</div>
+      <div><strong>Instructors:</strong> Prof. Yasser M. Kadah &middot; TA Ghaidaa Eldeeb</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Mandatory Gate Rule:</strong> No risk score, FMEA rating, or residual-risk judgment may be finalized in Modules 1, 2, or 3 until all six members personally sign Section 9 of this R0 v1.1. All acceptance criteria are declared here <em>a priori</em> and cannot be adjusted post-hoc to fit scores.
+  </div>
+
+  <h2>1. Purpose, Scope &amp; System Boundary Policy</h2>
+  <p>This plan defines the common risk-management rules for three infusion-delivery cases: <strong>KestrelDose K3</strong> (home automated insulin delivery), <strong>FormaFlow F200</strong> (hospital adult volumetric pump, SW 1.4), and <strong>Northgate PCA-500</strong> (hospital opioid PCA incident). External home and hospital workflows are included wherever they affect safe use. Every component or interface is classified in Annexes A–C using a three-way key: <span class="badge b-in">Inside (In)</span> included in the assessed system (inclusion does not imply manufacturer ownership); <span class="badge b-if">Interface (If)</span> external party/system whose interaction with the device is analysed; <span class="badge b-out">Outside (Out)</span> excluded with stated justification. Interfaces between Inside parts are Inside; undocumented interfaces are not assumed to exist.</p>
+
+  <div class="grid-48-52">
+    <div>
+      <h2>2. Five-Level Severity Scale (Harm to Patient)</h2>
+      <table>
+        <thead><tr><th style="width:12%">Lvl</th><th style="width:24%">Name</th><th>Patient-Harm Definition (incl. ages 7–13 in K3)</th></tr></thead>
+        <tbody>
+          <tr><td class="center bold">1</td><td class="bold">Negligible</td><td>No effect on patient, or transient discomfort passing with no intervention.</td></tr>
+          <tr><td class="center bold">2</td><td class="bold">Minor</td><td>Temporary injury/impairment managed by user/caregiver without professional care beyond routine care.</td></tr>
+          <tr><td class="center bold">3</td><td class="bold">Serious</td><td>Requires professional assessment/treatment or hospitalization; full recovery expected (ward intervention &ge; L3).</td></tr>
+          <tr><td class="center bold">4</td><td class="bold">Critical</td><td>Life-threatening injury or permanent impairment.</td></tr>
+          <tr><td class="center bold">5</td><td class="bold">Catastrophic</td><td>Death, or permanent completely disabling injury.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>3. Five-Level Probability Scale (Brief Appendix A)</h2>
+      <table>
+        <thead><tr><th style="width:10%">Lvl</th><th style="width:24%">Name</th><th style="width:33%">Per Named Use / Opp.</th><th style="width:33%">Per User-Year</th></tr></thead>
+        <tbody>
+          <tr><td class="center bold">1</td><td class="bold">Improbable</td><td>&lt; 10<sup>&minus;6</sup></td><td>&lt; 10<sup>&minus;4</sup></td></tr>
+          <tr><td class="center bold">2</td><td class="bold">Remote</td><td>10<sup>&minus;6</sup> &le; p &lt; 10<sup>&minus;5</sup></td><td>10<sup>&minus;4</sup> &le; p &lt; 10<sup>&minus;3</sup></td></tr>
+          <tr><td class="center bold">3</td><td class="bold">Occasional</td><td>10<sup>&minus;5</sup> &le; p &lt; 10<sup>&minus;4</sup></td><td>10<sup>&minus;3</sup> &le; p &lt; 10<sup>&minus;2</sup></td></tr>
+          <tr><td class="center bold">4</td><td class="bold">Probable</td><td>10<sup>&minus;4</sup> &le; p &lt; 10<sup>&minus;3</sup></td><td>10<sup>&minus;2</sup> &le; p &lt; 10<sup>&minus;1</sup></td></tr>
+          <tr><td class="center bold">5</td><td class="bold">Frequent</td><td>&ge; 10<sup>&minus;3</sup></td><td>&ge; 10<sup>&minus;1</sup></td></tr>
+          <tr class="unk-row"><td class="center bold">&mdash;</td><td class="bold">Unknown</td><td colspan="2">Insufficient data. Never treat as low or acceptable; log range/assumption &amp; action.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>4. Exposure Basis, Fault-Tree Conversion &amp; Gate Algebra Rules</h2>
+  <p><strong>Exposure &amp; Endpoint Rules:</strong> Every probability states its denominator and condition (e.g., per pump bolus, remote-bolus task, set change, settings upload, programming opportunity, PCA initiation, interruption, or user-year). Endpoints are conservative: lower bound inclusive, upper bound exclusive (e.g., 10<sup>&minus;5</sup> per use = Level 3). Per-use and per-year columns are never swapped. Events with no per-use denominator (sensor/firmware faults, ageing) take a per-device-year basis.</p>
+  <p><strong>Conversions &amp; Gate Algebra:</strong> (1) Convert every basic event to the top event's exposure basis <em>before</em> combining in gates. (2) Annual conversion: <span class="mono">P_year = 1 &minus; (1 &minus; p)^n</span>; use <span class="mono">n&middot;p</span> only when <span class="mono">n&middot;p</span> is small (<span class="mono">n&middot;p</span> is an expected count, not a probability; record <span class="mono">n</span> with source/quality). (3) Never treat per-initiation as per-year, or per-programming-opportunity as per-infusion. (4) <strong>AND gates:</strong> <span class="mono">P_AND = &Pi; p_i</span> only if independent; shared/common causes must use the same event ID and feed an OR gate above the AND gate they bypass (CCF). (5) <strong>OR gates:</strong> Use exact formula <span class="mono">P_OR = 1 &minus; &Pi;(1 &minus; p_i)</span> whenever any conditional <span class="mono">p_i &gt; 0.01</span>. (6) <strong>Unknown data:</strong> Record as <em>Unknown</em>; state source-backed range (low/central/high) or label <em>ASM</em>; never assign acceptable by default; record <span class="mono">Event | Basis | Value/Range | Source | Quality (given/reported/assumed/unknown)</span>.</p>
+
+  <h2>5. Declared 5 &times; 5 Risk Matrix &amp; Acceptability Policy</h2>
+  <div class="grid-55-45">
+    <div>
+      <table class="matrix-table">
+        <thead><tr><th style="width:20%">Sev. &darr; / Prob &rarr;</th><th class="center" style="width:16%">1 Impr.</th><th class="center" style="width:16%">2 Remote</th><th class="center" style="width:16%">3 Occas.</th><th class="center" style="width:16%">4 Prob.</th><th class="center" style="width:16%">5 Freq.</th></tr></thead>
+        <tbody>
+          <tr><td class="bold">5 Catastrophic</td><td class="una">Unacceptable</td><td class="una">Unacceptable</td><td class="una">Unacceptable</td><td class="una">Unacceptable</td><td class="una">Unacceptable</td></tr>
+          <tr><td class="bold">4 Critical</td><td class="red">Further red.</td><td class="red">Further red.</td><td class="red">Further red.</td><td class="una">Unacceptable</td><td class="una">Unacceptable</td></tr>
+          <tr><td class="bold">3 Serious</td><td class="acc">Acceptable*</td><td class="red">Further red.</td><td class="red">Further red.</td><td class="red">Further red.</td><td class="una">Unacceptable</td></tr>
+          <tr><td class="bold">2 Minor</td><td class="acc">Acceptable</td><td class="acc">Acceptable</td><td class="red">Further red.</td><td class="red">Further red.</td><td class="red">Further red.</td></tr>
+          <tr><td class="bold">1 Negligible</td><td class="acc">Acceptable</td><td class="acc">Acceptable</td><td class="acc">Acceptable</td><td class="red">Further red.</td><td class="red">Further red.</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:6.5pt; color:#4a5568;">*Serious + Improbable acceptable only with traceable evidence, verified controls, and written residual-risk decision.</div>
+    </div>
+    <div>
+      <p><strong>Policy Boundaries (Declared Project Policy):</strong></p>
+      <ul>
+        <li><strong>Unacceptable:</strong> All Catastrophic (S5), Critical at Probable/Frequent (S4&times;P4–5), and Serious at Frequent (S3&times;P5). Mandatory risk reduction required.</li>
+        <li><strong>Further Reduction Required:</strong> Critical at Improbable–Occasional (benefit–risk required if residual remains), Serious at Remote–Probable, Minor at Occasional–Frequent, Negligible at Probable–Frequent.</li>
+        <li><strong>Acceptable:</strong> Lower-severity/low-probability cells; still requires traceable evidence and documented residual-risk sign-off.</li>
+        <li><strong>Key Rules:</strong> Unknown probability is never acceptable. Lowering probability or improving detection does <em>not</em> lower Severity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-tag">
+    <span>SafeDose &middot; R0 Risk Management Plan v1.1 SIGNED</span>
+    <span>Common Core (1 of 2) &middot; Page 1 of 5</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: COMMON CORE PART 2 ===================== -->
+<div class="page page-break">
+  <h2>6. FMEA / URRA 10-Point S, O, D Scales, Severity Override &amp; FMEA vs. FTA</h2>
+  <p>Applies identically to <strong>use errors</strong> and <strong>technical/accessory failures</strong>. <strong>RPN = S &times; O &times; D (1–1000)</strong> ranks work only; a low RPN never hides a severe hazard and lower D never proves lower harm probability. <strong>Severity Override:</strong> Every row with <strong>S &ge; 9</strong> requires at least one <strong>design-level control</strong> (ISO 14971 L1 inherent safety by design or L2 built-in protective measure) regardless of RPN; L3 warnings/labels/training alone fail. <strong>FMEA vs. FTA:</strong> O is an ordinal rank (O=5 is NOT 5%); FTA inputs are probabilities with exposure units—never equate or multiply O with P. Revised scores (S', O', D', RPN') remain tagged <em>PROJECTED</em> until verified.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:4%">Pt</th><th style="width:32%">Severity (S) — Worst Plausible Harm (R0 Lvl)</th><th style="width:33%">Occurrence (O) — Ordinal Rank + Tag [T/R/SD/J]</th><th style="width:31%">Detection (D) — Current Design (Higher = Poorer)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="center bold">1</td><td><strong>Negligible (L1):</strong> No perceptible effect; passes without action.</td><td><strong>Almost impossible:</strong> Physically blocked or multiple independent failures [J/T].</td><td><strong>Certain:</strong> Design physically prevents error or non-overridable interlock stops it.</td></tr>
+      <tr><td class="center bold">2</td><td><strong>Negligible (L1):</strong> Transient, self-limiting symptom; no action.</td><td><strong>Very rare:</strong> No known comparable case; &ge;2 independent safeguards must fail [SD/J].</td><td><strong>Almost certain:</strong> Immediate auto-alert or hard stop; cannot dismiss without fixing cause.</td></tr>
+      <tr><td class="center bold">3</td><td><strong>Minor (L2):</strong> Short mild issue noticed/fixed with no symptoms.</td><td><strong>Rare:</strong> Isolated reports under unusual conditions [R/SD].</td><td><strong>Very likely:</strong> Mandatory confirmation or prominent auto-alert; careful user catches.</td></tr>
+      <tr><td class="center bold">4</td><td><strong>Minor (L2):</strong> Self-managed temporary harm (e.g., oral glucose).</td><td><strong>Unlikely:</strong> Occasional comparable reports; &ge;1 safeguard fails [R/SD].</td><td><strong>Likely:</strong> Clear auto-alert exists but dismissible in one tap; motivated user acts.</td></tr>
+      <tr><td class="center bold">5</td><td><strong>Serious (L3):</strong> Needs professional treatment; same-day discharge.</td><td><strong>Occasional:</strong> Small share of uses; safeguards easily defeated [T/R].</td><td><strong>Possible:</strong> Cue exists (small icon, IFU warning) but low salience; easily missed.</td></tr>
+      <tr><td class="center bold">6</td><td><strong>Serious (L3):</strong> Urgent treatment / extended inpatient stay; full recovery.</td><td><strong>Moderate:</strong> Significant minority meet it; error easy, weak safeguards [T/R].</td><td><strong>Doubtful:</strong> Detection requires navigating to a secondary screen/status menu.</td></tr>
+      <tr><td class="center bold">7</td><td><strong>Serious (L3):</strong> Unplanned hospital admission (DKA, naloxone); recovery expected.</td><td><strong>Frequent:</strong> Most users meet it at least once over device life [T].</td><td><strong>Unlikely:</strong> No prompt; relies on user vigilance, mental math, or cross-checking.</td></tr>
+      <tr><td class="center bold">8</td><td><strong>Serious (L3):</strong> ICU / major intervention; slow/uncertain recovery, no perm. impairment.</td><td><strong>High:</strong> Majority of step executions without a strong safeguard [T].</td><td><strong>Very unlikely:</strong> No automatic cue; relies on another person, later check, or audit.</td></tr>
+      <tr class="unk-row"><td class="center bold">9</td><td><strong>Critical (L4, OVERRIDE):</strong> Life-threatening or permanent impairment.</td><td><strong>Very high:</strong> Design almost guarantees error by first-time user [J+audit].</td><td><strong>Extremely unlikely:</strong> Detectable only once clinical harm begins to manifest.</td></tr>
+      <tr class="unk-row"><td class="center bold">10</td><td><strong>Catastrophic (L5, OVERRIDE):</strong> Death or permanent total disability.</td><td><strong>Almost certain:</strong> Design invites/requires wrong action; no barrier [IFU/audit].</td><td><strong>None:</strong> No mechanism for user, device, or safeguard to detect before harm.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Team Roles, Responsibilities &amp; Required Review Matrix (Section 3 of Brief)</h2>
+  <table>
+    <thead><tr><th style="width:17%">Role &amp; Member (ID)</th><th style="width:27%">R0 Shared Duty</th><th style="width:34%">Lead Tasks (M1 / M2 / M3)</th><th style="width:22%">Required Peer Reviews</th></tr></thead>
+    <tbody>
+      <tr><td><strong>R1 Mohamed Badawy</strong> (91240644)</td><td>Use &amp; Context: boundaries &amp; units</td><td><strong>SP.1</strong> (w/ R6), <strong>K1</strong>, <strong>F2</strong> (evidence), <strong>PCA-4</strong> (FTA)</td><td>Reviews K3, F3/F4a, PCA-3</td></tr>
+      <tr><td><strong>R2 Rowida Reda</strong> (91240303)</td><td>Design Principles: matrix &amp; override</td><td><strong>K2</strong>, <strong>F4b</strong> (FTA + quant), <strong>PCA-5</strong> (URRA)</td><td>Reviews SP.1, K6, F1(R6), F2, F3/F4a, PCA-6; Check (d)</td></tr>
+      <tr><td><strong>R3 Ziad Osama</strong> (91240310)</td><td>Hazard Analyst &amp; <strong>R0 Coordinator</strong></td><td><strong>R0</strong> coord., <strong>K3</strong>, <strong>F3 &amp; F4a</strong>, <strong>PCA-3</strong></td><td>Reviews SP.1, K1, F2, F4b, PCA-4; Check (b)</td></tr>
+      <tr><td><strong>R4 Aya Abdellatef</strong> (91240199)</td><td>Fault Tree: FTA rules &amp; conversions</td><td><strong>K4</strong>, <strong>F1</strong> (use spec, workflow, input), <strong>PCA-2</strong></td><td>Reviews K5, F1(R6), F5/F6, PCA-1, PCA-5; Check (c)</td></tr>
+      <tr><td><strong>R5 Menna Atef</strong> (91240790)</td><td>FMEA: 10-pt S/O/D &amp; override</td><td><strong>K5</strong>, <strong>F5</strong> (prototype coord.) &amp; <strong>F6</strong>, <strong>PCA-1</strong></td><td>Reviews K4, F1(R4), F4b, PCA-2</td></tr>
+      <tr><td><strong>R6 Nada Mostafa</strong> (91240813)</td><td>Risk Control &amp; File Coordinator</td><td><strong>SP.1</strong>, <strong>K6</strong>, <strong>K7</strong>, <strong>F1</strong>(audit/reqs), <strong>M2 Matrix</strong>, <strong>F7</strong>, <strong>PCA-6/7</strong>, <strong>INT</strong></td><td>Reviews K2, F1(R4), F5/F6; Check (a) coord.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Evidence, Verification, Post-Market Feedback &amp; Record-Keeping Governance</h2>
+  <ul>
+    <li><strong>Evidence Tags (Claim = Label + Source + Section):</strong> <strong>DOC</strong> (supplied D1–D8, IFUs, X1–X12—fictional teaching evidence, never assumed error-free); <strong>EXT</strong> (real MAUDE, recalls, guidance, literature in shared register E01+ with URL, access date, report ID; counts never become FTA probs or O scores); <strong>ASM</strong> (team judgment/simulated input; state value/range, reason, owner; missing = <em>Unknown</em>). <strong>Conflicts:</strong> Record both sources and rationale; if any guide conflicts with the Brief, the Brief governs.</li>
+    <li><strong>4 Verification Checks (checker &ne; author; logged in matrix/review):</strong> (a) Control verified in prototype/IFU (<em>task reviewer: R2 for K6, R4 for F5</em>; else stays PROJECTED); (b) Every requirement/control traces through FTA to H-ID/E-ID (<em>R3</em>); (c) Evaluation task matches hazard conditions &amp; pre-written criteria (<em>R4 for F6; task reviewer M1/M3</em>); (d) Residual-risk decision obeys R0 matrix, S&ge;9 override, &amp; unknown-data rules (<em>R2 w/ R3</em>).</li>
+    <li><strong>Reviews, Feedback (6 Steps) &amp; Reopening Triggers:</strong> Weekly signed 1-page team log + half-page cross-reviews (&ge;2 substantive issues resolved) + 4 documented Design Reviews (M1 end, M2 DR1 pre-eval, M2 DR2 post-change-card, M3 end; rotating challenge role revising &ge;1 assumption). <strong>6-Step Feedback:</strong> (1) Receive D7/MAUDE/X12/G1–G5/test finding &rarr; (2) Log source, event vs received date &amp; DOC/EXT/ASM tag &rarr; (3) Match to existing/new hazard (deduplicate) &rarr; (4) Update hazard record &amp; IDs (history never deleted) &rarr; (5) Reassess via R0 (tag <em>PROJECTED</em>) &rarr; (6) Log change, reviewer &amp; update matrix. <strong>Reopen triggers:</strong> new harm &ge; S9, repeated complaint pattern, change card, or SW/IFU revision.</li>
+    <li><strong>Record-Keeping &amp; IDs:</strong> Format <span class="mono">Module_TaskID_Title_vX.Y_date</span>. Distinguish roles (<span class="mono">R1–R6</span>) from M2 requirements (<span class="mono">R01+</span> with leading zero). Use uniform IDs (<span class="mono">HC-, E01+, H-, R01+, C-, T1–T6, U-, TE-, PA/PB/PC</span>). Preserve signed PDF read-only alongside editable files.</li>
+  </ul>
+
+  <h2>9. Change Log &amp; Personal Team Approval (Must Be Signed Personally Before Scoring)</h2>
+  <div class="grid-55-45">
+    <div>
+      <table>
+        <thead><tr><th style="width:12%">Role</th><th style="width:32%">Member Name</th><th style="width:17%">ID</th><th style="width:21%">Status</th><th style="width:18%">Date</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td>Mohamed Badawy</td><td>91240644</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+          <tr><td>R2</td><td>Rowida Mohamed Reda</td><td>91240303</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+          <tr><td>R3</td><td>Ziad Osama Ismail</td><td>91240310</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+          <tr><td>R4</td><td>Aya Emad Abdellatef</td><td>91240199</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+          <tr><td>R5</td><td>Menna Atef</td><td>91240790</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+          <tr><td>R6</td><td>Nada Mostafa</td><td>91240813</td><td><strong>Approved (Personal)</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th style="width:14%">Ver.</th><th style="width:24%">Date</th><th>Summary of Revision</th></tr></thead>
+        <tbody>
+          <tr><td class="bold">v0.1–0.9</td><td>Pre-14 Nov 2026</td><td>Role drafts (R1,R2,R4,R5,R6) merged by R3 into core + 3 annexes.</td></tr>
+          <tr><td class="bold">v1.0</td><td>14 Nov 2026</td><td>Interim draft archived untouched (dates blank; &gt;5pp; scale/S-O-D gaps).</td></tr>
+          <tr><td class="bold">v1.1</td><td>02 Dec 2026</td><td>Audit-fixed: exact Appendix A prob scale, full 10-pt S/O/D scales, 5-page fit, CCF/OR rule, full governance &amp; personal sign-off before scoring.</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:6.5pt; color:#4a5568;"><strong>Immutable Rule:</strong> Signed v1.1 PDF is read-only. Future changes require dated v1.2+ signed by all 6 members.</div>
+    </div>
+  </div>
+
+  <div class="page-tag">
+    <span>SafeDose &middot; R0 Risk Management Plan v1.1 SIGNED</span>
+    <span>Common Core (2 of 2) &middot; Page 2 of 5</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: ANNEX A — KESTRELDOSE K3 ===================== -->
+<div class="page page-break">
+  <div class="annex-banner">
+    <div class="atitle">ANNEX A — KESTRELDOSE K3 AUTOMATED INSULIN DELIVERY SYSTEM</div>
+    <div class="ameta">Module 1 &middot; 22 Marks &middot; Manufacturer Pre-Freeze Review (Talvera Biomedical)</div>
+  </div>
+
+  <p><strong>Intended Use &amp; Scope (DOC, D1–D2; IFU §1–§2):</strong> Subcutaneous U-100 rapid-acting insulin delivery (Auto Mode + Manual Mode) for type 1 diabetes in persons aged &ge; 7 years (ages 7–13 require caregiver assistance) across home, school, work, and travel settings. Five distributed user-integrated components must be analysed together (Notes §1.1).</p>
+
+  <h2>A1. System Boundary Table (KestrelDose K3)</h2>
+  <table>
+    <thead><tr><th style="width:24%">Component / Interface</th><th style="width:11%">Status</th><th style="width:49%">Inclusion / Boundary Justification</th><th style="width:16%">Source</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">K3 Insulin Pump</td><td><span class="badge b-in">Inside</span></td><td>Delivers basal/bolus insulin; touchscreen, swipe wheel, 25 U default cap, mode icon, buzzer/vibrate.</td><td>D1, D3; IFU §2, §6</td></tr>
+      <tr><td class="bold">KestrelFlow Infusion Set &amp; Reservoir</td><td><span class="badge b-in">Inside</span></td><td>3.0 mL reservoir, 60/110 cm tubing, 6/9 mm cannula; Rewind, Fill Tubing (30 U max) &amp; Fill Cannula are critical tasks.</td><td>D1, D3; IFU §4</td></tr>
+      <tr><td class="bold">KS10 CGM Sensor</td><td><span class="badge b-in">Inside</span></td><td>10-day wear, 2-hr warm-up, BLE link, 9.0% MARD; drives Auto Mode basal/corrections &amp; low alerts.</td><td>D1; IFU §5</td></tr>
+      <tr><td class="bold">KestrelDose Smartphone App</td><td><span class="badge b-in">Inside</span></td><td>Mirrors alerts, sends remote bolus (60 s timeout / retry hazard), sets display units &amp; Sync Quiet Hours.</td><td>D1, D3; IFU §3.3, §6.4, §8</td></tr>
+      <tr><td class="bold">Smartphone Hardware &amp; OS (iOS/Android)</td><td><span class="badge b-if">Interface</span></td><td>Not manufactured by Talvera, but OS Critical Alerts permission, Do-Not-Disturb, BLE &amp; Android battery optimization directly control alert delivery &amp; app closure.</td><td>D3.5–3.6; IFU §3.2, §8.2; Notes §1.1</td></tr>
+      <tr><td class="bold">Kestrel Clinic Web Portal</td><td><span class="badge b-in">Inside</span></td><td>Clinicians upload basal/CR/ISF/target without explicit unit tag; pump displays generic "7 changes. Accept?".</td><td>D1, D3.4; IFU §9.1</td></tr>
+      <tr><td class="bold">Follow App &amp; Training Mode</td><td><span class="badge b-in">Inside</span></td><td>Part of manufacturer software ecosystem; caregiver monitoring (delayed alerts) and simulated UI mode risk.</td><td>D1, D3.8; IFU §9.2–9.3</td></tr>
+      <tr><td class="bold">Insulin Vial, Storage &amp; Home/School/Travel Context</td><td><span class="badge b-if">Interface</span></td><td>Heat &gt; 37–40 &deg;C degrades insulin (TE-K2); time-zone clock drift, MRI/X-ray, hospital admission, caregiver handoff.</td><td>IFU §4 C-04, §10–§11</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Explicit Distributed-System Decision (Brief Sec. 4.1):</strong> The <strong>KestrelDose App</strong> and <strong>Kestrel Clinic Portal</strong> are <strong>Inside</strong> because they directly command insulin delivery, display glucose units, and upload dosing parameters. The user's <strong>Smartphone Hardware &amp; OS</strong> are analysed as a mandatory <strong>External Interface</strong> because OS-level permissions and background killing defeat redundant alerts and cause unconfirmed remote boluses. Excluding any of these removes real causal branches from K3, K4, and K5.
+  </div>
+
+  <h2>A2. Exposure Bases, Denominators &amp; Fault-Tree Rules (Module 1)</h2>
+  <table>
+    <thead><tr><th style="width:28%">Event Type / Task</th><th style="width:26%">Exposure Basis (Denominator)</th><th style="width:24%">Dossier D8 Conversion Input</th><th style="width:22%">Notes &amp; FTA Tree</th></tr></thead>
+    <tbody>
+      <tr><td>Pump bolus entry error (I1)</td><td>per pump bolus</td><td>3 pump boluses/day = 1,095/yr</td><td>TE-K1 (convert to /user-yr)</td></tr>
+      <tr><td>Duplicate remote bolus (I2)</td><td>per remote-bolus opportunity</td><td>2 remote boluses/day = 730/yr</td><td>TE-K1 (includes retry)</td></tr>
+      <tr><td>Fill Tubing while connected (I3)</td><td>per set change</td><td>122 set changes/user-yr</td><td>TE-K1; critical task K5(a)</td></tr>
+      <tr><td>Wrong-unit clinic upload (I4)</td><td>per settings upload</td><td>3 uploads/user-yr</td><td>TE-K1 (portal &rarr; app &rarr; pump)</td></tr>
+      <tr><td>CGM false-high &gt;30 min (I5) / HW fault (I6)</td><td>per user-year (direct annual rate)</td><td>Already per user-yr (no n multiplier)</td><td>TE-K1 (12,000 users yr 1)</td></tr>
+      <tr><td>Device limits (G1–G3) &amp; Alert/CCF1 (H1–H4)</td><td>per demand (conditional)</td><td>G1=0.70, G2=0.20, G3=0.01; H2&middot;H3+CCF1</td><td>Conditional: use exact OR &gt;0.01</td></tr>
+      <tr><td>Top Event TE-K1 (Severe Level 3 Hypoglycaemia)</td><td>per user-year (&amp; count /12,000 users)</td><td>Harm given I,G,H: P2 = 0.30</td><td>Full quantified tree in K4</td></tr>
+      <tr><td>Top Event TE-K2 (DKA from interruption)</td><td>Qualitative tree only (no prob. sum)</td><td>6 causes: occl, dislodg, empty, batt, Auto&rarr;Man, heat</td><td>MCS listed in K4.6</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A3. Module 1 Specific Governance, D7 Post-Market Feedback &amp; Cross-Checks</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Module 1 Lead &amp; Review Assignments</h3>
+      <ul>
+        <li><strong>K1</strong> Use Spec &amp; FUS-K3-02 Critique: Lead <strong>R1</strong> | Reviewer <strong>R3</strong></li>
+        <li><strong>K2</strong> Priorities, 16+ Violations, Staircase, D6 Audit: Lead <strong>R2</strong> | Reviewer <strong>R6</strong></li>
+        <li><strong>K3</strong> 15+ Hazard Chains, 5 P1/P2 Est., Trap: Lead <strong>R3</strong> | Reviewer <strong>R1</strong></li>
+        <li><strong>K4</strong> TE-K1 Quant FTA &amp; TE-K2 Qual FTA: Lead <strong>R4</strong> | Reviewer <strong>R5</strong></li>
+        <li><strong>K5</strong> HTA (3 tasks, adult+9yo) &amp; 18+ URRA: Lead <strong>R5</strong> | Reviewer <strong>R4</strong></li>
+        <li><strong>K6</strong> Controls, Re-est TE-K1, Benefit-Risk: Lead <strong>R6</strong> | Reviewer <strong>R2</strong></li>
+        <li><strong>K7</strong> DRB Memo (2 pp) &amp; Short Review: <strong>Whole Team (R6 coord.)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3>K3 Critical Rules &amp; D7 Feedback Link</h3>
+      <ul>
+        <li><strong>D7 Denominator:</strong> Predecessor K2 had 18,400 users &times; 2 yr = <strong>36,800 user-years</strong>; every assumption linking K2 complaints to K3 P1/P2 must be stated explicitly.</li>
+        <li><strong>Mandatory K3-K4-K5 Link:</strong> Every K3 chain ending in severe hypoglycaemia must map to a K4 basic event or K5 URRA row (or document explicit exclusion).</li>
+        <li><strong>S &ge; 9 Override:</strong> Every insulin over-delivery/DKA row with S &ge; 9 requires L1/L2 design control—IFU warnings (47 in Doc 2) alone are rejected.</li>
+        <li><strong>CCF1 Rule:</strong> Model Sync Alert Settings (88% ON) as a common-cause basic event defeating both pump (H2) and phone (H3) alerts via an OR gate above H2 AND H3.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-tag">
+    <span>SafeDose &middot; R0 Risk Management Plan v1.1 SIGNED</span>
+    <span>Annex A: KestrelDose K3 &middot; Page 3 of 5</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 4: ANNEX B — FORMAFLOW F200 ===================== -->
+<div class="page page-break">
+  <div class="annex-banner">
+    <div class="atitle">ANNEX B — FORMAFLOW F200 VOLUMETRIC INFUSION PUMP (SW 1.4)</div>
+    <div class="ameta">Module 2 &middot; 42 Marks &middot; Hospital Interface Investigation, Redesign &amp; Evaluation (Al Noor Hospital)</div>
+  </div>
+
+  <p><strong>Intended Use &amp; Scope (DOC, Brief §1.4, §7; F200 IFU §1–§2):</strong> Single-channel linear peristaltic volumetric pump for adult inpatient primary IV infusion (mL/h or mg/h; Basic or Library profile; Live or Demo mode) across wards &amp; intrahospital transport (48 pumps). Excludes neonatal/pediatric, insulin, PCA, secondary/bolus, home, MRI, and real clinical drug-dose prescribing (Drug A/B are fictitious).</p>
+
+  <h2>B1. System Boundary Table (FormaFlow F200)</h2>
+  <table>
+    <thead><tr><th style="width:24%">Component / Interface</th><th style="width:11%">Status</th><th style="width:49%">Inclusion / Boundary Justification</th><th style="width:16%">Source</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">F200 Pump, UI, Keys &amp; SW 1.4</td><td><span class="badge b-in">Inside</span></td><td>Adjacent unguarded START/STOP keys, generic "OK?" prompts, persistent READY header, 20 s silent entry timeout, value retention across NEW CASE.</td><td>IFU §3, §5, §6, §7</td></tr>
+      <tr><td class="bold">F200 SET 01 Admin. Set &amp; Approved Accessories</td><td><span class="badge b-in">Inside</span></td><td>Top-to-bottom tubing channel, locators, door/latch interlock, air-in-line &amp; downstream occlusion sensors.</td><td>IFU §2, §4</td></tr>
+      <tr><td class="bold">Look-Alike / Unapproved Sets on Trolley</td><td><span class="badge b-if">Interface</span></td><td>Not an F200 component, but mechanical fit does not prove compatibility; wrong-set loading &amp; G5 change card analysed.</td><td>Brief §7, §8 F7; IFU §2</td></tr>
+      <tr><td class="bold">Basic &amp; Library Profiles + Advisory Limits</td><td><span class="badge b-in">Inside</span></td><td>All medication limits are soft/overridable via CONTINUE without reason code; Library workaround to Basic.</td><td>IFU §6; Brief §7</td></tr>
+      <tr><td class="bold">Alarms, Audio Silence &amp; Audio Off</td><td><span class="badge b-in">Inside</span></td><td>3 s SILENCE hold disables audio permanently across NEW CASE &amp; power cycles with only small crossed-speaker icon; no auto-rearm.</td><td>IFU §3, §8</td></tr>
+      <tr><td class="bold">Power, Battery &amp; Transport Interfaces</td><td><span class="badge b-in">Inside</span></td><td>4 battery bars estimate charge without runtime or battery-health/age; no auto-resume on power-up.</td><td>IFU §2, §9</td></tr>
+      <tr><td class="bold">Status Details &amp; History Screens (Handover)</td><td><span class="badge b-in">Inside</span></td><td>Unit, conc., calc. mL/h &amp; audio buried in STATUS &gt; DETAILS; no dedicated handover screen; 20-event History lacks old/new values &amp; operator ID.</td><td>IFU §3, §9</td></tr>
+      <tr><td class="bold">Service/Cleaning Design &amp; Interfaces</td><td><span class="badge b-in">Inside</span></td><td>Exterior cleaning tolerances, annual clinical-engineering test &amp; impact inspection interface (Brief §4.1).</td><td>IFU §10</td></tr>
+      <tr><td class="bold">Orders, Bag Labels, Nursing/Cleaning Practice</td><td><span class="badge b-if">Interface</span></td><td>Handwritten/EHR orders (mL/h vs mg/h), 30 s interruptions, alarm fatigue, shift handover, hospital cleaning/PM practice.</td><td>Brief §7, §7.1; IFU §10</td></tr>
+      <tr><td class="bold">Hospital IT / EHR Network</td><td><span class="badge b-out">Outside</span></td><td>No network, order-import, or barcode hardware exists on baseline F200 SW 1.4. <em>Revisit boundary if hardware changes.</em></td><td>IFU §1, §11</td></tr>
+    </tbody>
+  </table>
+
+  <h2>B2. Exposure Bases, Denominators &amp; Teaching Dataset Scope (Module 2)</h2>
+  <table>
+    <thead><tr><th style="width:29%">Event Type / Tree</th><th style="width:27%">Exposure Basis (Denominator)</th><th style="width:44%">Modeling &amp; Evidence Constraint</th></tr></thead>
+    <tbody>
+      <tr><td>F4b Tree 1: Incorrect programmed setting reaches admin.</td><td>per programming opportunity</td><td>One complete instance entering/editing infusion parameters; baseline U=A&cap;B, V=C&cap;D, T=U&cup;V (/10,000 opps).</td></tr>
+      <tr><td>F4b Conditional check failures: P(B|A), P(D|C) &amp; P(H|T)</td><td>per unsafe entry / per unsafe setting</td><td>B|A=0.25 &amp; D|C=0.40 conditional on wrong entry/context; P(harm | unsafe setting reached admin) H|T=0.10.</td></tr>
+      <tr><td>F4b Tree 2: Undetected interruption (&gt;5 min case limit)</td><td>per infusion / per interruption event</td><td>Interruption occurs per infusion; failure to detect &amp; recover is per interruption event (never add Tree 1 &amp; Tree 2!).</td></tr>
+      <tr><td>F4b Quantitative Teaching Dataset</td><td>per programming opportunity (Branch 1)</td><td>Classroom probability logic dataset only—NOT MAUDE data, NOT hospital counts, and NOT per user-year.</td></tr>
+      <tr><td>F2 Real Evidence &amp; F6 Classroom Evaluation</td><td>Qualitative / formative surrogate counts</td><td>MAUDE FRN records identify mechanisms, NOT P1. F6 surrogate student error rates cannot replace clinical probabilities.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>B3. Module 2 Workstreams, Reviews, Traceability &amp; Baseline Lock</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Module 2 Workstream Leads &amp; Required Review Partners</h3>
+      <ul>
+        <li><strong>F1a</strong> Use Spec, Workflow (&ge;12 steps), Input (&ge;3 roles): Lead <strong>R4</strong> | Partners <strong>R6, R5</strong></li>
+        <li><strong>F1b</strong> 8-Principle Audit &amp; Prioritized Reqs (R01+): Lead <strong>R6</strong> | Partners <strong>R4, R2</strong></li>
+        <li><strong>F2</strong> Shared Protocol Search (&ge;8 MAUDE FRN, &ge;2 recalls, &ge;1 real IFU): Lead <strong>R1</strong> | Partners <strong>R3, R2</strong></li>
+        <li><strong>F3 &amp; F4a</strong> Hazard Register (&ge;18) &amp; FMEA (&ge;18): Lead <strong>R3</strong> | Partners <strong>R1, R2</strong></li>
+        <li><strong>F4b</strong> Two Fault Trees &amp; 6 Quant Calcs: Lead <strong>R2</strong> | Partners <strong>R3, R5</strong></li>
+        <li><strong>F5 &amp; F6</strong> Redesign, Prototype, IFU &amp; Eval (&ge;72 trials): Lead <strong>R5</strong> | Partners <strong>R4, R6</strong></li>
+        <li><strong>F7</strong> Change Card (G1–G5 post-DR1) &amp; Final Rec: <strong>Whole Team (R6 coord.)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Critical Module 2 Integrity Rules</h3>
+      <ul>
+        <li><strong>Baseline Lock (Brief §7.2):</strong> Baseline prototype MUST faithfully reproduce Document 3 (F200 IFU Rev A, SW 1.4) including all flaws—never silently improve baseline.</li>
+        <li><strong>Master Traceability (Appendix D):</strong> Managed by R6 using one unified ID chain: <span class="mono">U- &rarr; Principle &rarr; E- &rarr; H- &rarr; FMEA &rarr; FTA &rarr; R01+ &rarr; C- &rarr; Screen &rarr; Verif &rarr; T1–T6 &rarr; Result &rarr; Residual</span>.</li>
+        <li><strong>Two Design Reviews:</strong> DR1 after F4b before F6 evaluation; DR2 after F7 Change Card (G1–G5) reassessment.</li>
+        <li><strong>R1–R6 vs R01+:</strong> Always format requirements with leading zeros (<span class="mono">R01, R02...</span>) to avoid confusion with Role codes (<span class="mono">R1–R6</span>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-tag">
+    <span>SafeDose &middot; R0 Risk Management Plan v1.1 SIGNED</span>
+    <span>Annex B: FormaFlow F200 &middot; Page 4 of 5</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 5: ANNEX C — NORTHGATE PCA-500 ===================== -->
+<div class="page page-break">
+  <div class="annex-banner">
+    <div class="atitle">ANNEX C — NORTHGATE PCA-500 PATIENT-CONTROLLED ANALGESIA PUMP</div>
+    <div class="ameta">Module 3 &middot; 20 Marks &middot; Backward Adverse-Event Investigation (Westbrook University Hospital)</div>
+  </div>
+
+  <p><strong>Scope &amp; Investigation Mandate (DOC, Brief §1.4, §9; Exhibits X1–X12):</strong> Independent clinical-engineering and HFE investigation into a 5&times; morphine overdose (1 mg/mL programmed vs 5 mg/mL syringe installed) on Ward 7B. Scope spans the full clinical PCA workflow from prescription and pharmacy/ADC stocking through programming, double-check, monitoring, proxy visitor access, and post-event handling.</p>
+
+  <h2>C1. System Boundary Table (Northgate PCA-500 &amp; Ward 7B Context)</h2>
+  <table>
+    <thead><tr><th style="width:24%">Component / Interface</th><th style="width:11%">Status</th><th style="width:49%">Inclusion / Boundary Justification</th><th style="width:16%">Source</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">PCA-500 Pump &amp; UI (SW 4.2.1)</td><td><span class="badge b-in">Inside</span></td><td>Concentration screen (reverse-video default 1 mg/mL, shared ENTER key, 1.6 s accept), mass-only review screen (no mL shown), non-independent 2nd-check ENTER prompt.</td><td>X4, X5</td></tr>
+      <tr><td class="bold">Loaded 30 mL Syringe, Compartment &amp; Door</td><td><span class="badge b-in">Inside</span></td><td>Opaque lockable anti-tamper door covers clear compartment; syringe label faces rear of pump, hiding concentration during check.</td><td>X3-b, X5</td></tr>
+      <tr><td class="bold">Drug Library (Adult Ward v2023-11)</td><td><span class="badge b-in">Inside</span></td><td>Pre-selected default concentration (1 mg/mL vs 5 mg/mL) and mass-based dose/4-hr limits (40 mg hard max) calculated from programmed—not actual—conc.</td><td>X3-f, X7</td></tr>
+      <tr><td class="bold">Patient Handset (1.5 m Grey Cord)</td><td><span class="badge b-in">Inside</span></td><td>Part of device; carries zero label or warning against family/visitor proxy pressing.</td><td>X3-c, X3-e, X5</td></tr>
+      <tr><td class="bold">On-Pump Barcode Verification</td><td><span class="badge b-if">Interface</span></td><td>Disabled hospital-wide since 2024 (failed to read replacement labels); <strong>PB2 = 1.0</strong> at baseline. Analysed as a <em>proposed</em> safeguard (0.05 if enabled).</td><td>X3-d, X4, X7</td></tr>
+      <tr><td class="bold">Automated Dispensing Cabinet (ADC)</td><td><span class="badge b-if">Interface</span></td><td>Matrix drawer 2 stocks look-alike 1 mg/mL (A3) &amp; 5 mg/mL (A4) syringes together; open access after interruption.</td><td>X2, X3-a, X3-d, X6</td></tr>
+      <tr><td class="bold">Pharmacy Dispensing, Labelling &amp; Shortage</td><td><span class="badge b-if">Interface</span></td><td>National 1 mg/mL shortage triggered 5 mg/mL substitution in same matrix drawer with visually similar blue-band labels &amp; memo-only control.</td><td>X3-d, X6</td></tr>
+      <tr><td class="bold">Monitoring Equipment &amp; Ward Set-up</td><td><span class="badge b-if">Interface</span></td><td>No direct pump-monitor interlock. Nasal O<sub>2</sub> (2 L/min) masked hypoventilation on SpO<sub>2</sub>; bedside alarm vol 3/10, no central station, only 2 capnographs in PACU.</td><td>X1, X2, X9</td></tr>
+      <tr><td class="bold">Hospital Policy, Staffing &amp; Visitor Access</td><td><span class="badge b-if">Interface</span></td><td>7-patient load, Policy NUR-7.3 weak "independent" check definition, nurse blame/restriction (X10), return to service before investigation (X8).</td><td>X3, X8, X9, X10</td></tr>
+    </tbody>
+  </table>
+
+  <h2>C2. Exposure Bases, Denominators &amp; Detection Path (Module 3)</h2>
+  <table>
+    <thead><tr><th style="width:29%">Event / Gate</th><th style="width:26%">Exposure Basis (Denominator)</th><th style="width:45%">Brief Parameters &amp; Calculation Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Mismatch initiating events (PA1–PA4)</td><td>per PCA initiation</td><td>OR gate: PA1 (8.0e-4) + PA2 (1.0e-3) + PA3 (1.0e-4) + PA4 (1.0e-5). Westbrook = <strong>6,000 initiations/yr</strong>.</td></tr>
+      <tr><td>Pre-start safeguards fail (PB1 &cap; PB2 &cap; PB3)</td><td>per mismatch (conditional)</td><td>AND gate: PB1=0.30, PB2=1.0 (disabled; 0.05 if enabled), PB3=1.0 (mass-based limits blind to conc.).</td></tr>
+      <tr><td>Resp. depression undetected (PC1 &cup; PC2 &cup; PC3)</td><td>per occurrence (conditional)</td><td>OR gate: PC1=0.35, PC2=0.20, PC3=0.15 (&gt;0.01: MUST use exact <span class="mono">1 &minus; &Pi;(1 &minus; p_i)</span>!).</td></tr>
+      <tr><td>Top Event TE-PCA (Opioid Respiratory Arrest)</td><td>per PCA initiation (&amp; /yr &times; 6,000)</td><td><span class="mono">P(TE-PCA) = P(PA) &times; P(PB) &times; P(PC) &times; P2</span>, where <strong>P2 = 0.25</strong> (includes proxy-PCA).</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Documented Detection Path:</strong> Pump delivers opioid &rarr; patient develops hypercapnic hypoventilation &rarr; SpO<sub>2</sub>/RR/sedation monitoring detects or misses deterioration &rarr; staff respond or miss check. <em>No direct pump-to-monitor communication is documented, so none is assumed.</em></p>
+
+  <h2>C3. Module 3 Tasks, Evidence Integrity &amp; Cross-Module Feed</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Module 3 Task Leads &amp; Reviewers</h3>
+      <ul>
+        <li><strong>PCA-1</strong> Morphine Arithmetic, ISO Chain, Timeline, Inconsistencies, X8 Loss: Lead <strong>R5</strong> | Reviewer <strong>R4</strong></li>
+        <li><strong>PCA-2</strong> &ge;10 Principle Violations, P&rarr;Pr&rarr;E, O<sub>2</sub>/SpO<sub>2</sub>: Lead <strong>R4</strong> | Reviewer <strong>R5</strong></li>
+        <li><strong>PCA-3</strong> X10 Critique, Reporting (SFDA/FDA), X11, Just Culture: Lead <strong>R3</strong> | Reviewer <strong>R1</strong></li>
+        <li><strong>PCA-4</strong> TE-PCA Tree, Baseline/Ward/Team Recompute: Lead <strong>R1</strong> | Reviewer <strong>R3</strong></li>
+        <li><strong>PCA-5</strong> 10-Stage Workflow &amp; &ge;15 Process URRA: Lead <strong>R2</strong> | Reviewer <strong>R4</strong></li>
+        <li><strong>PCA-6</strong> Shared MAUDE MEA (&ge;8), openFDA Chart, MedWatch/NCMDR Draft: Lead <strong>R6</strong> | Reviewer <strong>R2</strong></li>
+        <li><strong>PCA-7</strong> Two &le;2-p Memos (PSC &amp; Northgate): <strong>Whole Team (R6 coord.)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Mandatory Module 3 Evidence Rules</h3>
+      <ul>
+        <li><strong>Exact Exhibit Citations:</strong> PCA-2 to PCA-5 must build directly on PCA-1's causal chain and cite exact exhibit numbers (<span class="mono">X1–X12</span>) rather than paraphrasing.</li>
+        <li><strong>Shared Register (SP.1):</strong> PCA-6 shares the search protocol and deduplicated evidence register (<span class="mono">E01+</span>) with F2; real <span class="mono">MEA</span> records only, zero fabricated IDs, and draft regulator report is <em>never submitted</em>.</li>
+        <li><strong>Cross-Module Integration (Sec. 11):</strong> Lessons from M3 (defaults, mass limits, X8 evidence loss, weak double-check) feed directly into M1 &amp; M2 risk files.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-tag">
+    <span>SafeDose &middot; R0 Risk Management Plan v1.1 SIGNED</span>
+    <span>Annex C: Northgate PCA-500 &middot; Page 5 of 5</span>
+  </div>
+</div>
+
+</body>
+</html>
