@@ -1,13 +1,22 @@
-## Task PCA-7 Memo 2: To Northgate Medical (Whole Team | Coord: R6 Nada Mostafa)
+**Memo 2 · Design recommendations to Northgate Medical**
 
-> **Format Limit:** Maximum **2 pages**.
+**Where we agree and differ.** Your response (X11) is right that the pump delivered within specification, and that the hospital sets the library default (X3-f). But “no malfunction” is not “no product issue”. This event needed no fault, only reasonably foreseeable use: a pre-highlighted default, a settings-only check and mass-based limits. A configurable feature that makes a predictable error easy is a risk the manufacturer must evaluate. Warning 14 is information for safety, the weakest level, and cannot stand alone.
 
-**TO:** Post-Market Quality & Risk Management, Northgate Medical  
-**FROM:** Joint Clinical-Engineering & HFE Investigation Team (`Team SafeDose`)  
-**SUBJECT:** PCA-500 Design Recommendations & Request to Revise Risk-Management File (`ISO 14971`)
+**Design recommendations** (each linked to the Chapter 0 principle it applies and the PCA-4 event it acts on):
 
-### 1. Design Recommendations Linked to Chapter 0 Principles
-[TODO: No pre-selected concentration default, mg + mL review display, front-facing visible label window, independent authenticated 2nd-clinician entry, labelled handset, mandatory barcode verification.]
+| **Recommendation**                                                                                                                                      | **Chapter 0 principle**                                         | **Evidence · PCA-4 event**             | **Hierarchy level and reason**                                                            |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|----------------------------------------|-------------------------------------------------------------------------------------------|
+| 1 No pre-selected concentration for high-alert drugs; equal-weight options; confirm action distinct from the ENTER key used on every screen.            | Principles 7 and 8 (compatible design; clear critical controls) | X4 (1.6 s), X5, X7 · PA2               | Level 1. Removes the accepted-default path, so hospitals cannot reintroduce it.           |
+| 2 Second check by independent re-entry of the concentration, with the checker’s identity recorded.                                                      | Principles 5 and 8 (do not rely on vigilance)                   | X3-b, X4 (18:24:03, no identity) · PB1 | Level 2. Replaces a press of ENTER that proves nothing.                                   |
+| 3 Show volume (mL) beside mass on review and running screens, and a concentration-aware cross-check against the syringe.                                | Principles 3 and 8 (perceive; feedback)                         | X5 (mass only), X8 · PB3               | Level 2. Mass limits cannot see a fivefold concentration error; this gives them a way to. |
+| 4 Syringe label visible without unlocking the cover (window or front-facing label).                                                                     | Principles 6 and 8 (real use; perceive)                         | X3-b, X5 · PB1                         | Level 1/2. Makes the real syringe checkable at the pump.                                  |
+| 5 Mandatory barcode verification for high-alert drugs; disabling needs a recorded override that alerts pharmacy; support common supplier label formats. | Principles 6 and 5 (shortages, label changes)                   | X3-d, X7 · PB2                         | Level 2. Our model puts PB2 at 0.05 when enabled, 1.0 when disabled.                      |
+| 6 Handset marked “patient only”; flag repeated presses while the patient is sedated.                                                                    | Principles 3 and 6 (visitors are real users)                    | X3-e, X5, X12 F-3 · proxy PCA, in P2   | Level 2 (alert) and Level 3 (marking).                                                    |
+| 7 Optional link to SpO₂/EtCO₂ monitors so the pump alerts or pauses on a respiratory alarm.                                                             | Principle 6 (real-world demands)                                | X2, X9 · PC2                           | Level 2. Today no pump-to-monitor link is documented.                                     |
+| 8 Event log records user identity and old/new values, and cannot be cleared on return to service.                                                       | Principle 8 (recovery); ISO 14971 clause 10                     | X4, X8                                 | Level 2. Keeps evidence of the kind lost in X8.                                           |
 
-### 2. Formal Request to Revise Risk-Management File (`ISO 14971` Clauses)
-[TODO: Cite supporting ISO 14971 clauses covering post-production information feedback, reasonably foreseeable misuse, risk evaluation, and design-level control hierarchy.]
+**Request to revise your risk-management file.** Please review and revise it under ISO 14971:2019: clause 5.2 (reasonably foreseeable misuse), 5.4 (hazardous situations arising with no fault), 5.5 and 6 (re-estimate and re-evaluate concentration mismatch and proxy PCA), 7.1 (control options in order, with information for safety never the sole control), 7.4 and 7.5 (benefit–risk and new risks), 7.6, 8 and 9, and 10.2–10.4 (collect and review field reports, including user-facility reports such as F-1 to F-4). Update the usability file under IEC 62366-1 to match.
+
+**Please reply within 30 days with** (a) the revised risk-file extract; (b) your reporting and field-action assessment; (c) a timeline for recommendations 1 to 5. Our figures are projections from teaching data, and we do not claim the PCA-500 is unsafe in other settings. The hospital is making its own changes (Memo 1) so that responsibility is shared.
+
+**AI-use disclosure (Brief §15).** Claude (Anthropic) was used to assist with drafting the structure and wording and checking arithmetic against the team files. All outputs were reviewed and verified by the team, with every recommendation, value, and judgment confirmed by R6 and reviewed
