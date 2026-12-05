@@ -24,4 +24,4 @@
 
 ## 3. Gate Decision & Sign-Off
 - **R4 recommendation:** proceed to PCA-7 memos **with the condition** that the PCA-4 baseline level is restated with the dependence sensitivity before the memos quote "Occasional". The final gate decision is recorded by R6 at the meeting.
-- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 [awaiting] | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
+- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 2026-12-05 | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
