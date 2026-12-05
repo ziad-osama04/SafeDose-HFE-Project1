@@ -12,7 +12,21 @@
 - **Suggested Page Limit:** 20–30 pages excluding appendices (incl. 3-page Section 11)
 
 ## Executive Recommendation (`F7` Preview)
-[TODO: R6 Nada — Summarize F200 baseline findings, F2 evidence, F4b quantitative projections (`8.98 -> 1.25 per 10,000`), F6 evaluation results, F7 Change Card impact, and final Proceed / Proceed with Conditions / Redesign decision.]
+**Decision: Proceed with conditions, to further formative evaluation and engineering development only. Not for clinical use or purchase.**
+
+**Baseline findings (F1).** The eight-principle audit of the F200 found baseline features that depend on user memory or attention: NEW CASE clears volume only, so six items stay (R01); rates are shown without a unit (R02); READY looks the same stopped and running, and Demo looks like delivery (R03); holding SILENCE for 3 s turns audio off for later alarms (R04); and a draft is discarded after 20 s without a message (R05). The audit produced 12 ranked requirements, each with a pass level.
+
+**Evidence (F2) and hazards (F3, F4a).** Real MAUDE and recall records (E01 onward) were used only to identify hazards, not to estimate probabilities. Several F200 chains have severity 5.
+
+**Quantitative projection (F4b).** In the teaching-data model, the baseline path to a wrong-concentration or wrong-state delivery is **8.98 per 10,000**; with the F5 redesign it is projected at **1.25 per 10,000**. These are invented teaching values, not measured results.
+
+**Evaluation (F6).** R5's prototype v2.1 passed 26 of 26 browser checks, but this is the author's own check, not independent verification, and **no real participant sessions have been run**.
+
+**Change Card G1 (F7).** The card challenges the assumption of one familiar concentration per drug: a habitual 2.0 mg/mL can be typed for a 4 mg/mL container. The updates add a wrong-value case to the hazard and FMEA rows, require concentration to be entered from the current container label, add library versioning, add a new event to F4b path V, and add two evaluation tasks. In an illustrative sensitivity run (assumption only) the G1 stress case without a new control is 2.60 per 10,000, and with the new control it is 1.00 per 10,000.
+
+**Why not "proceed" and why not "redesign".** The redesign addresses the main baseline mechanisms by design, but its effect has not been shown with real users or bench tests. No S5 risk is accepted: wrong concentration, unheard alarm and set incompatibility stay not acceptable until verified. Conditions: real formative sessions with at least six participants, then correction and retest of critical errors; new-alarm-during-silence and G1 behaviour specified and tested; a decision on set compatibility, history and remote alarm; and independent engineering verification of flow, alarms and battery. If a condition cannot be met, return to redesign.
+
+**Consistency with Module 1.** K7 recommends return for redesign because the K3 is three months from release. F7 recommends proceeding with conditions because the F200 case is a decision about further development, not a release. Both follow the same rule and stop at the first unmet condition.
 
 
 ---
@@ -1015,19 +1029,20 @@ Reading: in the stress case path V (0.0018) exceeds path U (0.0008), so the larg
 > **Format Target:** **3 pages** across all three infusion-device risk files (`M1 K3`, `M2 F200`, `M3 PCA-500`). Minimum **6 bidirectional lessons** (>=2 in each direction) naming exact risk-file changes!
 
 ### 1. Module 3 (PCA-500) -> Module 1 (KestrelDose K3) (`>=2` Lessons)
-1. [TODO: Lesson + Exact change to M1 risk file (HC-, R01+, C-, or probability estimate)]
-2. [TODO: Lesson + Exact change to M1 risk file]
+1. **A limit that can be overridden without a trace is not a barrier (PCA-6, E26).** On an Alaris PCA pump a setting overrode two soft limits 15 times in one day and nothing escalated; the manufacturer found no malfunction. **Change to the M1 risk file:** K6-1c (clinician-set maximum bolus) gets an added requirement that every override is logged and repeated overrides raise an alert to the clinic; the K6-1c verification adds the criterion "override count visible to the clinician"; the G1 sensitivity (G1 = 0.15, ASM) is kept flagged until this is tested.
+2. **A second check that only confirms the same screen is not independent (PCA-5 PU-11, PU-12; PB1).** At Westbrook the second nurse pressed ENTER on the same settings. **Change to the M1 risk file:** in K6-2 (remote bolus) the caregiver must re-enter the bolus size rather than press confirm, and the K6-2 verification adds a test with a planted mismatch; until then the effect on I2 stays an assumption.
 
 ### 2. Module 2 (FormaFlow F200) -> Modules 1 & 3 (`>=2` Lessons)
-1. [TODO: Lesson + Exact change to M1/M3 risk file]
-2. [TODO: Lesson + Exact change to M1/M3 risk file]
+1. **Silence must have a ceiling and must not hide a new alarm (F1 R04: no suppression longer than 120 s; a new alarm sounds during silence).** **Change to the M3 risk file:** PCA-5 control C-PCA-11 (silence needs a reason and re-alarms) adds a 120 s ceiling, and the PCA-7 Memo 1 control 6 verification adds a "new alarm during silence" bench case. **Change to the M1 risk file:** K6-6 adds a maximum suppression time for non-urgent alerts alongside the Quiet Hours exemption.
+2. **Nothing from the previous case should stay active (F1 R01).** **Change to the M3 risk file:** C-PCA-10 (syringe change forces re-selection and re-scan) adopts the F200 pass level "0 of 6 starts with a previous value", which closes the open question in PCA-5 PU-21 (the IFU does not say what happens at syringe change). **Change to the M1 risk file:** K6-8 (Training Mode) adds a check that no Training Mode value remains active when the user leaves the mode.
 
 ### 3. Modules 1 & 3 -> Module 2 (FormaFlow F200) (`>=2` Lessons)
-1. [TODO: Lesson + Exact change to M2 risk file]
-2. [TODO: Lesson + Exact change to M2 risk file]
+1. **One setting can silence two "independent" warnings (M1 CCF1, 0.03 baseline).** **Change to the M2 risk file:** F4b Tree 2 gets a common-cause node for "audio off plus state misread" (the SILENCE 3 s audio-off setting survives NEW CASE and power cycling), and the F3 and F4a rows on alarm response (H-F200-12) add this common-cause cause. No probability is assigned until data exist.
+2. **Limits written in mass cannot see a concentration error (PCA-4 PB3 = 1.0; PCA-5 PU-13).** **Change to the M2 risk file:** R06 (hard limits) and the G1 update add a volume or concentration plausibility check, and F4b path V keeps the limit event at its baseline value until a bench test shows otherwise.
+3. **A control checked only by its author is not verified (K7 gate; PCA-7 control 4).** **Change to the M2 risk file:** the F7 evidence-status table keeps the 26 of 26 prototype checks as author-only and assigns the independent check to a non-author, as R0 check (a) requires.
 
 ### 4. Closing Synthesis: Shared Responsibility Under ISO 14971
-[TODO: Write one tight closing paragraph comparing how (a) a manufacturer before release, (b) a hospital choosing a redesign, and (c) a hospital after harm share responsibility for use-related risk under ISO 14971.]
+Under ISO 14971 the duty to manage use-related risk never moves entirely to the user or to the hospital. A manufacturer before release (KestrelDose K3, F200 development) must foresee misuse and put inherent safety and protective measures first, because information for safety such as labels and training cannot be the only control, and it must collect field data afterwards. A hospital choosing a redesign (Al Noor and the F200) owns the decisions it can make, such as library content, stocking, alarm routes and training, and it must ask the manufacturer for evidence that the redesign works with real users instead of accepting a projection. A hospital after harm (Westbrook and the PCA-500) must preserve the pump, the syringe and the log, report to the manufacturer and the regulator within the deadline, and review the system, not only the nurse; the manufacturer in turn must review its risk file when a foreseeable-misuse event is reported, even when the pump worked as programmed. In all three cases responsibility is shared, so each party's controls must be recorded in one risk file with an owner, a verification and a date.
 
 
 ---
@@ -1037,10 +1052,38 @@ Reading: in the stress case path V (0.0018) exceeds path U (0.0008), so the larg
 ## Module 2 & Integrated Report Appendix: Limitations, AI-Use Disclosure & References
 
 ### Project & Classroom Limitations
-- [TODO: Summarize classroom simulation boundaries, surrogate participants, teaching-dataset probabilities, and non-establishment of clinical safety/regulatory clearance.]
+- **Simulation only.** The user roles in F1 (new nurse, experienced nurse, pharmacist, clinical engineer, cleaning staff) are simulated by team members; they are labelled simulated and are not real participants. The cleaning-staff role has no recorded answers.
+- **No real evaluation sessions.** F6 contains no results from real participants; R5's prototype checks (26 of 26) are the author's own and are not independent verification.
+- **Teaching-dataset probabilities.** The F4b values (for example 8.98 to 1.25 per 10,000) and the G1 sensitivity cases are invented teaching values or assumptions, labelled PROJECTED or ASM. They are not measured and do not model every path.
+- **Real records identify hazards only.** MAUDE and recall records (E01 onward) are passive, have no denominator and cannot be turned into probabilities (R0).
+- **No clinical or regulatory claim.** Nothing here shows that the F200 is safe or cleared for use; the recommendation is limited to further development and formative evaluation.
 
 ### Mandatory AI-Use Disclosure Paragraph (Brief §15)
-[TODO: Customize from `D8/AI_Use_Disclosure_Template.md` covering Module 2 & Integration.]
+> **AI-Use Disclosure Statement:**  
+> During the preparation of this report, team members used Claude (Anthropic) strictly within the bounds of Section 15 of the project brief: to check arithmetic and unit conversions against the team's own files, to check grammar and the layout of tables, to convert document formats, to compare the text of one section with another for consistency, and to point to publicly accessible technical references that team members then opened and read themselves on the official FDA, SFDA, AHRQ and Joint Commission pages. In Module 2 and the integration section, R6 used it to compare the F1, F7 and K7 text for consistency and to check the F4b sensitivity arithmetic. No AI tool generated hazard lists, risk scores, probability estimates, exhibit critiques, user interviews, participant observations or database report identifiers. Every score, causal chain, MAUDE or openFDA record, usability observation and engineering judgment in this submission is the team's own and was checked by the member who owns it. Values labelled PROJECTED or ASM are teaching-data assumptions and are not measured results.
 
 ### References
-- [TODO: Cite Brief v2.0, Document 3 (`F200 IFU Rev A`), Course Notes Ch. 0–1, and all verified `E01+` external sources.]
+- Course project brief: *HFE Team Project 1 v2.0*.
+- Document 3: FormaFlow F200 Instructions for Use, `F200 IFU Rev A`.
+- Course notes, Chapters 0–1.
+- *R0 Risk Management Plan v1.1* (signed).
+- ISO 14971:2019.
+- **E01** — MAUDE Voluntary Report MW5107040: B. Braun Infusomat Space KCl Rate Jump (MAUDE / openFDA (S1/S10); MDR Key 13385693 / MW5107040). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13385693 (accessed 2026-12-03)
+- **E02** — MAUDE Report 2016493-2022-102827: Alaris Insulin Unit/Rate Confusion (MAUDE / openFDA (S1/S10); MDR Key 13436085 / 2016493-2022-102827). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13436085 (accessed 2026-12-03)
+- **E03** — MAUDE Report 2016493-2022-132252: Alaris Ketamine Concentration Mismatch (MAUDE / openFDA (S1/S10); MDR Key 14165960 / 2016493-2022-132252). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14165960 (accessed 2026-12-03)
+- **E04** — MAUDE Report 2016493-2025-136075: Alaris Remifentanil Decimal Error & Soft-Limit Override (MAUDE / openFDA (S1/S10); MDR Key 23591262 / 2016493-2025-136075). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=23591262 (accessed 2026-12-03)
+- **E05** — MAUDE Report 9615050-2021-00184: Plum 360 Post-Op Cardiorespiratory Arrest & Alarm Silence Log (MAUDE / openFDA (S1/S10); MDR Key 13114653 / 9615050-2021-00184). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13114653 (accessed 2026-12-03)
+- **E06** — MAUDE Report 3012307300-2022-05850: CADD Multiple High-Alarm Silences Before Sensor Fault (MAUDE / openFDA (S1/S10); MDR Key 14015405 / 3012307300-2022-05850). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14015405 (accessed 2026-12-03)
+- **E07** — MAUDE Report 9615050-2022-00043: Plum 360 Sudden Shutdown During Norepinephrine Transport (MAUDE / openFDA (S1/S10); MDR Key 13710549 / 9615050-2022-00043). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13710549 (accessed 2026-12-03)
+- **E08** — MAUDE Report 3012307300-2022-02940: Medfusion 4000 Sudden Battery Depleted Black Screen at 83-91% (MAUDE / openFDA (S1/S10); MDR Key 13484412 / 3012307300-2022-02940). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13484412 (accessed 2026-12-03)
+- **E09** — MAUDE Report 3004548776-2022-00023: Volumat MC Agilia Unexpected Stop During Amiodarone (MAUDE / openFDA (S1/S10); MDR Key 13744649 / 3004548776-2022-00023). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13744649 (accessed 2026-12-03)
+- **E10** — MAUDE Report 1314492-2022-00445: Baxter Spectrum Free-Flow After Occlusion Alarm Unloading (MAUDE / openFDA (S1/S10); MDR Key 13527221 / 1314492-2022-00445). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13527221 (accessed 2026-12-03)
+- **E11** — MAUDE Report 2016493-2022-113044: Alaris Broken Safety-Clamp Seat Causing Insulin Free-Flow (MAUDE / openFDA (S1/S10); MDR Key 13718497 / 2016493-2022-113044). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13718497 (accessed 2026-12-03)
+- **E12** — FDA Recall Z-2223-2026: Ivenix LVP Software Battery-Health Anomaly (69% False Shutdown) (FDA Recall (S3/S10/S12); Z-2223-2026 (RES 98929)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=98929 (accessed 2026-12-03)
+- **E13** — FDA Correction Z-0430-2026: BD Alaris 8100 Dropped/Jarred Bezel Assembly Correction (FDA Recall / Correction (S3/S10/S13); Z-0430-2026 (RES 97669)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=97669 (accessed 2026-12-03)
+- **E14** — FDA Correction Z-0529-2022: Baxter Spectrum IQ Silent Non-Delivery After Upstream Occlusion (FDA Recall / Correction (S3/S10); Z-0529-2022 (RES 89017)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=89017 (accessed 2026-12-03)
+- **E15** — UK MHRA / EU Field Safety Notice: Baxter EVO IQ Large Volume Pump Occlusion Sensor Re-Baselining (UK MHRA / HPRA FSN (S5); MHRA Ref 38329736 / 2026/001/019/601/021). https://assets.hpra.ie/data/docs/default-source/product-updates/december-2024/evo-iq-large-volume-pump_baxter-healthcare-sa_advice-regarding-a-software-upgrade.pdf?sfvrsn=1c1727a9_1 (accessed 2026-12-05)
+- **E16** — Applying Human Factors and Usability Engineering to Medical Devices (Guidance) (FDA HF Guidance (S7); FDA-2011-D-0469 (Issued 2016-02-03)). https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices (accessed 2026-12-03)
+- **E17** — Infusion Pumps Total Product Life Cycle: Guidance for Industry and FDA Staff (FDA Pump Guidance (S8); FDA Infusion Pumps TPLC Guidance (2014-12-02)). https://www.fda.gov/regulatory-information/search-fda-guidance-documents/infusion-pumps-total-product-life-cycle (accessed 2026-12-03)
+- **E18** — Plum 360 Infuser System Operating Manual (English, SW 15.x, List 30010) (Real Manufacturer IFU (F2.4); ICU Medical Plum 360 SOM IFU0000340 (01, 2021-10)). https://www.icumed.com/media/n5tjdsey/plum_360_som_pn-ifu0000340_21658851.pdf (accessed 2026-12-03)
+- **E19** — FDA Recall Z-1019-2025: Ivenix LVP Software Pause-Audio Lockup & Secondary-to-Primary Switch (FDA Recall (S3/S10/S12); Z-1019-2025 (RES 96085)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=96085 (accessed 2026-12-03)
