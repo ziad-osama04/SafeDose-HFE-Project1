@@ -1,8 +1,9 @@
 # Individual Reflection — R4 — Aya Emad Abdellatef (Fault Tree Analyst) (`91240199`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** 336
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+The decision I own is how the K4 tree for TE-K1 combines its safeguards. The first idea was simple: put all initiating events I1 to I6 into one OR gate and multiply by one safeguard value. I changed this because the safeguards are not the same for every event. The 25 U cap (G1 = 0.70) applies to the bolus and upload events, the auto-correction cap (G2 = 0.20) to the CGM event, the watchdog (G3 = 0.01) to the hardware event, and the Fill Tubing event I3 has no device safeguard at all. I built one branch for each, converted each per-opportunity event to a per-year probability with 1 − (1 − p)^n, and combined the branches with the exact OR. The result is 0.01645 per user-year, about 197 cases among 12,000 users. The single-G shortcut would have given 0.01526 and hidden that I3 is unprotected. I also put CCF1 above the AND gate of the two alert channels. CCF1 is 0.03, which is 2.5 times the 0.012 of the redundant pair, so the phone alert adds less protection than it seems to.
+
+The evidence is the Brief's given values and the D8 exposure counts, so the ranking is more reliable than the absolute number. What remains uncertain: the model counts one hazardous situation per user-year, and G, H and P2 are teaching values, not field data. I also did not check the K3 severity of every branch myself; I used R3's chain table.
+
+Menna's review changed my work. She found that my draft used the old R0 v1.0 probability scale and called 0.0164 "Frequent", when R0 v1.1 makes it Level 4 Probable, and that the figure did not reconcile because P2 was missing as a node. The decision stayed Unacceptable, but I would have submitted the wrong level. I now draw P2 as its own step and read the version of the scale before I classify any result. Her reviewing habit, recomputing from the inputs, is what I used on K5, PCA-1 and PCA-5.

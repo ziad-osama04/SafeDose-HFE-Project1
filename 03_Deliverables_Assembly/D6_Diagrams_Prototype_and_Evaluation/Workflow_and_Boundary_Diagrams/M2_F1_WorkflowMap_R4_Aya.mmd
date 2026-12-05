@@ -1,7 +1,47 @@
-%% Task F1.2: FormaFlow F200 >=12-Step Workflow Map (Lead: R4 Aya Emad | Rev: R6, R5)
+%% Task F1.2: FormaFlow F200 end-to-end workflow map, 18 steps (Lead: R4 Aya Emad | Rev: R6, R5)
+%% Source: F200 IFU EN 014 Rev A, SW 1.4 (DOC). Diamonds = decision points. Rounded boxes = pump feedback (display / audio).
+%% Step 14 of the earlier draft is split into 14 (monitor), 15 (transport) and 16 (handover) after R5's review.
 flowchart TD
-    S01["01. Read Prescription & Inspect Label"] --> S02["02. Select Pump & Inspect Enclosure/Mount"]
-    S02 --> S03["03. Verify F200 SET 01, Prime & Load Channel"]
-    S03 --> S04["04. Power On & Check Self-Test"]
-    S04 --> S05["05. Select NEW CASE (Warning: Retains Rate/Unit/Conc/Audio!)"]
-    %% TODO: Complete steps 06 through 12+ (Context/Unit/Conc -> Rate/VTBI -> Start Review -> Running/Interruption 20s timeout -> Alarm/Audio Silence -> Shift Handover -> Discontinue/Clean) with explicit [Decision] & [Feedback] nodes
+    S01["01 Read order and label: drug, concentration, unit, rate, VTBI"] --> D01{"Decision: order in mg/h or mL/h?"}
+    D01 --> S02["02 Select pump; inspect enclosure, mount, Live/Demo icon"]
+    S02 --> S03["03 Fit F200 SET 01, prime, load channel, close door"]
+    S03 --> D03{"Decision: is it F200 SET 01? air, door, occlusion checks ok?"}
+    D03 --> S04["04 Power on and self-test"]
+    S04 --> F04(["Feedback: battery 4 bars, no runtime shown"])
+    F04 --> S05["05 Select NEW CASE"]
+    S05 --> F05(["Feedback: Infused and VTBI reset to 0.0; Rate, Unit, Conc, Profile, Mode, Audio RETAINED"])
+    F05 --> D05{"Decision: review all six retained items?"}
+    D05 --> S06["06 Confirm context: Profile Basic or Library; Mode Live or Demo"]
+    S06 --> F06(["Feedback: green READY in both Live and Demo; tiny d icon only"])
+    F06 --> S07["07 Set RATE UNIT and concentration"]
+    S07 --> F07(["Feedback: unit change does NOT convert the number"])
+    F07 --> S08["08 Enter RATE and VTBI"]
+    S08 --> F08(["Feedback: generic Save value? OK?; library limits soft"])
+    F08 --> D08{"Decision: Check value shown - CONTINUE or correct?"}
+    D08 -->|"CONTINUE, no reason code"| S10
+    D08 -->|"correct"| S08
+    S08 -. "20 s without touch" .-> S09["09 Interruption: draft discarded silently, Home screen returns"]
+    S09 --> D09{"Decision: user knows draft was lost?"}
+    D09 -->|"re-enter"| S08
+    S10["10 Start REVIEW, then press START"] --> F10(["Feedback: review shows Rate and VTBI, omits unit and concentration; START and STOP equal grey keys"])
+    F10 --> D10{"Decision: matches the order? press START?"}
+    D10 --> S11["11 Running: confirm that fluid is delivering"]
+    S11 --> F11(["Feedback: small triangle in status strip; Demo looks the same as Live"])
+    F11 --> D11{"Decision: delivering, stopped or Demo?"}
+    D11 --> S12["12 Alarm response: OCCL, AIR, DOOR, BAT, SYSTEM"]
+    S12 --> F12(["Feedback: red header; SILENCE 120 s; 3 s hold = persistent Audio off; ACK alone does not resume"])
+    F12 --> D12{"Decision: silence, clear cause, restart?"}
+    D12 --> S13["13 VTBI END: pump drops to 1.0 mL/h KVO"]
+    S13 --> D13{"Decision: KVO or stopped? end infusion or reprogram?"}
+    D13 --> S14["14 Monitor during care"]
+    S14 --> F14(["Feedback: 4-bar battery, status icons; no remote alarm"])
+    F14 --> S15["15 Transport to another area"]
+    S15 --> D15{"Decision: power and runtime enough? line and door checked?"}
+    D15 --> S16["16 Shift handover"]
+    S16 --> F16(["Feedback: state split over Home, PROGRAM and STATUS; no handover screen"])
+    F16 --> D16{"Decision: state, mode, unit, concentration, audio all confirmed?"}
+    D16 --> S17["17 Review HISTORY after an event"]
+    S17 --> F17(["Feedback: 20 rows; SET shows no old or new value, field or operator"])
+    F17 --> S18["18 Discontinue, clean, inspect"]
+    S18 --> D18{"Decision: Audio off or Demo still active for next patient?"}
+    D18 -.-> S05

@@ -1,1 +1,21 @@
 ﻿Event ID,Event Description,Given Value,Given Basis,Annual n (D8),Converted Annual Value,Applied G Branch,Branch P(I & G),Top Event Contribution
+I1,Pump bolus entry error (wrong/duplicate pump bolus),1.5e-4,per pump bolus,1095 (3 x 365),0.15148 (np = 0.16425; exact 1-(1-p)^n used),Branch A: G1 = 0.70,0.10604 (G1 x I1),FV 23.2% of O
+I2,Duplicate or wrong remote bolus,3.0e-4,per remote bolus,730 (2 x 365),0.19670 (np = 0.21900; exact used),Branch A: G1 = 0.70,0.13769 (G1 x I2),FV 31.8% of O
+I3,Fill Tubing pressed while set connected,1.0e-3,per set change,122,0.11491 (np = 0.12200; exact used),"Branch B: no safeguard, G = 1.0",0.11491,FV 27.6% of O
+I4,Wrong-unit clinic portal upload,2.0e-3,per upload,3,0.005988 (np = 0.00600; exact used),Branch A: G1 = 0.70,0.004192 (G1 x I4),FV 0.8% of O
+I5,CGM false-high over 30 min (auto-correction),4.0e-2,per user-year,not converted (already annual),0.04,Branch C: G2 = 0.20,0.00800,FV 1.7% of O
+I6,Pump mechanical / firmware over-delivery,5.0e-5,per user-year,not converted (already annual),5.0e-5,Branch D: G3 = 0.01,5.0e-7,FV ~0% of O
+Branch A,"OR(I1,I2,I4) = 1-(1-0.15148)(1-0.19670)(1-0.005988) = 0.32247, then x G1",,,,0.32247,G1 = 0.70,0.22573,--
+O,"Unprevented over-delivery: exact union of branches A,B,C,D",,,,,1-(1-0.22573)(1-0.11491)(1-0.00800)(1-5e-7),"0.32018 (rare-event sum 0.34863, +8.9%)",--
+H1,No CGM low alert,0.06,conditional,,0.06,,,FV 30.9% of H
+H2 AND H3,"Pump alert missed (0.12) AND phone alert missed (0.10), independent",0.12 x 0.10,conditional,,0.012,,,FV 5.9% of H
+CCF1,"Sync alert mute / Quiet Hours defeats pump AND phone (common cause, OR above H2 AND H3)",0.03,conditional,,0.03 (2.5 x the 0.012 redundant branch),,,FV 15.0% of H
+H4,Alert perceived but not treated,0.08,conditional,,0.08,,,FV 42.1% of H
+H,Detection failure: exact OR 1-(1-0.06)(1-0.012)(1-0.03)(1-0.08),,,,"0.17121 (simple sum 0.182, +6.3%)",,,--
+P2,Hazardous situation to harm (given),0.30,conditional,,0.30,,,--
+TE-K1,Top event = O x H x P2 (per user-year),,,,0.01645 (O x H = 0.05482),,0.01645 per user-year,"Expected 197 events/yr across 12,000 users; R0 v1.1 Level 4 Probable"
+MCS count,6 over-delivery cut sets x 4 detection cut sets,,,,24 minimal cut sets,,,"Top 3: {I2,G1}+{H4} 3.30e-3; {I3}+{H4} 2.76e-3; {I1,G1}+{H4} 2.54e-3"
+Sens-G1=1,No 25 U cap on branch A (sensitivity),,,,,G1 = 1.0,,TE-K1 = 0.02081 (+27%)
+Sens-G2=1,No I5 auto-correction cap (sensitivity),,,,,G2 = 1.0,,TE-K1 = 0.01757 (+7%)
+Sens-noCCF1,CCF1 removed (sensitivity),,,,H = 0.14558,,,TE-K1 = 0.01398 (-15%)
+Wrong-global-G,"Single global G = 0.70 on all I (incorrect structure, for comparison only)",,,,,G = 0.70 on everything,,TE-K1 = 0.01526 (-7% vs correct)

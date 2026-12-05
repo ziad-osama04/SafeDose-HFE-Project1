@@ -1,13 +1,17 @@
-%% Task K4.6: TE-K2 Qualitative DKA Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna)
-%% Required 6 causes: occlusion, cannula dislodgement, empty reservoir, battery depletion, Auto Mode exit->unsuitable Manual basal, heat-degraded insulin
+%% Task K4.6: TE-K2 Qualitative DKA Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna) - NO quantification
+%% Required 6 causes: occlusion, cannula dislodgement, empty reservoir, battery depletion, Auto Mode exit -> unsuitable Manual basal, heat-degraded insulin
+%% Diamond = undeveloped event (not developed further in this task).
 flowchart TD
-    TE["TE-K2: Diabetic Ketoacidosis from Undetected Insulin Interruption (Qualitative)"] --> AND_DKA{{"AND"}}
-    AND_DKA --> OR_INT{{"OR: Loss/Inadequacy of Insulin Delivery"}}
-    AND_DKA --> OR_DET{{"OR: Interruption Not Detected & Corrected Before Ketosis"}}
-    OR_INT --> E_OCC(("Occlusion"))
-    OR_INT --> E_DIS(("Cannula Dislodgement"))
-    OR_INT --> E_EMP(("Empty Reservoir"))
-    OR_INT --> E_BAT(("Battery Depletion"))
-    OR_INT --> E_MAN(("Auto Mode Exit -> Unsuitable Manual Basal"))
-    OR_INT --> E_HEAT(("Heat-Degraded Insulin"))
-    %% TODO: Expand detection/ketone-check safeguard failure branch (OR/AND)
+    TE["TE-K2: Diabetic ketoacidosis from undetected interruption of insulin delivery"] --> AND_DKA{{"AND"}}
+    AND_DKA --> OR_INT["OR: Insulin delivery lost or inadequate for hours"]
+    AND_DKA --> OR_DET["OR: Interruption not detected and corrected before ketosis"]
+    OR_INT --> E1(("C1 Occlusion"))
+    OR_INT --> E2(("C2 Cannula dislodgement / poorly seated"))
+    OR_INT --> E3(("C3 Empty reservoir"))
+    OR_INT --> E4(("C4 Battery depletion"))
+    OR_INT --> E5(("C5 Auto Mode exit to unsuitable Manual basal (20 + 90 min Safe Basal then Manual)"))
+    OR_INT --> E6(("C6 Heat-degraded insulin (reduced potency, silent)"))
+    OR_DET --> DA{{"DA: No effective alert - not generated for this cause, muted or suppressed (incl. CCF1 Sync/Quiet Hours), or missed"}}
+    OR_DET --> DB{{"DB: Alert or high glucose seen but no ketone check or correction"}}
+    classDef undev fill:#fff,stroke:#475569,stroke-dasharray: 4 3;
+    class DA,DB undev;

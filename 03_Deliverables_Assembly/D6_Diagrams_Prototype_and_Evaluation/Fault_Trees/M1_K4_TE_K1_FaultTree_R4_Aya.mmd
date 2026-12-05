@@ -1,29 +1,35 @@
-%% Task K4: TE-K1 Complete Fault Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna)
-%% Note: Use standard FTA export (draw.io / Visio / SVG) for final report submission so gate symbols match Appendix C!
+%% Task K4.1: TE-K1 Complete Fault Tree (Lead: R4 Aya Emad | Reviewer: R5 Menna)
+%% Gate legend: {{AND}} / {{OR}} = gates, rectangles = intermediate, circles = basic events, hexagon-style = conditional factor (P2).
+%% Values are per user-year (all basic events converted to the top-event basis first; see K4.2).
+%% Final report figure: re-draw with standard FTA symbols (draw.io / Visio) so gates match Appendix C.
 flowchart TD
-    TE["TE-K1: Severe Level 3 Hypoglycaemia (/user-yr) [P2=0.30]"] --> AND_TOP{{"AND"}}
-    AND_TOP --> OR_IG{{"OR: Unprevented Over-Delivery"}}
-    AND_TOP --> OR_H{{"OR: Hypoglycaemia Not Detected & Treated"}}
+    TE["TE-K1: Severe Level 3 hypoglycaemia = 0.01645 per user-yr (197 users/yr of 12,000)"] --> AND_P2{{"AND (conditional step)"}}
+    AND_P2 --> HS["Hazardous situation: unprevented over-delivery AND not detected/treated = 0.05482"]
+    AND_P2 --> P2(["P2 = 0.30 (hazardous situation -> harm)"])
+    HS --> AND_TOP{{"AND"}}
+    AND_TOP --> OR_IG["OR: Unprevented over-delivery O = 0.3202 (exact union of 4 branches)"]
+    AND_TOP --> OR_H["OR: Hypoglycaemia not detected and treated H = 0.1712 (exact OR)"]
 
-    OR_IG --> AND_B1{{"AND: Bolus/Upload Branch"}}
-    AND_B1 --> OR_I124{{"OR"}}
-    OR_I124 --> I1(("I1: Pump bolus >=2x"))
-    OR_I124 --> I2(("I2: Duplicate remote bolus"))
-    OR_I124 --> I4(("I4: Wrong-unit portal upload"))
-    AND_B1 --> G1(("G1: 25 U cap fails [0.70]"))
+    OR_IG --> AND_B1{{"AND: Bolus/upload branch = 0.2257"}}
+    AND_B1 --> OR_I124{{"OR: I1, I2, I4 = 0.3225"}}
+    OR_I124 --> I1(("I1: Pump bolus entry error 0.1515"))
+    OR_I124 --> I2(("I2: Duplicate/wrong remote bolus 0.1967"))
+    OR_I124 --> I4(("I4: Wrong-unit portal upload 0.00599"))
+    AND_B1 --> G1(("G1: 25 U default cap does not block 0.70"))
 
-    OR_IG --> I3(("I3: Fill Tubing connected [No device limit G=1.0]"))
-    OR_IG --> AND_B3{{"AND: CGM Branch"}}
-    AND_B3 --> I5(("I5: CGM false-high >30m [4.0e-2/yr]"))
-    AND_B3 --> G2(("G2: Auto-corr cap fails [0.20]"))
+    OR_IG --> I3(("I3: Fill Tubing while connected 0.1149 - no device safeguard, G = 1.0"))
 
-    OR_IG --> AND_B4{{"AND: HW/FW Branch"}}
-    AND_B4 --> I6(("I6: Mech/FW fault [5.0e-5/yr]"))
-    AND_B4 --> G3(("G3: Watchdog fails [0.01]"))
+    OR_IG --> AND_B3{{"AND: CGM branch = 0.0080"}}
+    AND_B3 --> I5(("I5: CGM false-high over 30 min 0.04 per user-yr"))
+    AND_B3 --> G2(("G2: Auto-correction cap fails 0.20"))
 
-    OR_H --> H1(("H1: No CGM low alert [0.06]"))
-    OR_H --> CCF1(("CCF1: Sync Alert Mute/Quiet [0.03]"))
-    OR_H --> AND_AL{{"AND: Redundant Alerts Missed"}}
-    AND_AL --> H2(("H2: Pump alert missed [0.12]"))
-    AND_AL --> H3(("H3: Phone alert missed [0.10]"))
-    OR_H --> H4(("H4: Alert perceived, untreated [0.08]"))
+    OR_IG --> AND_B4{{"AND: Mechanical/firmware branch = 5.0e-7"}}
+    AND_B4 --> I6(("I6: Pump mech/FW over-delivery 5.0e-5 per user-yr"))
+    AND_B4 --> G3(("G3: Dual-processor watchdog fails 0.01"))
+
+    OR_H --> H1(("H1: No CGM low alert 0.06"))
+    OR_H --> CCF1(("CCF1: Sync alert mute / Quiet Hours defeats pump AND phone 0.03"))
+    OR_H --> AND_AL{{"AND: both alert channels missed = 0.012"}}
+    AND_AL --> H2(("H2: Pump alert missed 0.12"))
+    AND_AL --> H3(("H3: Phone alert missed 0.10"))
+    OR_H --> H4(("H4: Alert perceived, not treated 0.08"))
