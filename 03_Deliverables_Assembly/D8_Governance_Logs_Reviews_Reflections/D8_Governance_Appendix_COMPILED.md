@@ -210,20 +210,31 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Design_Reviews/DR3_M3_ShortReview_Challenger_R4_Aya.md -->
 # Design Review Record: DR-M3 (End of Module 3)
 
-- **Date:** `[TODO: YYYY-MM-DD]` | **Facilitator:** `R6 Nada Mostafa`
+- **Date:** challenge prepared 2026-12-05 (meeting date to be entered by R6 when held) | **Facilitator:** `R6 Nada Mostafa`
 - **Designated Rotating Challenge Role:** **R4 — Aya Emad Abdellatef**
+- **Status:** R4 challenge written and ready; assumption revision proposed to R1 (owner of PCA-4); teammate sign-offs open.
 
 ## 1. Evidence Reviewed
-- [TODO: Exact module sections, registers, and fault trees reviewed]
+- `PCA-1` (R5): morphine arithmetic 55.0 mg vs 11.0 mg shown, causal chain, 7-point timeline (`M3_01` CSV).
+- `PCA-2` (R4): 15 violations across 8 principles, Perceive–Process–Execute analysis, oxygen + SpO₂ delay (`M3_02` CSV).
+- `PCA-3` (R3): critique of Ward RCA (`X10`) and manufacturer response (`X11`).
+- `PCA-4` (R1): reconstructed fault tree `TE-PCA`, 12 minimal cut sets, baseline 7.989×10⁻⁵ per initiation, Ward X10 and team-control scenarios (`M3_03` CSV).
+- `PCA-5` (R2): 22-row Process URRA mapped to PCA-4 events (`M3_04` CSV).
+- `PCA-6` (R6): openFDA / MAUDE study, `PCA-7` memos (coordination).
 
 ## 2. Disconfirming Evidence & Mandatory Assumption Revision
-- **Challenge Raised by R4 — Aya Emad Abdellatef:** [TODO]
+- **Challenge Raised by R4 — Aya Emad Abdellatef:** **PCA-4 multiplies the second-nurse check `PB1 = 0.30` as if it were independent of the initiating events `PA1`/`PA2`. My PCA-2 shows it is not.** In PCA-2.2 both nurses were defeated by the same missing information: the syringe label is on the rear behind an opaque, locked door (`X3-b`, `X5`), the review screen shows mass only (`X5`), and one shared `ENTER` carries no identity or re-entry (`X4`). Whenever the wrong syringe is loaded (`PA1`) or the default is accepted (`PA2`), the verifier has no cue to see it, so `P(PB1 | PA)` is higher than the unconditional 0.30. This is the same structural mistake that K4 removed from `TE-K1` by giving the shared cause its own event (`CCF1`) above the AND gate, instead of multiplying `H2` and `H3` as independent. Effect on the result, recomputed from the PCA-4 CSV (`P(PA) = 1.909×10⁻³`, `P(PC) = 0.558`, `P2 = 0.25`, `PB2 = PB3 = 1`):
+  - `PB1 = 0.30` gives `7.99×10⁻⁵` per initiation = **Level 3 Occasional** (`10⁻⁵ ≤ p < 10⁻⁴`), Critical × Occasional = Further Reduction Required.
+  - The boundary to **Level 4 Probable** (`p ≥ 10⁻⁴`) is reached at `PB1 = 0.376`, a rise of only 0.076.
+  - At `PB1 = 0.60` the result is `1.60×10⁻⁴` and at `PB1 = 1.0` it is `2.66×10⁻⁴`, both **Level 4 Probable**: Critical × Probable = **Unacceptable**.
+  - So the 0.30 value is not a detail: a modest dependence moves the baseline across the Unacceptable boundary, and the PCA-4 baseline conclusion "L3 Occasional" is not robust. The projected value after `C-PCA-05` (`PB1' = 0.05`) is also affected: if the check shares the missing information, a front label window alone cannot make it independent, which is why the control also needs independent re-entry.
 - **Assumption Revised (Mandatory per Brief §3.3):**
-  - *Before:* [TODO]
-  - *After (Updated File/ID):* [TODO]
+  - *Before:* `PB1 = 0.30` is an independent barrier, multiplied with `PA1`/`PA2` (PCA-4 baseline row; `M3_03` CSV baseline scenario; PCA-4.1).
+  - *After (Updated File/ID):* `PB1` is treated as **conditional on `PA`** with a dependence sensitivity (`PB1 | PA` = 0.376, 0.60, 1.0) reported next to the baseline, and the baseline level is stated as "L3 Occasional, **at the L3/L4 boundary under dependence**". Proposed to R1 as owner (`04_PCA4_...R1_Mohamed.md`, `M3_03_PCA4_FTA_TE_PCA_Calc_R1_Mohamed.csv`); PCA-2.2 already records the dependence as the reason. **Applied by R1: [pending R1 confirmation; R4 does not edit R1's file].**
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** `[TODO]` | `R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+- **R4 recommendation:** proceed to PCA-7 memos **with the condition** that the PCA-4 baseline level is restated with the dependence sensitivity before the memos quote "Occasional". The final gate decision is recorded by R6 at the meeting.
+- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 [awaiting] | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
 
 
 ---
@@ -360,13 +371,18 @@ I recomputed the TE-K1 chain from the input record: I1 0.1515, I2 0.1967, I3 0.1
 
 - **Lead Author:** R5 Menna Atef
 - **Assigned Peer Reviewer(s):** R4 Aya Emad Abdellatef
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
+- **Reviewed:** `05_K5_Use_Related_FMEA_URRA_R5_Menna.md` and `M1_04_K5_URRA_Critical_Tasks_R5_Menna.csv` (21 rows).
+
+## Verification performed
+HTA covers the three critical tasks for an adult and for the caregiver of a 9-year-old. The table has **21 rows** (requirement 18 or more). **11 rows have S ≥ 9**, and each names an L1/L2 control from the K6 redesigns, so the override is met and RPN is not used to accept any risk. RPN = S × O × D recomputed for all rows: no mismatch. O is explained as an ordinal rank and kept apart from the K4 probabilities. The K4 links I1, I2, I3, H3, H4 and CCF1 match my K4 tree.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (K4 → K5 mapping is not complete: no row for `I4`, none for `H2`):** K5.4 admits that no row uses `I4` (wrong-unit portal upload) and asks me whether K4 needs one. **It does.** `I4` is a K4 basic event behind `G1 = 0.70`, and R3's K3 chain `HC-04` (S = 4) is a use error at the portal ("7 changes. Accept?"). The H2 event (pump alert missed) also has no row of its own. *Resolution:* add a fourth task or a step row for the clinic-portal upload (use error: accepts "7 changes. Accept?" with the wrong unit; link `I4`, `G1`; S = 9 as for the other `G1` rows, so L1/L2 control needed, for example a K6-4 unit-handling control), and add one row for the pump alert missed on the pump alone (link `H2`) or state in K5.4 why `H2` is covered by U-C2 (`CCF1`) and U-C3 (`H3`).
+2. **Issue 2 (TE-K2 cause 4 "battery depletion" has no URRA row):** K5.4 says under-delivery rows map to TE-K2 causes 1 to 6, but no row maps to cause 4 (rows map to causes 1, 2, 3, 5 and 6). The K3 IFU has a charging step (§3, C-03), so a use error such as "does not charge before bed, ignores low-battery warning" is credible and ends in DKA. *Resolution:* add a row (adult and caregiver) with S = 7, O tag `[J]`, link TE-K2 cause 4, or write why battery depletion is excluded.
+3. **Minor:** the 9-year-old branch is analysed for tasks (b) and (c) only. Task (a) says "the caregiver performs the same steps", so please state that no separate row is needed for the child's set change (U-A1 applies unchanged).
 
-**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `Issues 1–2 sent to R5; Approved After Revision` — Date: 2026-12-05
 
 
 ---
@@ -491,13 +507,18 @@ The five conditions (gloves, noise, interruption, reduced light, shift transitio
 
 - **Lead Author:** R6 Nada Mostafa
 - **Assigned Peer Reviewer:** R4 Aya Emad Abdellatef
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Review Date:** 2026-12-05 | **R0 Reference:** v1.1 SIGNED
+- **Reviewed:** `02_F1b_Eight_Principle_Audit_and_Requirements_R6_Nada.md` (8 audit rows, R01–R12, 2 trade-offs, open points).
+
+## Verification performed
+All 8 principles are audited with IFU section, evidence, consequence and requirement. R01–R12 have a principle, type, measure and test. The two trade-offs state options, decision and the new risk. The basis-of-evidence paragraph labels my role-play as simulated and says cleaning-staff questions were not answered, which matches my F1a. The F1a user-need IDs U01–U11 you proposed map correctly onto R01–R12 (I confirm the mapping in F1a, with the source of five needs still to be checked against my raw notes).
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (R04 asks for more than C7 delivers, so R04 cannot be verified):** R04 says "a new alarm shall sound even during a silence period". F5 control C7 (and the F6 acceptance criterion AC4) cover "SILENCE ≤ 2 min, then re-arm", but neither says that a new, different alarm sounds *during* the silence. Your open points mention this but the requirement is still ranked 4 with a pass test that does not test it. *Resolution:* add the clause to C7's specification in the F5 CSV and add an observation line to task T4 (a second alarm raised during silence), or reduce R04 to what C7 does.
+2. **Issue 2 (R10, R11, R12 have no control, no owner and no date):** R11 (set recognition, free flow with door open) is ranked 10 with "severe harm possible", and FMEA-F4a-16/17 are rated S = 9 or 10, which need an L1/L2 control. Listing them as "open" is correct but not enough for a Check (b) trace. *Resolution:* name an owner and a closing action for each (F5 control, hardware note in the D7 "risks instructions cannot control alone" section, or a residual-risk entry for F7), and add R10 to the revisit plan, since the clinical-engineer role is the only source.
+3. **Minor:** R06 says a soft limit needs a recorded reason, but F5 control C6 also requires a second ID. State which one is the requirement so that the test is not stricter than the text.
 
-**Verification Sign-Off:** Reviewer R4 Aya Emad Abdellatef — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R4 Aya Emad Abdellatef — Status: Issues 1–2 sent to R6; Approved After Revision — Date: 2026-12-05
 
 
 ---
@@ -668,13 +689,21 @@ I independently recomputed every number in `06_F4b_Fault_Trees_and_Quantitative_
 
 - **Lead Author:** R5 Menna Atef
 - **Assigned Peer Reviewer:** R4 Aya Emad Abdellatef
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Review Date:** 2026-12-05 | **R0 Reference:** v1.1 SIGNED
+- **Reviewed:** `07_F5...md`, `08_F6...md`, `F6_Evaluation_Script_and_TaskCards_R5_Menna.md`, `M2_05` and `M2_06` CSVs.
+
+## Verification performed
+F5: 11 controls (3 L1, 5 L2, 3 L3), each with principle, ISO level, chain link, projected effect and a new risk; severity is not lowered; all revised scores are marked PROJECTED. The nine required screens are listed. F6: protocol fixed before sessions (counterbalancing, no coaching, scoring, 5 acceptance criteria); 6 × 6 × 2 = 72 trials; data labelled SIMULATED everywhere.
+
+## Check (c) review of task cards T1–T6 (user, stressor, criterion)
+T1: matches (new case after prior mg/h); the staging limit is stated. T2: matches (30 s interruption against the 20 s timeout). T3: **does not match, see Issue 2**. T4: matches (SILENCE then OCCL/AIR; audible alarm noted by the observer). T5: matches, but variants differ in state. T6: partial; the transport stressor is only verbal and the criterion is not linked to R09.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (Check (c) was not done before the trials, and the data are scripted):** the protocol says my Check (c) sign-off must be completed before trials and shows it as pending, but SIM01–SIM08 results already exist. These are scripted from the prototype logic with a fixed seed, so they are not observations; the section says so, which is correct. But the permission is described as "approved by Dr. Yasser Mostafa", and the Brief and reference index name the instructor as Prof. Yasser M. Kadah. The team rules forbid invented F6 participant scores, times and error counts. *Resolution:* correct the name; give the permission as a dated written reference (message or e-mail kept in the repository); state in F6 and the Contribution Log that the numbers illustrate the analysis and are not evidence; keep "no real sessions run". I will sign Check (c) on the protocol only after Issue 2 is fixed and will date it as after the scripted data, not before.
+2. **Issue 2 (T3 variants are not equivalent):** Variant A is "Demo after START"; variant B is "Live and stopped". They test different misreadings and have different correct reasons, so the A/B counterbalance mixes two tasks. *Resolution:* make both variants the same state with different numbers, or test the two states as T3a and T3b and report them separately.
+3. **Issue 3 (counts do not add to 6, and the handover control level is inconsistent):** the per-task columns "success / safety error / close call" total 5 for baseline T4, T5 and redesign T6 and 4 for baseline T6; the missing trials (assisted or failed without a safety error) are not shown. Also C9 (handover screen) is classed L3 in F5, but FMEA-F4a-14 (S = 9) lists the same control as L2, and S ≥ 9 needs L1/L2. F4a uses control IDs C-F200-xx while F5 uses C1–C11. *Resolution:* add an "assisted / fail" column so each row totals 6; align the C9 level and the F4a entry (or add an L2 control); add a C-F200 to C1–C11 mapping to the matrix.
 
-**Verification Sign-Off:** Reviewer R4 Aya Emad Abdellatef — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R4 Aya Emad Abdellatef — Status: Issues 1–3 sent to R5; Check (c) NOT yet signed (conditional on Issue 2) — Date: 2026-12-05
 
 
 ---
@@ -734,13 +763,18 @@ AC3 accepts 5 of 6 correct resumes and AC5 accepts 5 of 6 handover reports, so o
 
 - **Lead Author:** R5 Menna Atef
 - **Assigned Peer Reviewer(s):** R4 Aya Emad Abdellatef
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
+- **Reviewed:** `01_PCA1_...md` and `M3_01_PCA1_Morphine_and_Chain_R5_Menna.csv`.
+
+## Verification performed
+Morphine arithmetic recomputed two ways: by event 10.0 + 30.0 + 15.0 = 55.0 mg; by volume 11.00 mL × 5 mg/mL = 55.0 mg; pump showed 11.0 mg; ratio 5.0 equals 5/1. Against limits: 55.0/20 = 2.75 and 55.0/40 = 1.375. Counterfactual 8.00 mL = 40.0 mg is correct. The chain separates latent conditions, initiating events, hazard, hazardous situations and harm; device faults = 0 (X8). Timeline has seven stopping points. This matches my PCA-2.0 totals; PCA-2 now states how the two groupings relate.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (chain events I-1/I-2 and PCA-4 events PA1/PA2 are used inconsistently):** PCA-1 treats the wrong syringe (I-1) and the accepted default (I-2) as two events that both occurred, in series. PCA-4 treats PA1 and PA2 as alternative initiating events in an OR gate and says the primary path of this incident is PA2 · PB1 · PB2 · PB3 · PC1, with no PA1. A reader will ask whether the incident is PA1, PA2 or both. *Resolution:* add one sentence to PCA-1.2 mapping I-1 → PA1 and I-2 → PA2 and say that this incident realised both, and ask R1 to state in PCA-4 how an event with both is counted.
+2. **Issue 2 ("two independent design weaknesses" contradicts PCA-2.2):** the P₁/P₂ note calls I-1 and I-2 "independent". They share causes (interruption, trust in the default, no scan) and the second check shares the missing information (my PCA-2.2). *Resolution:* write "two design weaknesses that act in series and share causes", and make the same point for I-3.
+3. **Issue 3 (authorised-dose cell):** in the table the "Prescribed / authorised" total shows "11.0 mg intended volumes (8.0 mg if proxy excluded)". Authorised is 2.0 + 6.0 = 8.0 mg; the 11.0 mg is what the pump calculated, including the proxy presses. *Resolution:* show 8.0 mg as authorised and 11.0 mg only in the pump column. **Minor:** the Axiom 3 wording placeholder is still open; fill it from the Course Notes.
 
-**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `Issues 1–3 sent to R5; Approved After Revision` — Date: 2026-12-05
 
 
 ---
@@ -832,13 +866,18 @@ Verified all equations directly from Brief §10 parameters:
 
 - **Lead Author:** R2 Rowida Mohamed Reda
 - **Assigned Peer Reviewer(s):** R4 Aya Emad Abdellatef
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
+- **Reviewed:** `05_PCA5_...md` and `M3_04_PCA5_Process_URRA_R2_Rowida.csv` (22 rows).
+
+## Verification performed
+**22 rows** (requirement 15 or more) across the workflow; mandatory shortage (PU-03), proxy (PU-19) and alarm-volume (PU-15) rows are present. RPN = S × O × D recomputed for all 22 rows: no mismatch. The S ≥ 9 override column is consistent (21 rows YES; PU-20 with S = 8 is the only exception). Each PCA-4 event (PA1–PA4, PB1–PB3, PC1–PC3, P2) is mapped to rows, and the rows with no PCA-4 counterpart are explained.
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (severity is not consistent for the same harm):** PU-01 and PU-03 both give "fivefold overdose, respiratory arrest", yet PU-01 is S = 9 and PU-03 is S = 10; 17 of 22 rows are S = 10. PCA-1 classifies the real harm (recovery after naloxone and ICU) as S = 9. With almost every row at S = 9 or 10 the RPN no longer separates rows. *Resolution:* give one rule for S = 10 versus 9 (for example, 10 only where death is the credible endpoint of that failure), apply it by harm endpoint, and say in one line why the case's observed S = 9 is raised for the worst credible case.
+2. **Issue 2 (stage count and evidence tag):** the heading says "Ten-Stage" and the CSV column is "Workflow Stage (1-10)", but the text and diagram have 11 stages (W01–W11). All O values carry the tag `[J/DOC]`; R0 v1.1 requires one of `[T]`, `[R]`, `[SD]` or `[J]`, and a judgment on a documented exhibit is `[J]`. *Resolution:* correct the stage count in the heading and CSV column, and use one valid tag per O.
+3. **Issue 3 (PU-21 scores a gap):** the exhibits do not say whether changing a syringe forces concentration re-selection, yet PU-21 has S = 10, O = 5 and D = 8. R0 does not allow a low or neutral score for missing data. *Resolution:* mark O as Unknown with the range tested and the action (check X5 / IFU §7.3), or keep 5 and label it as a worst-case assumption `[J]`.
 
-**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off:** Reviewer `R4 Aya Emad Abdellatef` — Status: `Issues 1–3 sent to R2; Approved After Revision` — Date: 2026-12-05
 
 
 ---
@@ -956,12 +995,13 @@ My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirmin
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R4_Aya_Emad_Abdellatef.md -->
 # Individual Reflection — R4 — Aya Emad Abdellatef (Fault Tree Analyst) (`91240199`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** 336
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+The decision I own is how the K4 tree for TE-K1 combines its safeguards. The first idea was simple: put all initiating events I1 to I6 into one OR gate and multiply by one safeguard value. I changed this because the safeguards are not the same for every event. The 25 U cap (G1 = 0.70) applies to the bolus and upload events, the auto-correction cap (G2 = 0.20) to the CGM event, the watchdog (G3 = 0.01) to the hardware event, and the Fill Tubing event I3 has no device safeguard at all. I built one branch for each, converted each per-opportunity event to a per-year probability with 1 − (1 − p)^n, and combined the branches with the exact OR. The result is 0.01645 per user-year, about 197 cases among 12,000 users. The single-G shortcut would have given 0.01526 and hidden that I3 is unprotected. I also put CCF1 above the AND gate of the two alert channels. CCF1 is 0.03, which is 2.5 times the 0.012 of the redundant pair, so the phone alert adds less protection than it seems to.
+
+The evidence is the Brief's given values and the D8 exposure counts, so the ranking is more reliable than the absolute number. What remains uncertain: the model counts one hazardous situation per user-year, and G, H and P2 are teaching values, not field data. I also did not check the K3 severity of every branch myself; I used R3's chain table.
+
+Menna's review changed my work. She found that my draft used the old R0 v1.0 probability scale and called 0.0164 "Frequent", when R0 v1.1 makes it Level 4 Probable, and that the figure did not reconcile because P2 was missing as a node. The decision stayed Unacceptable, but I would have submitted the wrong level. I now draw P2 as its own step and read the version of the scale before I classify any result. Her reviewing habit, recomputing from the inputs, is what I used on K5, PCA-1 and PCA-5.
 
 
 ---
