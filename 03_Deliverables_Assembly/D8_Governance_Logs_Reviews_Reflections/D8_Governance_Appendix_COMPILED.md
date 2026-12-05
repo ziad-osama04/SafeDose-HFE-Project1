@@ -234,7 +234,7 @@
 
 ## 3. Gate Decision & Sign-Off
 - **R4 recommendation:** proceed to PCA-7 memos **with the condition** that the PCA-4 baseline level is restated with the dependence sensitivity before the memos quote "Occasional". The final gate decision is recorded by R6 at the meeting.
-- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 [awaiting] | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
+- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 2026-12-05 | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
 
 
 ---
@@ -942,7 +942,11 @@ Verified all equations directly from Brief §10 parameters:
    - *Location & Defect:* `D1_02_SP1_Shared_Search_Protocol_R1_Mohamed_R6_Nada.md` (§1, §3 line 32) & `Shared_01_Protocol_Summary_R1_Mohamed_R6_Nada.csv` (row 5 & row 9). `SP1 §3` leaves `S16` (SFDA NCMDR), `S17`, `S18`, and `S20` unchecked without a pre-defined search string or portal filter for R6's `PCA-6`, and `Shared_01` row 9 does not distinguish `M2` `FRN` registry slots (`E01–E20`) from `M1` (`K3.1`) external diabetes-pump records (`Z-1609-2024`, FDA `2025-02-05`).
    - *Verified Resolution:* Add an explicit `S16` (SFDA NCMDR public FSN / `MDS-REQ 11`) query specification in `SP1 §3` prior to R6 `PCA-6` execution, and confirm in `SP1 §1` that M1 `K3.1` AID sources stay in M1 (`03_K3`) so the shared F2/PCA-6 register strictly maintains unique `E01–E20` (F2 `FRN`) and `E21+` (`PCA-6` `MEA`) IDs with zero collisions.
 
-**Verification Sign-Off (`Check (b)` Alignment):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved for Protocol Freeze Conditional on R6 Co-Lead Sign-Off & Resolution of `S-F2-10` Window / `S16` Query Spec** (`2026-12-04`)
+## Post-Revision Verification (`2026-12-05`, Commit `bdbd9de`)
+- **Issue 2 Resolved:** R6 added `§3A` (`S16` SFDA query spec, search terms, publication-date window, and `S09–S12` log) in `D1_02_SP1` and confirmed `E01–E20` (F2) vs `E21+` (`PCA-6`) register separation (`E21, E23, E25–E34, E36–E44`, withdrawn IDs not reused).
+- **Issue 1 Partially Resolved:** R6 logged the formal freeze-reconciliation note (`§3B` confirming `§2`, `§4`, and `§5` unchanged) and completed all 4 freeze sign-offs (`§6`, protocol `FROZEN`, synced in `Shared_01`), leaving only R1's `S-F2-10` UK MHRA 29-day window note open.
+
+**Verification Sign-Off (`Check (b)` Alignment):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved & Frozen (R6 `S16` & Freeze Reconciliation Verified `2026-12-05`; Only R1 `S-F2-10` Window Note Open)**
 
 
 ---
