@@ -2,11 +2,24 @@
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[PENDING: date of review of Aya's finished PCA-2]` | **R0 Reference:** `v1.1 SIGNED`
-- **Status:** **PRE-REVIEW CHECKLIST ONLY.** `02_PCA2_Design_Principle_Analysis_R4_Aya.md` is still an unfilled template (3 `[TODO]`). Replace the two items below with real findings.
+- **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
+- **Status:** Reviewed against `M3_PCA2_Principle_Analysis_R4.tex` (Aya's finished draft).
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each principle violation (target 10 or more) cites an exhibit and a Chapter 0 principle P1–P8. PCA-1 facts available for cross-checking: concentration screen accepted in 1.6 s with pre-highlighted default (X4, X5); label on the rear behind an opaque locked door (X3-b, X5); one shared ENTER with no user ID (X4); mass-only review (X5); unlabelled handset (X5).]
-2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: violations are attributed to design, not to the nurse, and are consistent with PCA-1 (no device fault, X8). Check that no violation relies on a fact absent from X1–X12.]
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for PCA-2 draft)
+1. **Issue 1 — Two drug limits are quoted, and the reader cannot tell why (V15 vs PCA-2.0).** PCA-2.0 says the pump compared 11 mg with a **20 mg** limit (X4, 22:25:10), while V15 says the drug limits are **3 mg / 40 mg**. Without a sentence saying which is the per-dose limit and which is the period limit, the two look contradictory. *Fix:* name each limit (type and period) and cite where it appears in X7. The conclusion (limits are in mass, so they cannot detect a concentration error) is correct and consistent with PCA-1.
+2. **Issue 2 — V06 mixes up what is printed where.** It says both concentrations appear in "identical 14-point text" and also that the concentration is printed in 10-point (1 mg/mL) and 12-point (5 mg/mL). The reader cannot tell which is the pump screen and which is the syringe label. *Fix:* split it into "screen text (X5)" and "label text (X6)" so each size has one clear source.
+3. **Minor (header).** The draft header says "Draft for review by R2", but the assigned PCA-2 reviewer is R5. Please correct it in the final file.
+
+## Checks that passed
+
+- **Count and coverage:** 15 violations across all 8 principles (requirement: 10 or more across 6). Each row cites exhibits.
+- **Consistency with PCA-1:** the total of 55 mg (5 × 11 mg) and 11.00 mL match my PCA-1 calculation. Aya splits it as loading 10 mg + 9 demands 45 mg, while PCA-1 splits it by event as 10.0 + 30.0 + 15.0 mg. The totals agree, so one line explaining the different grouping would help.
+- **Design, not nurse:** violations V01–V15 and the Nurse A / Nurse B analysis are attributed to design features, and PCA-2.3 correctly states that no device failed (X8).
+
+## Still to verify
+
+- I could not check every exhibit citation (for example X2 at 18:10–18:14 in V07) against X1–X12 in this review. Aya should confirm each one against the exhibit pack.
+- The names of Principles 1–8 and the wording of Axiom 1, Notes 1.2 should be checked against the Course Brief.
+
+**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Reviewed, 2 issues sent to R4 Aya` — Date: 2026-12-05
