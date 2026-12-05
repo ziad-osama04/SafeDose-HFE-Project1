@@ -229,28 +229,47 @@
 
 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Design_Reviews/DR4_M2_PostChangeCard_Challenger_R3_Ziad.md -->
-# Design Review Record: DR-M2-2 (Module 2 Post-F7 Change Card)
+# Design Review Record: DR-M2-2 (Module 2 Post-F7 Change Card — Card `G1`)
 
-- **Date:** `Pending F7 Change Card Pull & Sprint 4 Meeting` | **Facilitator:** `R6 Nada Mostafa`
+- **Date Executed:** `2026-12-05` | **Facilitator:** `R6 Nada Mostafa` | **R0 Reference:** `v1.1 SIGNED / Annex B`
 - **Designated Rotating Challenge Role:** **R3 — Ziad Osama Ismail (`91240310`)**
-- **Status:** **Pre-Meeting Challenge Preparation Brief Ready (`2026-12-04`)** *(Awaiting completion of `F5`, `F6`, and instructor `F7` Change Card `G1–G5` pull before holding review and signing.)*
+- **Change Card Evaluated:** **`Card G1`** (*Drug A now arrives at `4 mg/mL` instead of `2 mg/mL`; orders stay in `mg/h`; look-alike bag label*, per `09_F7` §1)
+- **Status:** **R3 Challenger Review Executed & Assumption Revisions Applied (`2026-12-05`); Teammate Co-Signatures Open**
 
-## 1. Evidence Scope Queued for Review
-- `M2` Redesign & Controls (`F5`: `M2_05` CSV, redesigned F200 prototype & IFU revisions `D7`);
-- Formative Evaluation Outcomes (`F6`: `>= 72` matched trials + critical-error revision & retest);
-- Instructor Change Card Updates (`F7`: `G1–G5` rows in `M2_07_F7_Change_Card_Updates_R6_Nada.csv` & `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv`);
-- Revised Residual Risk Acceptability vs. `R0 v1.1 §5` (`F3`/`F4a`/`F4b`).
+## 1. Evidence Scope Reviewed
+- `M2` Redesign & Controls (`07_F5`, `M2_05` CSV `C1–C11`, `D6` v2.1 prototype, `D7` Revised IFU `01–04`);
+- Formative Evaluation Outcomes (`08_F6`, `M2_06` CSV — `SIM01–SIM08` simulated dataset + v2.1 handover retest);
+- Fault Tree Verification (`06_F4b`, `M2_04` CSV, `M2_F4b_Tree1/Tree2` — verified in `CR_M2_F4b` post commit `00d7bf2`);
+- Change Card `G1` & Master Traceability (`09_F7`, `M2_08` CSV `15` rows, `M2_07` CSV `0` rows);
+- Updated Hazard & FMEA Risk File (`04_F3` / `M2_02` CSV `H-F200-01..21` and `05_F4a` / `M2_03` CSV `FMEA-F4a-01..21`).
 
-## 2. Pre-Registered Devil's-Advocate Challenges Prepared by R3 — Ziad Osama Ismail
-Per Brief §3.3, R3's sole mandate at `DR-M2-2` is to hunt for **disconfirming evidence** forcing at least one concrete assumption revision after `F7`:
-1. **Challenge 1 (`G5` Look-Alike Administration Set vs. `F5` Keying Assumptions):** Even if `F5` selects an asymmetric keyed `F200 SET 01` connector (`C-F200-09`, `H-F200-16`), do legacy hospital trolley workflows allow nurses to force non-compatible tubing or bypass optical checks when urgent fluids are needed (`IFU §2`: *"a set that fits the door is not evidence of compatibility"*), and what new occlusion/jam hazard is introduced?
-2. **Challenge 2 (`G3` Corridor Transport Power + Alert Fatigue Under `F7` Constraints):** If `F7` modifies battery/transport or wireless/library constraints (`G1`–`G4`), verify whether projected reductions in `F4b`/`F4a` rely on optimistic nurse adherence (`O'`, `D'`) rather than verified `F6` trial/retest observation—and challenge any residual `S4/S5` item claimed `Acceptable` without written benefit–risk justification.
-3. **Assumption Revision Record (`To Be Completed During DR-M2-2 Meeting`):**
-  - *Before:* `[Pending Change Card G1–G5 baseline assumption captured at Sprint 4 DR-M2-2]`
-  - *After (Updated File/ID):* `[Pending documented change in F3/F4a/F4b/F5/F7 & M2 Master Traceability Matrix]`
+## 2. Three Disconfirming Devil's-Advocate Challenges Executed by R3 — Ziad Osama Ismail
 
-## 3. Gate Decision & Sign-Off
-- **Decision:** `[Pending Sprint 4 DR-M2-2 Design Review Execution]` | `R1 [Pending] | R2 [Pending] | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+1. **Challenge 1 (`Card G1` Library Drift, `Basic` Workaround & `R0 §3/§5` Level-4 Floor):**
+   - *Disconfirming Finding:* Because barcode/EHR integration is **Outside** baseline SW 1.4 (`R0 v1.1 Annex B1`), an unsynchronized pharmacy stock change (`4 mg/mL` look-alike bag vs. stale `2 mg/mL` library entry) introduces a failure mode (`H-F200-21` / `FMEA-F4a-21`, `S=10`) that `R01`/`C1` (`NEW CASE` clear) and `C4` (Review display) cannot prevent alone when clinicians type habitual `2.0 mg/mL`. Conversely, strict mismatch lockouts without rapid pharmacy library updates induce `Basic`-mode workarounds (`H-F200-03`). Moreover, `09_F7` Annex A's illustrative `C12` model projection ($P(\text{Harm}) = 1.00 \times 10^{-4}$ per programming opportunity = `1.00 / 10,000`) sits directly on the conservative lower-inclusive boundary of **`R0 v1.1 §3` Level 4 Probable (`10^-4 <= p < 10^-3`) $\implies$ `Unacceptable` for `S5`**, proving numerical modeling cannot close `H-F200-21`.
+   - *Required Control Action:* Enforce `C-F200-12` (`R02` equal-type unprefilled strength list + mandatory re-entry from bag label) paired with `R06` versioned library release control before ward stocking (`V-12`: Card `G1` `T1/T5` usability variants + pharmacy release gate).
+
+2. **Challenge 2 (`Verification Check (b)` Traceability Audit of `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv`):**
+   - *Disconfirming Finding:* Inspecting all `15` rows of `M2_08` reveals four concrete Check (b) gaps requiring R6/R1 cleanup before final risk-file sign-off:
+     1. Dual conflicting `R1/R2` vs `R3` hazard numbering remains in column 4 (`H-F200-01..07` vs `01..20`) pending R1's canonical `03_F2 §F2.6` sync;
+     2. Row 13 (`U07`, `R10` History) shows `R3: —` and `FMEA Row: —`, overlooking that `H-F200-18` and `FMEA-F4a-14` explicitly cover the opaque 20-event `HISTORY` log (`SET` without values/operator ID);
+     3. Row 14 (`U09`, `R11` set/hardware) populates `H-F200-16, 17, 19, 20` yet leaves `FMEA Row: —`, omitting `FMEA-F4a-16, 17, 18, 19, 20`;
+     4. `M2_08` lacks a dedicated traceability row for `Card G1` (`H-F200-21` / `FMEA-F4a-21` / `C-F200-12`), and `M2_07_F7_Change_Card_Updates_R6_Nada.csv` remains unpopulated (`0` rows).
+
+3. **Challenge 3 (`Verification Check (d)` Residual-Risk & Simulated `F6` Guardrail):**
+   - *Disconfirming Finding:* `09_F7 §4–§6` correctly refuses to claim clinical or usability proof from `F6`: `SIM01–SIM08` outcomes are scripted simulations, `v2.1`'s `26/26` browser checks were self-verified by author R5 rather than non-author Check (a) (`R4`), and unmitigated/unverified `S5` hazards (`H-F200-01, 05, 07, 09, 12, 17, 21`) stay **`OPEN / Unacceptable`** (`Unknown` clinical probability). Under `R0 v1.1 §5` and `Check (d)`, zero `S5` risks may be accepted.
+
+## 3. Mandatory Recorded Assumption Revision (Brief §3.3)
+- **Before `DR4`:** Baseline `F3` (`20` scenarios) and `F4a` (`20` rows) assumed one familiar concentration (`2.0 mg/mL`) per drug inside a static library, and `F5` (`C1–C11`) relied on `NEW CASE` clearing (`R01`/`C1`) plus Review display (`C4`) to prevent concentration errors.
+- **After `DR4` (Applied in `M2_02`, `M2_03`, `04_F3`, `05_F4a` on `2026-12-05`):**
+  - Appended **`H-F200-21`** (`S=5` Catastrophic, `CT-04`) to `04_F3` / `M2_02` and **`FMEA-F4a-21`** (`S=10, O=5 [J], D=9, RPN=450`, `S>=9` Override, `RPN'=60 PROJECTED`) to `05_F4a` / `M2_03` capturing `Card G1` library concentration drift and habitual `2.0 mg/mL` entry;
+  - Annotated `H-F200-07`, `H-F200-09`, `FMEA-F4a-07`, `FMEA-F4a-08` with `Card G1` dual-strength conditions and linked `H-F200-18` explicitly to `R10`/`U07`;
+  - Tagged `FMEA-F4a-04` and `FMEA-F4a-19` (`S=8`) explicitly as `Further Reduction Required — Residual Review` per `CR_M2_F3_F4a`;
+  - Logged exact Check (b) reconciliation items for R6 (`M2_07` population + `M2_08` rows 13–14 & `C12`).
+
+## 4. Gate Decision & Sign-Off
+- **Gate Decision:** **Proceed with conditions to engineering development, bench verification, and real formative evaluation ONLY — NOT approved for clinical use or hospital procurement** (aligned with `09_F7 §6` and `R0 v1.1 §5`).
+- **Sign-Offs:** `R3 Ziad Osama Ismail (Challenger): Confirmed / 2026-12-05` | `R1 [Awaiting teammate sign-off] | R2 [Awaiting teammate sign-off] | R4 [Awaiting teammate sign-off] | R5 [Awaiting teammate sign-off] | R6 [Awaiting teammate sign-off]`
 
 
 ---
@@ -602,7 +621,13 @@ Recomputed all 6 quantitative calculations and minimal cut sets directly from Br
    - *Location & Defect:* `06_F4b` (lines 41–49) and `M2_04` report `P(Harm)` (`8.98e-4` baseline $\to$ `1.25e-4` projected, `-86.08%`) without classifying either value on `R0 v1.1 §3` (Per Named Opportunity) and `§5` (5×5 Matrix). Under `R0 v1.1 §3` (`Level 4 Probable`: $10^{-4} \le p < 10^{-3}$), **both** baseline (`8.98e-4`) and projected (`1.25e-4`) remain in **`Level 4 Probable × S4/S5 = Unacceptable`**! In addition, `M2_04` row 3 leaves projected numeric cells untagged (`[PROJECTED]`) and omits the explicit `H|T = 0.10` assumption.
    - *Verified Resolution:* Add an explicit `R0 v1.1 §3/§5` classification note below the `06_F4b` table explaining why `-86.08%` relative reduction still sits inside `Level 4 Probable` (reinforcing Check (d)'s requirement for hard architectural controls and formal residual-risk review rather than claiming acceptability from `-86.08%` alone), and add `[PROJECTED]` tags plus `H|T = 0.10` to `M2_04` row 3.
 
-**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified Exact; Approved Pending `EX1` Symbol Fix, Check (b) `H-ID`/`F4a` Sync & `R0 §5` Level-4 Note** (`2026-12-05`)
+## Post-Revision Verification (`2026-12-05`, Commit `00d7bf2`)
+All three issues above were independently re-verified across `06_F4b_Fault_Trees_and_Quantitative_Sensitivity_R2_Rowida.md`, `M2_04_F4b_FTA_Quant_Sensitivity_R2_Rowida.csv`, `M2_F4b_Tree1_IncorrectSetting_R2_Rowida.mmd`, and `M2_F4b_Tree2_UndetectedInterruption_R2_Rowida.mmd`:
+1. **Issue 1 Resolved:** `EX1 [EC]` converted from `[/"..."/]` to circle basic-event node `(("..."))` in both Mermaid trees; `21` and `13` MCS counts explicitly conditioned on `HE1`/`HE2`; `P(T)` labeled *"Exact Union (assuming U, V independence)"* alongside Calc 4 Fréchet bounds.
+2. **Issue 2 Resolved (Check (b)):** Complete 11-row `L1–L11` traceability table added to `06_F4b §F4b.1(5)` mapping all `F4b` basic events to `H-F200-01..20`, `FMEA-F4a-01..20`, `C-F200-01..10`, and `E-IDs`, with `FMEA-F4a-14` vs `EX1` complementarity reworded cleanly.
+3. **Issue 3 Resolved:** Explicit `R0 v1.1 §3/§5` Level 4 Probable (`Unacceptable` for `S4/S5`) note added below the `06_F4b` table and in `M2_04` rows 2–3 alongside `[PROJECTED]` tags and `H|T = 0.10`.
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **VERIFIED & APPROVED — All 3 Issues Resolved & Check (b) Passed** (`2026-12-05`)
 
 
 ---
@@ -752,7 +777,7 @@ AC3 accepts 5 of 6 correct resumes and AC5 accepts 5 of 6 handover reports, so o
 
 - **Lead Author:** R1 Mohamed Badawy (`91240644`)
 - **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
-- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex C` (`04_PCA4...md` + `M3_PCA4...mmd` + `M3_03...csv`)
+- **Review Date:** `2026-12-04` *(Check (b) updated `2026-12-05`)* | **R0 Reference:** `v1.1 SIGNED / Annex C` (`04_PCA4...md` + `M3_PCA4...mmd` + `M3_03...csv`)
 
 ## Independent Arithmetic Verification (Performed by R3, `2026-12-04`)
 Verified all equations directly from Brief §10 parameters:
@@ -770,11 +795,11 @@ Verified all equations directly from Brief §10 parameters:
    - *Location & Defect:* `04_PCA4` lines 93–94 multiplies `PB1' (0.05) × PB2' (0.05) = 0.0025` inside an AND gate assuming statistical independence. Yet Exhibit `X3-d` proves the exact hospital condition that disabled barcoding in 2024 (*shortage replacement labels + high evening ward load*) also induces rushed/rubber-stamped second-nurse checks (`PB1` & `PB2` share common organizational pressure!).
    - *Verified Resolution:* Add a brief sensitivity/CCF note under `§PCA-4.4` stating that `P(PB') = 0.0025` holds strictly **only if `C-PCA-04` enforces a hard barcode scan interlock** (blocking override during label mismatches); if supervisory barcode-bypass workarounds (`CCF_scan`) re-emerge at even `1%`, `P(PB')` rises `5x` to `~0.0125`, reinforcing why Level 1 single-concentration ward stocking (`PA1'`) and `EtCO2` (`PC1'`) are indispensable.
 
-3. **Issue 3 (`PCA-4.2 MCS Table Reconciliation Footnote + Pending Check (b) Links to PCA-5/PCA-6`):**
-   - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) currently verifies clean traceability of all `PA/PB/PC` events back to `DOC` Exhibits (`X1–X9`), while downstream links to R2 `PCA-5` (`URRA-PCA-01+`) and R6 `PCA-6` (`E21+`) await those teammates' commits.
-   - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event), and complete final Check (b) sign-off once `PCA-5` and `PCA-6` land on `main`.
+3. **Issue 3 (`PCA-4.2 MCS Table Reconciliation Footnote + Check (b) Links to PCA-5/PCA-6`):**
+   - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) initially awaited `PCA-5` and `PCA-6` commits on `main`; downstream Check (b) links to R2's `PCA-5` (`PU-01..PU-22` in `M3_04`, commit `53b31f0`) and R6's `PCA-6` (`E21–E40` in `06_PCA6` & `M3_05`, commit `2e9ab18`) are now verified on `main`, while R1's `PCA-4` file still needs the `§PCA-4.2` MCS footnote plus direct citations to `PU-01..PU-22` and `E21–E40`.
+   - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event) alongside the `PCA-5` (`PU-01..PU-22`) and `PCA-6` (`E21–E40`) cross-references.
 
-**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified Exact; Approved Pending `R0 §5` S4/S5 Residual Tag & CCF/MCS Notes** (`2026-12-04`)
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified & `PCA-5`/`PCA-6` Downstream Check (b) Verified; Final Closure Pending R1's `R0 §5` S4/S5 Tag & CCF/MCS Notes** (`2026-12-05`)
 
 
 ---

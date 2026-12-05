@@ -308,16 +308,16 @@ This evidence robustly supports **hazard identification (`F3`)**, **design requi
 
 ---
 
-### F3.1–F3.3 Complete Hazard Register Summary (`20` Scenarios, `17` Use-Related, `13` Zero-Fault, `10` Critical Tasks)
+### F3.1–F3.3 Complete Hazard Register Summary (`21` Scenarios, `18` Use-Related, `14` Zero-Fault, `10` Critical Tasks)
 
 - **Brief Quota Verification:**
-  - **Total distinct hazardous scenarios:** **`20`** (`H-F200-01`–`H-F200-20`) — exceeds $\ge 18$.
-  - **Use-related scenarios:** **`17`** (`H-F200-01`–`H-F200-13`, `H-F200-15`–`H-F200-18`) — exceeds $\ge 10$.
-  - **Zero component-fault (`Axiom 1`) scenarios:** **`13`** (`H-F200-01`–`H-F200-12`, `H-F200-18`) — exceeds $\ge 3$.
+  - **Total distinct hazardous scenarios:** **`21`** (`H-F200-01`–`H-F200-21`, incl. `F7` Card `G1`) — exceeds $\ge 18$.
+  - **Use-related scenarios:** **`18`** (`H-F200-01`–`H-F200-13`, `H-F200-15`–`H-F200-18`, `H-F200-21`) — exceeds $\ge 10$.
+  - **Zero component-fault (`Axiom 1`) scenarios:** **`14`** (`H-F200-01`–`H-F200-12`, `H-F200-18`, `H-F200-21`) — exceeds $\ge 3$.
   - **All 10 Mandatory Brief Topics Covered:**
     1. *Programming:* `H-F200-01`, `H-F200-02`, `H-F200-03`, `H-F200-04`
     2. *Units:* `H-F200-05`, `H-F200-06`
-    3. *Concentration:* `H-F200-07`, `H-F200-08`
+    3. *Concentration:* `H-F200-07`, `H-F200-08`, `H-F200-21` (`F7` Card `G1`)
     4. *New-case preparation:* `H-F200-09`
     5. *Operating state:* `H-F200-10`, `H-F200-11`
     6. *Alarm response:* `H-F200-12`, `H-F200-13`
@@ -346,9 +346,10 @@ This evidence robustly supports **hazard identification (`F3`)**, **design requi
 | `H-F200-15` | Power / Transport (`DOC`: IFU §2–4, §9; `EXT`: `E07`, `E18 §9.1`) | Bedrail covers rear speaker + loose power cord disconnects (`BAT LOW` attenuated $<65\text{ dBA}$ noise) $\to$ Missed low-battery alert $\to$ Unanticipated battery halt $\to$ **Therapy delay / hypotension** | **3 Serious** | `CT-07` | **Further Reduction** |
 | `H-F200-16` | Accessories (`DOC`: Brief Obs. 8, IFU §2, §4; `EXT`: `E11`) | Look-alike non-compatible trolley set seats mechanically in door slot (`fit != compatibility`) $\to$ Wrong bore/durometer compliance $\to$ +/-20–40% inaccuracy or failed clamp $\to$ **Severe mis-dosing** | **4 Critical** | `CT-08` | **Further Reduction** |
 | `H-F200-17` | Accessories / Prep (`DOC`: IFU §2, §4, §10; `EXT`: `E10`, `E11`) | Worn door clamp seat (`E11`), omitted manual clamp, or connected priming $\to$ Unrestricted gravity free-flow of entire bag $\to$ Massive sudden IV bolus $\to$ **Fatal drug overdose / edema** | **5 Catastrophic** | `CT-08` | **Unacceptable** |
-| `H-F200-18` | Handover (`DOC`: Brief Obs. 5, IFU §9, §11; `EXT`: `E05`, `E18`) | State split across 3 menus + opaque 20-event `SET` log without old/new values or user $\to$ Hidden wrong context propagated across shifts $\to$ Prolonged silent mis-infusion $\to$ **Sustained severe harm** | **4 Critical** | `CT-09` | **Further Reduction** |
+| `H-F200-18` | Handover (`DOC`: Brief Obs. 5, IFU §9, §11; `EXT`: `E05`, `E18`) | State split across 3 menus + opaque 20-event `SET` log without old/new values or user (also covers `R10`/`U07`) $\to$ Hidden wrong context propagated across shifts $\to$ Prolonged silent mis-infusion $\to$ **Sustained severe harm** | **4 Critical** | `CT-09` | **Further Reduction** |
 | `H-F200-19` | Maintenance (`DOC`: IFU §2, §10; `EXT`: `E08`, `E13`) | Dropped pump looks intact and passes startup self-test with cracked internal bezel/platen (`E13` Recall `Z-0430-2026`) $\to$ Silent mis-calibration returned to ward $\to$ Wrong flow/free-flow $\to$ **Severe dosing injury** | **4 Critical** | `CT-10` | **Further Reduction** |
 | `H-F200-20` | Maintenance / Cleaning (`DOC`: IFU §2, §10; `EXT`: `E09`) | Spray ingress into speaker/door/inlet OR overdue annual PM (`E09` 63-cycle overdue stop) $\to$ Corroded interlock/speaker or fatigued pack $\to$ Sudden failure mid-drip $\to$ **Severe therapy interruption** | **4 Critical** | `CT-10` | **Further Reduction** |
+| `H-F200-21` | Concentration / Library (`DOC`: Card `G1`, `F7`, IFU §5–6; `EXT`: `E01`, `E03`) | Pharmacy stocks `4 mg/mL` Drug A in look-alike bags while library lists `2 mg/mL` only (or habitual `2.0 mg/mL` entered) $\to$ $2\times$ volumetric calculation error (`10` vs `5 mL/h`) inside Library limits $\to$ Sustained $2\times$ overdose (`40 mg/h`) $\to$ **Toxicity / hypotension / death** | **5 Catastrophic** | `CT-04` | **Unacceptable** |
 
 #### Severity-Based Critical-Task Selection Table (`F3.3` — 10 Tasks, $\ge 8$ Required)
 
@@ -359,12 +360,12 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | `CT-01` | Numeric rate & decimal entry within Library boundaries | **S5 Catastrophic** (`H-F200-01`, `H-F200-03`) | `F6 T2`, Hard-limit / >=3x delta test |
 | `CT-02` | Safely pausing & resuming rate edit after >=30 s interruption | **S4 Critical** (`H-F200-02`) | `F6 T2` (30 s interruption trial) |
 | `CT-03` | Tactile discrimination and execution of `START` vs `STOP` | **S4 Critical** (`H-F200-04`) | `F5` physical control check / `F6` |
-| `CT-04` | Executing `NEW CASE` reset, setting `mL/h` vs `mg/h` unit & concentration | **S5 Catastrophic** (`H-F200-05`–`09`) | `F6 T1` (`mg/h -> mL/h` sequence) |
+| `CT-04` | Executing `NEW CASE` reset, setting `mL/h` vs `mg/h` unit & concentration (incl. Card `G1` `4 mg/mL`) | **S5 Catastrophic** (`H-F200-05`–`09`, `H-F200-21`) | `F6 T1` (`mg/h -> mL/h` + Card `G1` variant) |
 | `CT-05` | Distinguishing `Live` active infusion from `Demo`, `Stopped`, & `KVO` | **S4 Critical** (`H-F200-10`, `H-F200-11`) | `F6 T3` (delivery-state check) |
 | `CT-06` | Managing `SILENCE`, detecting post-silence `OCCL`, & recovering safely | **S5 Catastrophic** (`H-F200-12`, `H-F200-13`) | `F6 T4` (silence-then-occlusion) |
 | `CT-07` | Preparing pump & assessing remaining runtime before transport | **S4 Critical** (`H-F200-14`, `H-F200-15`) | `F6 T6` (transport preparation) |
 | `CT-08` | Selecting & loading `F200 SET 01` safely without free-flow | **S5 Catastrophic** (`H-F200-16`, `H-F200-17`) | `F7 G5` look-alike rejection & clamp test |
-| `CT-09` | Performing structured nursing shift handover audit | **S4 Critical** (`H-F200-18`) | `F6 T5` (shift handover report) |
+| `CT-09` | Performing structured nursing shift handover & verifying `R10` history log | **S4 Critical** (`H-F200-18`) | `F6 T5` (handover + Card `G1` conc check) |
 | `CT-10` | Inspecting/quarantining dropped or wet pumps & verifying annual PM | **S4 Critical** (`H-F200-19`, `H-F200-20`) | Post-impact shock log & biomed test |
 
 ---
@@ -388,10 +389,10 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 <!-- Source: 03_Deliverables_Assembly/D4_Module2_FormaFlow_F200_and_Integration/sections/05_F4a_Use_Related_and_Process_FMEA_R3_Ziad.md -->
 ## Task F4a: Use-Related & Process FMEA (Lead: R3 Ziad Osama Ismail | Reviewers: R1 Mohamed, R2 Rowida)
 
-- **Editable CSV Source:** [`M2_03_F4a_FMEA_R3_Ziad.csv`](../../D5_Editable_Registers/csv_sources/M2_03_F4a_FMEA_R3_Ziad.csv) (all 22 required fields populated across all `20` rows; compiled into `SafeDose_Module2_F200_Registers_and_Traceability.xlsx`).
+- **Editable CSV Source:** [`M2_03_F4a_FMEA_R3_Ziad.csv`](../../D5_Editable_Registers/csv_sources/M2_03_F4a_FMEA_R3_Ziad.csv) (all 22 required fields populated across all `21` rows; compiled into `SafeDose_Module2_F200_Registers_and_Traceability.xlsx`).
 - **Brief Compliance Check:**
-  - **Total FMEA Rows:** **`20`** (`FMEA-F4a-01`–`FMEA-F4a-20`) — exceeds $\ge 18$.
-  - **Use-Related Failure Modes (`FMEA-F4a-01`–`14`):** **`14`** — exceeds $\ge 10$.
+  - **Total FMEA Rows:** **`21`** (`FMEA-F4a-01`–`FMEA-F4a-21`, incl. `F7` Card `G1`) — exceeds $\ge 18$.
+  - **Use-Related / Process Failure Modes (`FMEA-F4a-01`–`14`, `21`):** **`15`** — exceeds $\ge 10$.
   - **Technical / Accessory Failure Modes (`FMEA-F4a-15`–`20`):** **`6`** — exceeds $\ge 4$.
   - **Method Discipline (`R0 v1.1 §6`):** Every *Failure Mode* describes **specifically how the task step or component fails** (NEVER the patient injury!), every `O` carries its `[T/R/SD/J]` evidence tag, `S'` equals `S` because severity cannot be reduced without changing the harm endpoint, and every post-control rating (`S'`, `O'`, `D'`, `RPN'`) stays strictly tagged **`PROJECTED`** until `F6` / verification testing completes!
 
@@ -405,6 +406,7 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | `FMEA-F4a-05` | Use | Prior `mg/h` retained across `NEW CASE` while new `mL/h` number entered | `H-F200-05` | **10** | `6 [R]` | 9 | **540** | **YES (L1/L2)** | `C-F200-01/02` (`L1+L2/S8`) | 10 | 2 | 2 | **40** `PROJECTED` |
 | `FMEA-F4a-12` | Use | 3 s `SILENCE` latches `Audio off` across `OCCL`/`AIR`/`BAT END`/`NEW CASE` | `H-F200-12` | **10** | `6 [R]` | 9 | **540** | **YES (L1/L2)** | `C-F200-04` (`L1+L2/S8+6`) | 10 | 2 | 2 | **40** `PROJECTED` |
 | `FMEA-F4a-07` | Use | Stale retained concentration divides new `mg/h` entry unseen on `REVIEW` | `H-F200-07` | **10** | `5 [R]` | 9 | **450** | **YES (L1/L2)** | `C-F200-01/02` (`L1+L2/S8+6`) | 10 | 2 | 2 | **40** `PROJECTED` |
+| `FMEA-F4a-21` | Use/Proc | Library stale at `2 mg/mL` after `4 mg/mL` supply OR habitual `2.0 mg/mL` typed (`Card G1`) | `H-F200-21` | **10** | `5 [J]` | 9 | **450** | **YES (L1/L2)** | `C-F200-12` (`L2/S6+5`) | 10 | 2 | 3 | **60** `PROJECTED` |
 | `FMEA-F4a-01` | Use | Decimal omitted/shifted (`10x`) & soft limit overridden via `CONTINUE` | `H-F200-01` | **10** | `5 [R]` | 8 | **400** | **YES (L1/L2)** | `C-F200-01/03` (`L1+L2/S8+6`) | 10 | 2 | 2 | **40** `PROJECTED` |
 | `FMEA-F4a-17` | **Tech** | Worn/cracked door clamp seat fails to pinch line when door opens | `H-F200-17` | **10** | `3 [R]` | 9 | **270** | **YES (L1/L2 — low RPN!)** | `C-F200-09` (`L1+L2/S8+6`) | 10 | 2 | 3 | **60** `PROJECTED` |
 | `FMEA-F4a-02` | Use | Unsaved draft rate silently discarded at 20 s timeout during 30 s interruption | `H-F200-02` | **9** | `6 [J]` | 8 | **432** | **YES (L1/L2)** | `C-F200-06` (`L1+L2/S6`) | 9 | 2 | 2 | **36** `PROJECTED` |
@@ -426,8 +428,8 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 
 ### F4a.3 Governance Rules: Severity Override ($S \ge 9$), RPN Limits, Detection vs. Harm & `PROJECTED` Discipline
 
-1. **Mandatory $S \ge 9$ Severity Override (`18` Rows Flagged):** Under `R0 v1.1 §6`, **every** row with $S \ge 9$ (`18` of `20` rows above) requires **at least one ISO 14971 Level 1 (Inherent Safety) or Level 2 (Protective Interlock/Measure) design control**, **regardless of Initial RPN**.
-   - *Concrete Anti-RPN Proof (`FMEA-F4a-17` & `FMEA-F4a-20`):* Notice that **`FMEA-F4a-17`** (broken anti-free-flow door clamp seat, Initial `RPN = 270`, rank 18/20) and **`FMEA-F4a-20`** (apparent active UI with unresolved upstream occlusion, `E14`, Initial `RPN = 243`, rank 20/20) sit *below* `FMEA-F4a-19` (`RPN = 256`) and only slightly above `FMEA-F4a-04` (`RPN = 240`) purely because `O = 3 [R]` is lower. Yet both cause **Critical or Catastrophic (`S = 9–10`) patient harm**! Using RPN as a threshold to dismiss them would violate `R0 v1.1`, Brief §8 (`F4a`), and `E16`. RPN is strictly a scheduling aid among already-mandated actions (`RPN 560 -> 540 -> 450` prioritized first in `F5`), NEVER an acceptance threshold.
+1. **Mandatory $S \ge 9$ Severity Override (`19` Rows Flagged):** Under `R0 v1.1 §6`, **every** row with $S \ge 9$ (`19` of `21` rows above) requires **at least one ISO 14971 Level 1 (Inherent Safety) or Level 2 (Protective Interlock/Measure) design control**, **regardless of Initial RPN**.
+   - *Concrete Anti-RPN Proof (`FMEA-F4a-17` & `FMEA-F4a-20`):* Notice that **`FMEA-F4a-17`** (broken anti-free-flow door clamp seat, Initial `RPN = 270`, rank 19/21) and **`FMEA-F4a-20`** (apparent active UI with unresolved upstream occlusion, `E14`, Initial `RPN = 243`, rank 21/21) sit *below* `FMEA-F4a-19` (`RPN = 256`) and only slightly above `FMEA-F4a-04` (`RPN = 240`) purely because `O = 3 [R]` is lower. Yet both cause **Critical or Catastrophic (`S = 9–10`) patient harm**! Using RPN as a threshold to dismiss them would violate `R0 v1.1`, Brief §8 (`F4a`), and `E16`. RPN is strictly a scheduling aid among already-mandated actions (`RPN 560 -> 540 -> 450` prioritized first in `F5`), NEVER an acceptance threshold.
 2. **Detection (`D`) Does NOT Equal Harm Probability Reduction:** Improving visual detection (e.g., making `STATUS > DETAILS` marginally clearer, lowering `D` from `9` to `5`) leaves patients exposed whenever busy ward clinicians are interrupted (`H-F200-02`), alert-fatigued (`E04`), or distant (`H-F200-12`). Only architectural elimination (`NEW PATIENT FULL RESET`, `Hard Limits`, removing permanent `Audio off`, captive anti-free-flow clamps) reduces clinical harm probability.
 3. **`PROJECTED` Status Until Verified:** Every `S'`, `O'`, `D'`, and `RPN'` value in `M2_03_F4a_FMEA_R3_Ziad.csv` remains explicitly tagged **`PROJECTED`** until `F5` prototype inspection, bench testing, and R5 Menna's `F6` formative evaluation (`>= 72` trials + error retest) confirm effectiveness via non-author Verification Check (a) (R4 Aya) and Check (d) (R2 Rowida + R3 Ziad).
 4. **FMEA $\leftrightarrow$ Fault Tree (`F4b`) Cross-Links (`6` Explicit Links Provided, $\ge 4$ Required):**
