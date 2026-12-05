@@ -1,10 +1,38 @@
 ## Module 2 & Integrated Report Appendix: Limitations, AI-Use Disclosure & References
 
 ### Project & Classroom Limitations
-- [TODO: Summarize classroom simulation boundaries, surrogate participants, teaching-dataset probabilities, and non-establishment of clinical safety/regulatory clearance.]
+- **Simulation only.** The user roles in F1 (new nurse, experienced nurse, pharmacist, clinical engineer, cleaning staff) are simulated by team members; they are labelled simulated and are not real participants. The cleaning-staff role has no recorded answers.
+- **No real evaluation sessions.** F6 contains no results from real participants; R5's prototype checks (26 of 26) are the author's own and are not independent verification.
+- **Teaching-dataset probabilities.** The F4b values (for example 8.98 to 1.25 per 10,000) and the G1 sensitivity cases are invented teaching values or assumptions, labelled PROJECTED or ASM. They are not measured and do not model every path.
+- **Real records identify hazards only.** MAUDE and recall records (E01 onward) are passive, have no denominator and cannot be turned into probabilities (R0).
+- **No clinical or regulatory claim.** Nothing here shows that the F200 is safe or cleared for use; the recommendation is limited to further development and formative evaluation.
 
 ### Mandatory AI-Use Disclosure Paragraph (Brief §15)
-[TODO: Customize from `D8/AI_Use_Disclosure_Template.md` covering Module 2 & Integration.]
+> **AI-Use Disclosure Statement:**  
+> During the preparation of this report, team members used Claude (Anthropic) strictly within the bounds of Section 15 of the project brief: to check arithmetic and unit conversions against the team's own files, to check grammar and the layout of tables, to convert document formats, to compare the text of one section with another for consistency, and to point to publicly accessible technical references that team members then opened and read themselves on the official FDA, SFDA, AHRQ and Joint Commission pages. In Module 2 and the integration section, R6 used it to compare the F1, F7 and K7 text for consistency and to check the F4b sensitivity arithmetic. No AI tool generated hazard lists, risk scores, probability estimates, exhibit critiques, user interviews, participant observations or database report identifiers. Every score, causal chain, MAUDE or openFDA record, usability observation and engineering judgment in this submission is the team's own and was checked by the member who owns it. Values labelled PROJECTED or ASM are teaching-data assumptions and are not measured results.
 
 ### References
-- [TODO: Cite Brief v2.0, Document 3 (`F200 IFU Rev A`), Course Notes Ch. 0–1, and all verified `E01+` external sources.]
+- Course project brief: *HFE Team Project 1 v2.0*.
+- Document 3: FormaFlow F200 Instructions for Use, `F200 IFU Rev A`.
+- Course notes, Chapters 0–1.
+- *R0 Risk Management Plan v1.1* (signed).
+- ISO 14971:2019.
+- **E01** — MAUDE Voluntary Report MW5107040: B. Braun Infusomat Space KCl Rate Jump (MAUDE / openFDA (S1/S10); MDR Key 13385693 / MW5107040). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13385693 (accessed 2026-12-03)
+- **E02** — MAUDE Report 2016493-2022-102827: Alaris Insulin Unit/Rate Confusion (MAUDE / openFDA (S1/S10); MDR Key 13436085 / 2016493-2022-102827). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13436085 (accessed 2026-12-03)
+- **E03** — MAUDE Report 2016493-2022-132252: Alaris Ketamine Concentration Mismatch (MAUDE / openFDA (S1/S10); MDR Key 14165960 / 2016493-2022-132252). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14165960 (accessed 2026-12-03)
+- **E04** — MAUDE Report 2016493-2025-136075: Alaris Remifentanil Decimal Error & Soft-Limit Override (MAUDE / openFDA (S1/S10); MDR Key 23591262 / 2016493-2025-136075). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=23591262 (accessed 2026-12-03)
+- **E05** — MAUDE Report 9615050-2021-00184: Plum 360 Post-Op Cardiorespiratory Arrest & Alarm Silence Log (MAUDE / openFDA (S1/S10); MDR Key 13114653 / 9615050-2021-00184). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13114653 (accessed 2026-12-03)
+- **E06** — MAUDE Report 3012307300-2022-05850: CADD Multiple High-Alarm Silences Before Sensor Fault (MAUDE / openFDA (S1/S10); MDR Key 14015405 / 3012307300-2022-05850). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14015405 (accessed 2026-12-03)
+- **E07** — MAUDE Report 9615050-2022-00043: Plum 360 Sudden Shutdown During Norepinephrine Transport (MAUDE / openFDA (S1/S10); MDR Key 13710549 / 9615050-2022-00043). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13710549 (accessed 2026-12-03)
+- **E08** — MAUDE Report 3012307300-2022-02940: Medfusion 4000 Sudden Battery Depleted Black Screen at 83-91% (MAUDE / openFDA (S1/S10); MDR Key 13484412 / 3012307300-2022-02940). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13484412 (accessed 2026-12-03)
+- **E09** — MAUDE Report 3004548776-2022-00023: Volumat MC Agilia Unexpected Stop During Amiodarone (MAUDE / openFDA (S1/S10); MDR Key 13744649 / 3004548776-2022-00023). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13744649 (accessed 2026-12-03)
+- **E10** — MAUDE Report 1314492-2022-00445: Baxter Spectrum Free-Flow After Occlusion Alarm Unloading (MAUDE / openFDA (S1/S10); MDR Key 13527221 / 1314492-2022-00445). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13527221 (accessed 2026-12-03)
+- **E11** — MAUDE Report 2016493-2022-113044: Alaris Broken Safety-Clamp Seat Causing Insulin Free-Flow (MAUDE / openFDA (S1/S10); MDR Key 13718497 / 2016493-2022-113044). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13718497 (accessed 2026-12-03)
+- **E12** — FDA Recall Z-2223-2026: Ivenix LVP Software Battery-Health Anomaly (69% False Shutdown) (FDA Recall (S3/S10/S12); Z-2223-2026 (RES 98929)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=98929 (accessed 2026-12-03)
+- **E13** — FDA Correction Z-0430-2026: BD Alaris 8100 Dropped/Jarred Bezel Assembly Correction (FDA Recall / Correction (S3/S10/S13); Z-0430-2026 (RES 97669)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=97669 (accessed 2026-12-03)
+- **E14** — FDA Correction Z-0529-2022: Baxter Spectrum IQ Silent Non-Delivery After Upstream Occlusion (FDA Recall / Correction (S3/S10); Z-0529-2022 (RES 89017)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=89017 (accessed 2026-12-03)
+- **E15** — UK MHRA / EU Field Safety Notice: Baxter EVO IQ Large Volume Pump Occlusion Sensor Re-Baselining (UK MHRA / HPRA FSN (S5); MHRA Ref 38329736 / 2026/001/019/601/021). https://assets.hpra.ie/data/docs/default-source/product-updates/december-2024/evo-iq-large-volume-pump_baxter-healthcare-sa_advice-regarding-a-software-upgrade.pdf?sfvrsn=1c1727a9_1 (accessed 2026-12-05)
+- **E16** — Applying Human Factors and Usability Engineering to Medical Devices (Guidance) (FDA HF Guidance (S7); FDA-2011-D-0469 (Issued 2016-02-03)). https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices (accessed 2026-12-03)
+- **E17** — Infusion Pumps Total Product Life Cycle: Guidance for Industry and FDA Staff (FDA Pump Guidance (S8); FDA Infusion Pumps TPLC Guidance (2014-12-02)). https://www.fda.gov/regulatory-information/search-fda-guidance-documents/infusion-pumps-total-product-life-cycle (accessed 2026-12-03)
+- **E18** — Plum 360 Infuser System Operating Manual (English, SW 15.x, List 30010) (Real Manufacturer IFU (F2.4); ICU Medical Plum 360 SOM IFU0000340 (01, 2021-10)). https://www.icumed.com/media/n5tjdsey/plum_360_som_pn-ifu0000340_21658851.pdf (accessed 2026-12-03)
+- **E19** — FDA Recall Z-1019-2025: Ivenix LVP Software Pause-Audio Lockup & Secondary-to-Primary Switch (FDA Recall (S3/S10/S12); Z-1019-2025 (RES 96085)). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=96085 (accessed 2026-12-03)
