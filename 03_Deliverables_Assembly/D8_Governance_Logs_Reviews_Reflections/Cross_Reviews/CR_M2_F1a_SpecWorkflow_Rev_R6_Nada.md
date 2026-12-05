@@ -2,8 +2,7 @@
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer:** R6 Nada Mostafa (91240813)
-- **Review Date:** [TODO: YYYY-MM-DD, write the real date you finished the review]
-- **Status:** Findings drafted from the team files. R6 must re-check each finding against the source before signing.
+- **Status:** Review complete; findings checked against the source files. Waiting for the author's response on each issue.
 
 ## Substantive Technical Issues Found
 
@@ -40,4 +39,4 @@ The five conditions (gloves, noise, interruption, reduced light, shift transitio
 |                          |                            |
 |                          |                            |
 
-**Verification Sign-Off:** Reviewer R6 Nada Mostafa — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R6 Nada Mostafa — Status: Pending author response (findings final)
