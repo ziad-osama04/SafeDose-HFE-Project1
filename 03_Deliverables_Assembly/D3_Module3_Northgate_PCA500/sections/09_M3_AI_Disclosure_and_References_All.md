@@ -9,7 +9,7 @@
 - Course notes, Chapters 0–1.
 - ISO 14971:2019; 21 CFR Part 803.
 - openFDA device event API, product code MEA (`https://api.fda.gov/device/event.json`), accessed 2026-12-05 (Search Log S05, S06).
-- **E21** — FDA Total Product Life Cycle: product code MEA, pump, infusion, PCA (FDA TPLC (S15); Product code MEA). [R6: paste the TPLC page URL for MEA from your browser] (accessed 2026-12-05)
+- **E21** — FDA Total Product Life Cycle: product code MEA, pump, infusion, PCA (FDA TPLC (S15); Product code MEA). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfTPLC/tplc.cfm?id=MEA (accessed 2026-12-05)
 - **E23** — Safe use of opioids in hospitals (Joint Commission (S22); Sentinel Event Alert 49). https://opioidhalo.masimo.com/siteassets/us/documents/pdf/sea_49_opioids_8_2_12.pdf (third-party copy) (accessed 2026-12-05)
 - **E25** — MAUDE MDR 20629012, product code MEA (MAUDE (S1, via web search); MDR key 20629012 / 2016493-2024-40669). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20629012&pc=MEA (accessed 2026-12-05)
 - **E26** — MAUDE MDR 20415718, product code MEA (MAUDE (S1, via web search); MDR key 20415718 / 2016493-2024-38445). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20415718&pc=MEA (accessed 2026-12-05)
@@ -26,7 +26,7 @@
 - **E38** — PCA Overdose (Doyle DJ) (AHRQ PSNet WebM&M (S11); PCA Overdose (Doyle DJ)). https://psnet.ahrq.gov/web-mm/pca-overdose (accessed 2026-12-05)
 - **E39** — Class 1 recall: BD Alaris PCU (REF 8015), Alaris PCA Module 8120 syringe compatibility (FDA recall database (S3); Z-0184-2024). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=203460 (accessed 2026-12-05)
 - **E40** — Class 1 recall: CareFusion Alaris PCA Module, Model 8120 software issues (FDA recall database (S3), extension; Z-1362-2020). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=179659 (accessed 2026-12-05)
-- **E41** — SFDA weekly FSCA update WU2343 (SFDA weekly FSCA update (S16); WU2343). [R6: paste the SFDA record link] (accessed 2026-12-05)
-- **E42** — SFDA weekly FSCA update WU228 (SFDA weekly FSCA update (S16); WU228). [R6: paste the SFDA record link] (accessed 2026-12-05)
-- **E43** — Three key issues could interrupt / affect the infusion (Alaris PCU/LVP/SYR/PCA) (SFDA Safety Communication (S16), extension; SG-2008-255-H). [R6: paste the SFDA record link] (accessed 2026-12-05)
+- **E41** — SFDA weekly FSCA update WU2343 (SFDA weekly FSCA update (S16); WU2343). https://sfda.gov.sa/sites/default/files/2023-10/%28WU2343%29.pdf (accessed 2026-12-05)
+- **E42** — SFDA weekly FSCA update WU228 (SFDA weekly FSCA update (S16); WU228). https://sfda.gov.sa/sites/default/files/2022-02/%28WU228%29.pdf (accessed 2026-12-05)
+- **E43** — Three key issues could interrupt / affect the infusion (Alaris PCU/LVP/SYR/PCA) (SFDA Safety Communication (S16), extension; SG-2008-255-H). https://sfda.gov.sa/sites/default/files/2020-08/%28SG-2008-255-H%29.pdf (accessed 2026-12-05)
 - **E44** — SFDA FAQ: reporting of device incidents (SFDA FAQ page (S16); SFDA FAQ on reporting). https://sfda.gov.sa/en/faq?page=18&tags=2 (accessed 2026-12-05)
