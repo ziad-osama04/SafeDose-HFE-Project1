@@ -689,12 +689,13 @@ E37: Hicks RW, “Death by PCA”, AHRQ PSNet WebM&M case study, 1 February 2013
 | 6 Handset marked “patient only”; flag repeated presses while the patient is sedated.                                                                    | Principles 3 and 6 (visitors are real users)                    | X3-e, X5, X12 F-3 · proxy PCA, in P2   | Level 2 (alert) and Level 3 (marking).                                                    |
 | 7 Optional link to SpO₂/EtCO₂ monitors so the pump alerts or pauses on a respiratory alarm.                                                             | Principle 6 (real-world demands)                                | X2, X9 · PC2                           | Level 2. Today no pump-to-monitor link is documented.                                     |
 | 8 Event log records user identity and old/new values, and cannot be cleared on return to service.                                                       | Principle 8 (recovery); ISO 14971 clause 10                     | X4, X8                                 | Level 2. Keeps evidence of the kind lost in X8.                                           |
+| 9 Soft limits: every override needs a recorded reason and the user’s identity; repeated overrides within a set period alert a supervisor or pharmacy. | Principles 2 and 5 (do not rely on vigilance; limits that can be passed need a trace) | X7 · PB3; PCA-6 E26 | Level 2. Not credited in TE-PCA (PB3 stays 1.0 until item 3). |
 
 **Request to revise your risk-management file.** Please review and revise it under ISO 14971:2019: clause 5.2 (reasonably foreseeable misuse), 5.4 (hazardous situations arising with no fault), 5.5 and 6 (re-estimate and re-evaluate concentration mismatch and proxy PCA), 7.1 (control options in order, with information for safety never the sole control), 7.4 and 7.5 (benefit–risk and new risks), 7.6, 8 and 9, and 10.2–10.4 (collect and review field reports, including user-facility reports such as F-1 to F-4). Update the usability file under IEC 62366-1 to match.
 
 **Please reply within 30 days with** (a) the revised risk-file extract; (b) your reporting and field-action assessment; (c) a timeline for recommendations 1 to 5. Our figures are projections from teaching data, and we do not claim the PCA-500 is unsafe in other settings. The hospital is making its own changes (Memo 1) so that responsibility is shared.
 
-**AI-use disclosure (Brief §15).** Claude (Anthropic) was used to assist with drafting the structure and wording and checking arithmetic against the team files. All outputs were reviewed and verified by the team, with every recommendation, value, and judgment confirmed by R6 and reviewed
+**AI-use disclosure (Brief §15).** Claude (Anthropic) was used to assist with drafting the structure and wording and checking arithmetic against the team files. All outputs were reviewed and verified by the team, with every recommendation, value, and judgment confirmed by R6 and reviewed by the other team members.
 
 
 ---
@@ -712,7 +713,7 @@ E37: Hicks RW, “Death by PCA”, AHRQ PSNet WebM&M case study, 1 February 2013
 - Course notes, Chapters 0–1.
 - ISO 14971:2019; 21 CFR Part 803.
 - openFDA device event API, product code MEA (`https://api.fda.gov/device/event.json`), accessed 2026-12-05 (Search Log S05, S06).
-- **E21** — FDA Total Product Life Cycle: product code MEA, pump, infusion, PCA (FDA TPLC (S15); Product code MEA). [R6: paste the TPLC page URL for MEA from your browser] (accessed 2026-12-05)
+- **E21** — FDA Total Product Life Cycle: product code MEA, pump, infusion, PCA (FDA TPLC (S15); Product code MEA). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfTPLC/tplc.cfm?id=MEA (accessed 2026-12-05)
 - **E23** — Safe use of opioids in hospitals (Joint Commission (S22); Sentinel Event Alert 49). https://opioidhalo.masimo.com/siteassets/us/documents/pdf/sea_49_opioids_8_2_12.pdf (third-party copy) (accessed 2026-12-05)
 - **E25** — MAUDE MDR 20629012, product code MEA (MAUDE (S1, via web search); MDR key 20629012 / 2016493-2024-40669). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20629012&pc=MEA (accessed 2026-12-05)
 - **E26** — MAUDE MDR 20415718, product code MEA (MAUDE (S1, via web search); MDR key 20415718 / 2016493-2024-38445). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20415718&pc=MEA (accessed 2026-12-05)
@@ -729,7 +730,7 @@ E37: Hicks RW, “Death by PCA”, AHRQ PSNet WebM&M case study, 1 February 2013
 - **E38** — PCA Overdose (Doyle DJ) (AHRQ PSNet WebM&M (S11); PCA Overdose (Doyle DJ)). https://psnet.ahrq.gov/web-mm/pca-overdose (accessed 2026-12-05)
 - **E39** — Class 1 recall: BD Alaris PCU (REF 8015), Alaris PCA Module 8120 syringe compatibility (FDA recall database (S3); Z-0184-2024). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=203460 (accessed 2026-12-05)
 - **E40** — Class 1 recall: CareFusion Alaris PCA Module, Model 8120 software issues (FDA recall database (S3), extension; Z-1362-2020). https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=179659 (accessed 2026-12-05)
-- **E41** — SFDA weekly FSCA update WU2343 (SFDA weekly FSCA update (S16); WU2343). [R6: paste the SFDA record link] (accessed 2026-12-05)
-- **E42** — SFDA weekly FSCA update WU228 (SFDA weekly FSCA update (S16); WU228). [R6: paste the SFDA record link] (accessed 2026-12-05)
-- **E43** — Three key issues could interrupt / affect the infusion (Alaris PCU/LVP/SYR/PCA) (SFDA Safety Communication (S16), extension; SG-2008-255-H). [R6: paste the SFDA record link] (accessed 2026-12-05)
+- **E41** — SFDA weekly FSCA update WU2343 (SFDA weekly FSCA update (S16); WU2343). https://sfda.gov.sa/sites/default/files/2023-10/%28WU2343%29.pdf (accessed 2026-12-05)
+- **E42** — SFDA weekly FSCA update WU228 (SFDA weekly FSCA update (S16); WU228). https://sfda.gov.sa/sites/default/files/2022-02/%28WU228%29.pdf (accessed 2026-12-05)
+- **E43** — Three key issues could interrupt / affect the infusion (Alaris PCU/LVP/SYR/PCA) (SFDA Safety Communication (S16), extension; SG-2008-255-H). https://sfda.gov.sa/sites/default/files/2020-08/%28SG-2008-255-H%29.pdf (accessed 2026-12-05)
 - **E44** — SFDA FAQ: reporting of device incidents (SFDA FAQ page (S16); SFDA FAQ on reporting). https://sfda.gov.sa/en/faq?page=18&tags=2 (accessed 2026-12-05)
