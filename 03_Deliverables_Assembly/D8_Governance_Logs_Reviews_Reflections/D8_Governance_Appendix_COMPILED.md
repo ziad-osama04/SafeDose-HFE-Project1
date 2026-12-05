@@ -188,20 +188,22 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Design_Reviews/DR2_M2_PreEval_Challenger_R1_Mohamed.md -->
 # Design Review Record: DR-M2-1 (Module 2 Pre-Evaluation, Post-F4b)
 
-- **Date:** `[TODO: YYYY-MM-DD]` | **Facilitator:** `R6 Nada Mostafa`
+- **Date:** Challenge prepared `2026-12-05` *(formal meeting date to be confirmed by R6 Facilitator once team co-signs)* | **Facilitator:** `R6 Nada Mostafa`
 - **Designated Rotating Challenge Role:** **R1 — Mohamed Badawy**
+- **Status:** R1 Challenger record complete and signed; awaiting R6 Facilitator meeting sign-off and teammate co-signatures.
 
 ## 1. Evidence Reviewed
-- [TODO: Exact module sections, registers, and fault trees reviewed]
+- Module 2 Pre-Evaluation Sections: `01_F1a` (R4), `02_F1b` (R6), `03_F2` (R1), `04_F3` & `05_F4a` (R3), `06_F4b` (R2), plus post-F4b prototype design/evaluation drafts `07_F5` & `08_F6` (R5).
+- Registers, Trees & External Evidence: `M2_01..05` CSVs, `Shared_02`/`Shared_04` (`E01–E20`, specifically **`E04`** FDA DERS soft-limit override / alert-fatigue study, `E01–E03`, `E06`, `E12`, `E19`), `M2_F4b_Tree1` & `M2_F4b_Tree2`, `F200 IFU EN 014 Rev A` (SW 1.4), and `R0 v1.1 §3/§5` risk-acceptability rules.
 
 ## 2. Disconfirming Evidence & Mandatory Assumption Revision
-- **Challenge Raised by R1 — Mohamed Badawy:** [TODO]
+- **Challenge Raised by R1 — Mohamed Badawy:** Challenged two linked Module 2 assumptions: (1) that the projected **`-86.08%`** relative reduction in `F4b` `Tree 1` ($P(T) = 0.00898 \to 0.00125$; expected harmed patients per `10,000` programming opportunities $8.98 \to 1.25$) qualifies the v2.0 redesign as acceptably safe under `R0 v1.1 §3/§5`; and (2) that confirmation-step and warning controls (`C4` full Review screen, `C6` soft-limit override reason + second ID, and `C11` L3 persistent banner) reliably achieve the modelled reductions in `B|A` ($0.25 \to 0.10$) and `D|C` ($0.40 \to 0.15$). External post-market evidence **`E04`** (and `F4b` Calc 5) proves that advisory/confirmation-dependent barriers suffer **confirmation habituation, alert fatigue, and ID-sharing workarounds** under ward interruption (`EX1`), while `R0 v1.1 §3/§5` keeps even the projected $P(\text{Harm}) = 1.250 \times 10^{-4}$ per opportunity inside **`Level 4 Probable` × `S4/S5` = `Unacceptable`**.
 - **Assumption Revised (Mandatory per Brief §3.3):**
-  - *Before:* [TODO]
-  - *After (Updated File/ID):* [TODO]
+  - *Before:* Confirmation/advisory controls (`C4`, `C6` soft-limit reason/second ID, `C11`) cleanly sustain $B|A = 0.10$ and $D|C = 0.15$ alongside `-86.08%` relative reduction as primary justification for pre-evaluation readiness (`06_F4b`, `07_F5`).
+  - *After (Updated Files `03_F2` §F2.6, `06_F4b` §F4b.6–11 & `07_F5` §F5.1–5.3):* Relative `-86.08%` reduction is explicitly ruled **insufficient by itself** for `R0 v1.1` acceptability (`1.25e-4` remains `L4 Probable × S4/S5 = Unacceptable`); verification priority shifts from confirmation prompts (`B|A`, `D|C`) toward **Level 1 elimination** (`C1` NEW CASE full clear, `C2` unit-first clear-on-switch, `C3` Demo lockout) and **hard ceiling enforcement** (`C6` hard limits) that prevent errors before habitual `OK`/second-ID bypass (`E04`) occurs.
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** `[TODO]` | `R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+- **Decision:** **Conditional Proceed to Formal `F6` Formative Evaluation & `F7` Change Card** — subject to retaining `L1` architectural controls (`C1–C3`), non-overridable `C6` hard ceilings, and formal `R0 v1.1 §5` residual-risk justification in `F7`/`00_M2` (`R1 2026-12-05 | R2 [Pending] | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending Facilitator Meeting Date]`).
 
 
 ---
@@ -330,15 +332,21 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M1_K3_Hazards_Rev_R1_Mohamed.md -->
 # Half-Page Peer Cross-Review: M1 Task K3
 
-- **Lead Author:** R3 Ziad Osama Ismail
-- **Assigned Peer Reviewer(s):** R1 Mohamed Badawy
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R3 Ziad Osama Ismail (`91240310`)
+- **Assigned Peer Reviewer:** R1 Mohamed Badawy (`91240644`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`03_K3_Hazard_Identification_and_Causal_Chains_R3_Ziad.md`, `M1_01_K3_Hazard_Chains_R3_Ziad.csv`, `M1_02_K3_P1_P2_Estimates_R3_Ziad.csv`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
 
-**Verification Sign-Off:** Reviewer `R1 Mohamed Badawy` — Status: `[Pending / Approved After Revision]`
+1. **Issue 1 (`HC-06` Evidence-Source Drift Between `03_K3` Prose and `M1_01` CSV: Acetaminophen vs. K3 IFU `W-21`):**
+   - *Location & Defect:* `M1_01_K3_Hazard_Chains_R3_Ziad.csv` (row `HC-06`, *Initiating Event* column) states *"KS10 sensor experiences **acetaminophen**/Vit C >500 mg interference"*, whereas `03_K3_Hazard_Identification_and_Causal_Chains_R3_Ziad.md` (§K3.2 table, `HC-06`) cites *"Vit C >500 mg/hydroxyurea"* and Document 2 (`K3 IFU §5.3 W-21`, p. 11) specifies **high-dose vitamin C (>500 mg/day) or hydroxyurea**—NOT acetaminophen. Leaving *acetaminophen* inside the compiled Excel workbook (`M1_01`) introduces a `DOC` specification contradiction.
+   - *Proposed / Verified Resolution:* Update `M1_01_K3_Hazard_Chains_R3_Ziad.csv` row `HC-06` to match `03_K3` and `K3 IFU W-21` (*"vitamin C >500 mg/day or hydroxyurea"*). *(Note: All 16 chains cleanly separate Initiating Event $\to$ Hazard $\to$ Hazardous Situation $\to$ Harm, meet every composition quota [12 use-related, 9 interface, 9 no-fault Axiom 1, 1 migration `HC-13`, 4 DKA], and map directly to `K4`/`K5`.)*
+
+2. **Issue 2 (`K3.4` Unadjusted `P2` Under-Reporting Bias & `HC-07` `K4 I6` Derivation Transparency):**
+   - *Location & Defect:* `03_K3` §K3.4 (lines 63–96) & `M1_02_K3_P1_P2_Estimates_R3_Ziad.csv` apply `ASM` under-reporting multipliers ($k = 1.20\text{--}2.0\times$) to `P1_raw`, but divide unadjusted `Admissions / Reports` for `P2` (e.g., `HC-03`: $9/37 = 0.2432$) without stating the implicit assumption that unreported complaints convert to hospitalization at the same rate as reported ones (in reality, milder events are under-reported more often than admissions, which would lower `P2` if `Reports` rose faster than `Admissions`). Additionally, `HC-07` (`03_K3` line 39) cites `K4 I6 branch = 2.57e-8/yr` without noting the intermediate factors ($5.0\times 10^{-5} \times G_3(0.01) \times P(\text{H}) \times P_2(0.30)$) or the rapid-bolus limitation of `P(H)` for a runaway motor dump.
+   - *Proposed / Verified Resolution:* Add a brief assumption note in `§K3.4` confirming that `k_adj` scales both reported complaints and unattributed ER admissions proportionally (holding `P2` constant as a conservative central estimate), and state the explicit `I6` factor breakdown in `HC-07` alongside `R0` $S_5 \times L_1 = \text{Unacceptable}$.
+
+**Verification Sign-Off:** Reviewer `R1 Mohamed Badawy` — Status: **Approved Pending Minor `M1_01` `HC-06` Text Sync & `K3.4`/`HC-07` Assumption Note (`2026-12-05`)**
 
 
 ---
@@ -576,15 +584,21 @@ All 8 principles are audited with IFU section, evidence, consequence and require
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F3_F4a_HazardsFMEA_Rev_R1_Mohamed.md -->
 # Half-Page Peer Cross-Review: M2 Tasks F3 & F4a
 
-- **Lead Author:** R3 Ziad Osama Ismail
-- **Assigned Peer Reviewer:** R1 Mohamed Badawy
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R3 Ziad Osama Ismail (`91240310`)
+- **Assigned Peer Reviewer:** R1 Mohamed Badawy (`91240644`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`04_F3_Hazard_Analysis_R3_Ziad.md`, `05_F4a_Use_Related_and_Process_FMEA_R3_Ziad.md`, `M2_02_F3_Hazard_Register_R3_Ziad.csv`, `M2_03_F4a_FMEA_R3_Ziad.csv`)
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
 
-**Verification Sign-Off:** Reviewer R1 Mohamed Badawy — Status: [Pending / Approved After Revision]
+1. **Issue 1 (`F3` vs. `F4a` Severity Scale Inconsistency on `H-F200-04` and `H-F200-20`, Bypassing `S >= 9` Override):**
+   - *Location & Defect:* `04_F3` / `M2_02_F3_Hazard_Register_R3_Ziad.csv` vs. `05_F4a` / `M2_03_F4a_FMEA_R3_Ziad.csv`. In `F3`, both `H-F200-04` (adjacent `START/STOP` key slip causing sudden vasopressor halt/bolus) and `H-F200-20` (fluid ingress / overdue PM causing sudden failure mid-drip) are rated **`4 Critical`** on the 5-level `R0 v1.1` matrix. Under `R0 v1.1 §6`, `R0 Level 4 (Critical)` maps directly to **`S = 9`** (triggering the mandatory design-control override). Yet in `F4a`, their paired rows **`FMEA-F4a-04`** and **`FMEA-F4a-19`** are scored **`S = 8` (`Serious`)** and marked `No` for `S >= 9` override.
+   - *Proposed / Verified Resolution:* Reconcile the two registers before final `Check (d)` sign-off: either elevate `FMEA-F4a-04` and `FMEA-F4a-19` to **`S = 9` (Override: YES)** (consistent with the Level 1 controls already proposed in `C-F200-05` and `C-F200-04/10`), or justify in `F3` why those specific endpoints remain `3 Serious` (`S = 8` ICU recovery without permanent impairment).
+
+2. **Issue 2 (`R0 v1.1 §5` Residual-Decision Inconsistency Across `S = 10` Rows & `F7` Card `G1` Baseline Boundary):**
+   - *Location & Defect:* `M2_03_F4a_FMEA_R3_Ziad.csv` (`Residual Decision` column across rows `FMEA-F4a-01, 05, 07, 09, 12, 17` vs. `FMEA-F4a-21`). Six `S = 10` (*Catastrophic*) rows state `"PROJECTED — Further Reduction / Benefit-Risk (pending F6)"`, whereas `FMEA-F4a-21` (`S = 10`, `RPN' = 60`) states `"PROJECTED — Unacceptable (S5 policy)"`. Under `R0 v1.1 §5`, **all `S5 Catastrophic` hazards remain `Unacceptable` regardless of probability** unless the redesign removes the catastrophic harm pathway (`S' < 10`), or are formally escalated in `F7` with an explicit residual risk/benefit-risk decision. Additionally, `H-F200-21` / `FMEA-F4a-21` (`F7` Card `G1`) should be explicitly badged `[Post-DR1 F7 Lifecycle Addition]` in `F3`/`F4a` totals (`20 baseline + 1 F7 update = 21`) so evaluators clearly distinguish baseline `F3`/`F4a` from post-`DR1` updates.
+   - *Proposed / Verified Resolution:* Standardize all `S = 10` rows (`S' = 10`) in `M2_03` to cite **`PROJECTED — Unacceptable (`S5` policy) / Escalated to `F7` Benefit-Risk & Open Action`**, and tag `H-F200-21`/`FMEA-F4a-21` clearly as `[F7 Card G1 Addition]` (`20` baseline rows still exceed `>=18`). *(Verified compliant: zero failure modes written as injuries; every `O` carries `[T/R/SD/J]`; `S' = S`; all `S>=9` rows carry L1/L2 controls; `E01–E18` tags accurately referenced.)*
+
+**Verification Sign-Off:** Reviewer `R1 Mohamed Badawy` — Status: **Approved Pending `H-F200-04/20` `S=8/9` Reconciliation & `S=10` Residual Label Alignment (`2026-12-05`)**
 
 
 ---
@@ -814,15 +828,21 @@ Morphine arithmetic recomputed two ways: by event 10.0 + 30.0 + 15.0 = 55.0 mg; 
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M3_PCA3_Critique_Rev_R1_Mohamed.md -->
 # Half-Page Peer Cross-Review: M3 Task PCA-3
 
-- **Lead Author:** R3 Ziad Osama Ismail
-- **Assigned Peer Reviewer(s):** R1 Mohamed Badawy
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R3 Ziad Osama Ismail (`91240310`)
+- **Assigned Peer Reviewer:** R1 Mohamed Badawy (`91240644`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`03_PCA3_Critique_Ward_RCA_and_Manufacturer_R3_Ziad.md`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
 
-**Verification Sign-Off:** Reviewer `R1 Mohamed Badawy` — Status: `[Pending / Approved After Revision]`
+1. **Issue 1 (`Conflation of Fictional X12 Examples With Real 21 CFR §803.53 Multi-Site Trigger & SFDA Working- vs. Calendar-Day Note`):**
+   - *Location & Defect:* `03_PCA3_Critique_Ward_RCA_and_Manufacturer_R3_Ziad.md` (§PCA-3.2 item 1 line 46 & item 2 line 52). First, line 46 cites SFDA `MDS-REQ 11` as `2 working days / 10 working days`, without noting Brief §12.4's summary phrasing (`2 calendar days / 10 days`) per `R0 v1.1 §8` (*"Conflicts: Record both sources and rationale; Brief overrides"*), and misses that at Day 5 (`X10`), Westbrook still had `5` working days left to file before breaching the 10-day window. Second, line 52 justifies Northgate's `5-work-day` `21 CFR §803.53` remedial-action reportability using *"repeated multi-site overdose/proxy narratives in `X12` `F-1`–`F-4`, even though `X12` itself is fictional!"*—using fictional `X12` to support a legal reporting trigger weakens regulatory rigor when real `MEA` records (`E25`, `E37`, `E39`, `E40` in `PCA-6`) exist.
+   - *Proposed / Verified Resolution:* Record both Brief §12.4 and `MDS-REQ 11` day-counting phrasing explicitly in `§PCA-3.2(1)`, note the Day-5 amendment window, and replace the `X12` reference in `§PCA-3.2(2)` with real `EXT` post-market evidence (`PCA-6` `E25/E37/E40`) while keeping `X12` strictly as fictional teaching context.
+
+2. **Issue 2 (`PCA-3.3` Manufacturer Response: Incomplete Analysis of `X7` Drug-Library Configurability Risk Ownership):**
+   - *Location & Defect:* `03_PCA3` §PCA-3.3 (lines 59–73). The critique powerfully refutes Northgate's `+1.8%` reliability fallacy (`Safety != Reliability`) and Level 3 `IFU §7.3 Warning 14` reliance. However, in countering Northgate's claim that *"the default-concentration feature is configured by the hospital's drug-library administrator"* (`X11`), `PCA-3.3` does not explicitly distinguish **hospital configuration error** (`X7` setting `1 mg/mL` as default) from **manufacturer architectural defect** (why Northgate's UI/software `v4.2.1` even permits a *pre-highlighted default* on a concentration-selection screen for high-alert opioids and executes `ENTER` in `1.6 s` without forcing active entry or `mL + mg` review).
+   - *Proposed / Verified Resolution:* Add one concise sentence in `§PCA-3.3(2)` citing **ISO 14971:2019 Clause 7.1 & IEC 62366-1**: a manufacturer cannot disclaim architectural usability defects (allowing pre-selected reverse-video defaults and single-key `ENTER` bypasses) onto a hospital drug-library administrator, even where hospital configuration shares operational responsibility (`PCA-7` Memo 2). *(Just Culture analysis of Nurse A in `§PCA-3.4` and 100% Level 3 staircase audit of `X10` in `§PCA-3.1` are rigorous and approved.)*
+
+**Verification Sign-Off:** Reviewer `R1 Mohamed Badawy` — Status: **Approved Pending Minor `§PCA-3.2` (`X12` vs `EXT` & SFDA Day Note) and `§PCA-3.3` Configurability Refinement (`2026-12-05`)**
 
 
 ---
@@ -955,12 +975,13 @@ Verified all equations directly from Brief §10 parameters:
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R1_Mohamed_Badawy.md -->
 # Individual Reflection — R1 — Mohamed Badawy (Use & Context Analyst) (`91240644`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `305 words`
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+During Module 2 (`Task F2`), a concrete engineering decision I made was rejecting soft advisory dose-library alerts (`Check value: BACK / CONTINUE`, `F200 IFU §6`) as an adequate safeguard for ten-fold numeric entry errors and instead recommending **non-overridable Hard Limits** (`R06`, modeled on ICU Medical Plum 360 `IFU0000340 §5.3`) paired with distinct three-quarter-height fractional decimal typography (`§2.2`) and magnitude-jump checks.
+
+Initially, I assumed that placing `FormaFlow F200` in `Library` mode with clearer confirmation text would reliably intercept ten-fold programming errors (`B|A` in `F4b`). That assumption was overturned by real post-market evidence retrieved under our `SP.1` protocol—specifically FDA MAUDE report `MDR 23591262` (`E04`), in which a critical-care clinician entered `1` instead of `0.1 mcg/kg/min` of remifentanil, clicked `YES` to override the Guardrails soft-limit warning, and infused the full syringe over 22–24 minutes, causing refractory hypotension and chest-wall rigidity. Supporting records (`E01` `MW5107040` on B. Braun Infusomat Space and `E18` Plum 360) further demonstrated that advisory prompts collapse under ward alert fatigue. Significant uncertainty remains because MAUDE is a passive surveillance system lacking exposure denominators (`Brief §12.5`), meaning `E04` proves the failure mechanism but cannot establish clinical error incidence on fictional `F200`, and hard limits introduce a potential new delay risk if pharmacy library ranges lag behind new drug strengths (`F7` Card `G1`).
+
+A teammate challenge that directly changed my reasoning came from **Ziad Osama (`R3`)** during his peer review of `PCA-4` (`CR_M3_PCA4`). After computing `2.464 × 10⁻⁸` per initiation for our `PCA-7` controls, I initially labelled the result *"R0 Improbable"*, implying near-acceptance. Ziad challenged that `R0 v1.1 §5` pairs probability with worst-case severity (`S4/S5`), meaning `L1 × S5` still requires formal benefit–risk justification rather than automatic acceptance, and showed that shortcut pressure during label shortages (`X3-d`) couples `PB1'` and `PB2'` via a common-cause bypass. Revising `PCA-4.4` taught me that quantitative reductions never replace hierarchical engineering reasoning.
 
 
 ---
