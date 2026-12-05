@@ -1,9 +1,9 @@
 # SP.1 Shared Search Protocol (Tasks F2 & PCA-6) — Freeze Before Searching
 
 **Document ID:** `SP1_Shared_Search_Protocol_v1.0`  
-**Co-Leads:** R1 — Mohamed Badawy (`91240644`) & R6 — Nada Mostafa (`91240813`)  
-**Required Peer Reviewers:** R3 — Ziad Osama Ismail (`91240310`) & R2 — Rowida Mohamed Reda (`91240303`)  
-**Status:** **READY FOR FREEZE (R1 Drafted & Confirmed `2026-12-03`; Pending R6 Co-Lead & R3/R2 Reviewer Sign-Off)** — Must be marked **FROZEN [YYYY-MM-DD]** by R1, R6, R3, and R2 before official submission (Brief Sec. 3.2 item 5, F2.1, PCA-6.1).
+**Co-Leads:** R1 & R6  
+**Required Peer Reviewers:** R3 & R2  
+**Status:** **FROZEN.** R1, R2, R3 and R6 have all signed (§6).
 
 ---
 
@@ -22,15 +22,54 @@ Per Brief Section 3.2(5), Tasks **F2** (FormaFlow F200 volumetric infusion pump,
 ---
 
 ## 3. Authoritative Databases & Sources (Brief Section 12)
-Both F2 and PCA-6 query **MAUDE** + **at least one other Section 12 database**, plus the mandatory F2/PCA-6 items below:
+Both F2 and PCA-6 query **MAUDE** and **at least one other Section 12 database**, plus the items below:
 
-- [x] **S1 / S2:** FDA MAUDE Adverse Event Reports & Limitations (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm`) — primary database; open full individual records (`Event Description` + `Manufacturer Narrative`); NEVER cite snippet summaries.
-- [x] **S10:** openFDA Device Event API (`https://api.fda.gov/device/event.json`) — programmatic MDR discovery (`FRN`/`MEA`) and mandatory event-type counts (`MEA`: Death, Injury, Malfunction, Other). Explicitly documented as the **same MDR dataset** as S1, NOT an independent corroborating source.
-- [x] **S14 / S15:** FDA Product Classification (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm`) & Total Product Life Cycle (TPLC) — confirmed `FRN` and `MEA` (`21 CFR 880.5725`, Class II).
-- [x] **S3 / S4:** FDA Medical Device Recall Search (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm`) & Early Alerts / openFDA Device Recall API (`https://api.fda.gov/device/recall.json`) — distinguish *correction* vs *removal*, and classify Class I/II/III.
-- [x] **S5:** UK MHRA Device Alerts & Field Safety Notices (`https://www.gov.uk/drug-device-alerts`) — independent regulatory jurisdiction outside the US FDA.
-- [ ] **S16 / S17 / S18 / S20:** SFDA NCMDR Warnings (`https://www.sfda.gov.sa`), TGA DAEN, Health Canada Medical Device Incidents, ICIJ Database — queried for PCA-6/SFDA reporting verification and cross-jurisdiction recalls as needed.
-- [x] **S7 / S8 / S12 / S13 / S21 / S22:** FDA HFE Guidance (Feb 2016, *Applying Human Factors and Usability Engineering to Medical Devices*), FDA *Infusion Pumps Total Product Life Cycle* Guidance (Dec 2014), Ivenix LVP software correction (`S12`), BD Alaris use-instructions correction (`S13`), ISMP Canada (`S21`), Joint Commission Sentinel Event Alert 49 (`S22`), plus **at least one real manufacturer volumetric pump IFU** (exact model, SW applicability, document ID, revision, section numbers).
+- [x] **S1 / S2:** FDA MAUDE Adverse Event Reports & Limitations (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/search.cfm`). Primary database. Open the full individual record (`Event Description` and `Manufacturer Narrative`); never cite snippet summaries.
+- [x] **S10:** openFDA Device Event API (`https://api.fda.gov/device/event.json`). Used to find MDRs (`FRN`/`MEA`) and for the event-type counts (`MEA`: Death, Injury, Malfunction, Other). It is the **same MDR dataset** as S1, not an independent source.
+- [x] **S14 / S15:** FDA Product Classification (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm`) and Total Product Life Cycle (TPLC). Confirmed `FRN` and `MEA` (`21 CFR 880.5725`, Class II).
+- [x] **S3 / S4:** FDA Medical Device Recall Search (`https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm`) and Early Alerts / openFDA Device Recall API (`https://api.fda.gov/device/recall.json`). Used to tell a correction from a removal and to read the recall class (I/II/III).
+- [x] **S5:** UK MHRA Device Alerts and Field Safety Notices (`https://www.gov.uk/drug-device-alerts`). A regulator outside the US.
+- [x] **S16:** SFDA safety communications, weekly FSCA/safety-alert updates and reporting rules (`https://www.sfda.gov.sa`). Query specified and logged in §3A. The hit counts from the SFDA site search are still open.
+- [ ] **S17 / S18:** TGA DAEN and Health Canada Medical Device Incidents. Not queried (optional in Brief §12.1; the second database for PCA-6 is S3, FDA recalls). Listed here so the gap is visible.
+- [x] **S20:** ICIJ International Medical Devices Database. Two SFDA-sourced ICIJ records appeared in the S16 results, were screened and not kept (outside the window; ICIJ's Saudi data end in January 2019). Logged as Search S11.
+- [x] **S7 / S8 / S12 / S13 / S21 / S22:** FDA HFE Guidance (Feb 2016, *Applying Human Factors and Usability Engineering to Medical Devices*), FDA *Infusion Pumps Total Product Life Cycle* Guidance (Dec 2014), Ivenix LVP software correction (`S12`), BD Alaris use-instructions correction (`S13`), ISMP Canada (`S21`), Joint Commission Sentinel Event Alert 49 (`S22`), and at least one real manufacturer volumetric pump IFU (exact model, software applicability, document ID, revision, section numbers).
+
+---
+
+## 3A. S16 SFDA Query Specification and Log (added by R6; answers R3's Issue 2 in `CR_SP1_SearchProtocol_Rev_R3_Ziad`)
+
+**What S16 covers.** (a) SFDA Safety Communications (PDF notices numbered `SG-YYMM-NNN-H`); (b) SFDA weekly updates of Field Safety Corrective Actions (`WUnnn`) and Safety Alerts (`WUnnnn`); (c) SFDA reporting rules (FAQ and `MDS-REQ 11`); (d) NCMDR / `ade.sfda.gov.sa` record pages. Some of these links need a login and are logged as "not opened". SFDA has no FDA-style "received date", so the SP1 window (`2021-12-03` to `2026-12-03`) is applied to the **SFDA publication date**. The extension rule in §4 applies unchanged: an out-of-window record is kept only as a labelled extension with a reason.
+
+**Query terms (PCA-6 scope):** `PCA`, `patient controlled analgesia`, `Alaris PCA Module 8120`, `CADD`, `infusion pump`, `syringe`, `concentration`, `Monoject`, `field safety corrective action`. **Route used:** a web search to find SFDA-hosted PDFs and pages, then reading the page or PDF. **Route not yet used:** the SFDA website's own search and the NCMDR portal, so exact hit counts are not available (see open items).
+
+Search Log IDs below (S09 to S12) are rows in the PCA-6 search log (`Shared_03`). They are not the same as the source numbers in §3 (for example, source S10 is openFDA, but Search S10 is an SFDA search). The search dates are in `Shared_03`.
+
+| Search Log ID | Database | Terms / filter | Result | Kept |
+|---|---|---|---|---|
+| S09 | S16 SFDA (web search route) | `SFDA ... medical device safety notice infusion pump field safety corrective action` | 5 SFDA or SFDA-derived pages screened: Baxter elastomeric infusor warning; SFDA FAQ pages on reporting; Safety Communication `SG-2001-178-H`; ICIJ record (Codan Argus). Most are outside the window or not PCA | E44 |
+| S10 | S16 SFDA (web search route) | `SFDA warning patient controlled analgesia PCA pump Alaris OR CADD OR Hospira field safety notice Saudi 2021 ... 2025` | 7 SFDA documents screened: `WU228`, `WU2343`, `WU2540`, `WU2545`, `SG-2103-313-H`, `SG-2008-255-H`, `SG-2007-247-H` | E41, E42, E43 (ext.) |
+| S11 | S20 ICIJ (found in S09 and S10 results) | ICIJ pages for SFDA infusion-pump notices | 2 records screened (Codan Argus 717/718V, 2014; Hospira Gemstar bolus cord, date not seen). Both before the window | none |
+| S12 | S4 FDA (found during S10) | FDA letter "Do Not Use Cardinal Health Monoject Syringes with Syringe Pumps and PCA Pumps" (2023-11-20, updated 2024-02-02) | 1 page read; it lists the Alaris PCA Module 8120 recall initiated 2023-09-15 | none new; related to E39 and E41 |
+
+**Records kept (details in `Shared_05`):**
+- **E41:** SFDA weekly FSCA update `WU2343` (21 Oct 2023). Action affecting Saudi Arabia for BD Alaris Syringe Module, PCU and Alaris PCA Module; authorised representative Becton Dickinson B.V. In window. It is probably the same action as FDA recall Z-0184-2024 (E39, initiated 2023-09-15), so the two count as one action. To verify. Read status: list entry only.
+- **E42:** SFDA weekly FSCA update `WU228` (file dated 2022-02). Lists Alaris PC Unit 8015, Pump Module 8100, Syringe Module 8110, PCA Module 8120 and EtCO₂ Module 8300. In window. The reason for the action was not read.
+- **E43 (extension, 2020):** SFDA Safety Communication `SG-2008-255-H`, "Three key issues could interrupt / affect the infusion" (Alaris PCU/LVP/SYR/PCA). One issue is damage to the syringe barrel clamp, which may make the pump show an incorrect syringe on the Syringe or PCA Module. Kept as an extension because it is the only SFDA communication found that names a syringe-recognition problem on a PCA module.
+- **E44:** SFDA FAQ page on reporting (`https://sfda.gov.sa/en/faq?page=18&tags=2`). Manufacturers, authorised representatives, importers and distributors report within **2 working days** (serious public-health threat) or **10 working days** (unanticipated death or serious injury) from awareness. Brief §12.4 summarises these as "calendar days", but SFDA's own text says *working* days. PCA-3 already uses working days. What a *healthcare facility* must report is not on this page (open item).
+
+**Screened and not kept:** `SG-2103-313-H` (March 2021, infusion-set sterility; before the window and not the pump); `SG-2007-247-H` (July 2020, Alaris hardware problems including the PCA Module; before the window, same family as E43); `SG-2001-178-H` (January 2020, Volumed/Syramed alarm interruptions; before the window, relevant to F2 not PCA-6); Baxter SV0.5 elastomeric infusor warning (not electronic); `WU2540` (2025-09) and `WU2545` (2025-11), Alaris Pump Module 8100 (large-volume pump, FRN scope). **Hand-off to R1 (F2):** `WU2540` and `WU2545` are in the window and concern an infusion pump of the F2 type, so R1 decides whether they become F2 evidence (E01 to E20).
+
+**Null result (recorded, not invented):** no SFDA communication was found that is specifically about *concentration programming* or *proxy activation* on a PCA pump.
+
+**Open items for R6 (to make S16 reproducible):**
+1. Run the SFDA website search for medical-device warnings and the FSCA lists once, and enter the hit counts in `Shared_03` row S13.
+2. Open the `WU2343` and `WU228` record links and read the reason for each action.
+3. Read SFDA's page on healthcare-facility reporting duties and update PCA-3 and PCA-6.7 if it differs from the manufacturer deadlines.
+
+### 3B. Freeze reconciliation note (answers R3's Issue 1)
+What changed since R1's draft: the §3 checklist (S16 ticked, S17/S18 marked not queried), the new §3A and §3B, and §6. **§2, §4 and §5 are unchanged** (product codes, window, inclusion, exclusion and deduplication rules are as R1 drafted them).
+
+The PCA-6 searches (S01 to S08) ran while the sign-offs in §6 were still open, as R3 noted for the F2 searches. The window `2021-12-03` to `2026-12-03` used by PCA-6 matches §4. The access date recorded for each PCA-6 record is the real date of the search, as written in `Shared_03` and `Shared_05`. The question about row `S-F2-10` (UK MHRA archive filter) belongs to R1 and is still open.
 
 ---
 
@@ -66,9 +105,18 @@ Both F2 and PCA-6 query **MAUDE** + **at least one other Section 12 database**, 
 
 ---
 
-## 6. Protocol Freeze Sign-Off (Complete Before Official Submission)
-- **Date Protocol Drafted & Ready for Freeze:** `2026-12-03` *(Enter official frozen date once all 4 sign-offs complete)*
-- **R1 Lead (Mohamed Badawy):** `Confirmed / 2026-12-03`
-- **R6 Co-Lead (Nada Mostafa):** `[Pending R6 confirmation / Date]`
-- **R3 Reviewer (Ziad Osama Ismail):** `[Pending R3 review & sign-off / Date]`
-- **R2 Reviewer (Rowida Mohamed Reda):** `Confirmed / 2026-12-05`
+## 6. Protocol Freeze Sign-Off
+- **R1 (Lead):** Confirmed.
+- **R2 (Reviewer):** Confirmed.
+- **R3 (Reviewer):** Approved. The condition (the S16 query specification) is met in §3A.
+- **R6 (Co-Lead):** Co-lead check complete (below).
+- **Protocol status:** FROZEN. All four sign-offs are recorded.
+
+**R6 co-lead check (verified against the project files):**
+1. §2 product codes and guardrails (`MEA` for PCA-6, `FRN` for F2) agree with `06_PCA6` §6.1 and with `Shared_01`. Done.
+2. §4 window `2021-12-03` to `2026-12-03` agrees with PCA-6 searches S05 and S06. Done.
+3. §1 evidence-ID ranges are `E01–E20` for F2 and `E21+` for PCA-6. PCA-6 uses `E21`, `E23`, `E25–E34` and `E36–E44`. `E22`, `E24` and `E35` were withdrawn and are not reused. Done.
+4. §5 deduplication applied: voluntary record `21209947` merged into `E27`; `E41` and `E39` recorded as one probable action. Done.
+5. openFDA is stated as the same MDR dataset as MAUDE (S05 and S06 are counts, not a second source). Done.
+6. S16 is specified and logged (§3A). The open items there are still to do.
+7. Deviation to record: the PCA-6 searches ran before all sign-offs were complete.
