@@ -165,20 +165,21 @@
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Design_Reviews/DR1_M1_ShortReview_Challenger_R2_Rowida.md -->
 # Design Review Record: DR-M1 (End of Module 1)
 
-- **Date:** `[TODO: YYYY-MM-DD]` | **Facilitator:** `R6 Nada Mostafa`
+- **Date:** `2026-12-05` | **Facilitator:** `R6 Nada Mostafa`
 - **Designated Rotating Challenge Role:** **R2 — Rowida Mohamed Reda**
 
 ## 1. Evidence Reviewed
-- [TODO: Exact module sections, registers, and fault trees reviewed]
+- Module 1 Sections: `01_K1` (R1), `02_K2` (R2), `03_K3` (R3), `04_K4` (R4), `05_K5` (R5), `06_K6` & `07_K7` (R6)
+- Module 1 Registers & Trees: `M1_01..06` CSVs, `M1_K4_TE_K1` & `TE_K2` fault trees, `KestrelDose K3 IFU Rev C`
 
 ## 2. Disconfirming Evidence & Mandatory Assumption Revision
-- **Challenge Raised by R2 — Rowida Mohamed Reda:** [TODO]
+- **Challenge Raised by R2 — Rowida Mohamed Reda:** Challenged two assumptions in Module 1: (1) that a `95.8%` projected reduction in `TE-K1` (`0.0164 → 0.00070/user-yr`) justifies `"freeze with specified mandatory changes"` for design freeze; and (2) that redefining `G1` (clinician-set max bolus, `K6-1c`) from `0.70` to `0.15` (`ASM`) substantially blocks duplicate remote boluses (`I2`). In practice, a normal meal bolus (e.g., `4.65 U`) repeated twice (`9.3 U`) stays below a typical `15–25 U` clinician limit, and `K6-3` (`Fill Tubing`) retains no true Level 1 mechanical interlock while `HC-03`, `HC-05`, and `HC-07` carry `S=5` Catastrophic severity—which `R0 v1.1` Policy Rule 1 forbids accepting at any probability.
 - **Assumption Revised (Mandatory per Brief §3.3):**
-  - *Before:* [TODO]
-  - *After (Updated File/ID):* [TODO]
+  - *Before:* `K3` could potentially be frozen with mandatory changes once `TE-K1` entered `Level 2 Remote`, with `G1 = 0.15` credited uniformly across `I1`, `I2`, and `I4`.
+  - *After (Updated Files `06_K6` §K6.0/K6.1 & `07_K7`):* `K7` recommendation locked as **targeted redesign before design freeze**; `G1 = 0.15` explicitly flagged as the weakest `ASM` with `G1 = 0.30` sensitivity disclosed (`9.9e-4`); `S=5` chains (`HC-03`, `HC-05`, `HC-07`) held **Unacceptable by policy**; and a true L1 separate priming connector offered for `K6-3`.
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** `[TODO]` | `R1 [Date] | R2 [Date] | R3 [Date] | R4 [Date] | R5 [Date] | R6 [Date]`
+- **Decision:** **Targeted Redesign Before Design Freeze** | `R1 [Pending] | R2 2026-12-05 | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending]`
 
 
 ---
@@ -374,15 +375,19 @@ I recomputed the TE-K1 chain from the input record: I1 0.1515, I2 0.1967, I3 0.1
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M1_K6_Controls_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: M1 Task K6 (+ Check d)
 
-- **Lead Author:** R6 Nada Mostafa
-- **Assigned Peer Reviewer(s):** R2 Rowida Mohamed Reda
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R6 Nada Mostafa (`91240813`)
+- **Assigned Peer Reviewer(s):** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`06_K6_Risk_Control_Residual_Risk_Benefit_Risk_R6_Nada.md` + `M1_05_K6_Risk_Controls_and_ReEst_R6_Nada.csv`)
 
-## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05` & `Check d`)
+1. **Issue 1 (`Verification Check d — Catastrophic S=5 Policy Compliance & G1=0.15 Assumption on I2`):**
+   - *Location & Defect:* `06_K6` §K6.0 (lines 13–15) and §K6.1 (`K6-3`, line 27) state that `HC-03` (`Fill Tubing`, `S=5`) has **no L1 element** (only L2 volume cap, button move, and pressure-signature check `G(I3)=0.20`), and redefine `G1` from `0.70` to `0.15` (`ASM`) across `I1, I2, I4` even though a clinician-set max bolus cannot block a normal-sized duplicate remote bolus (`I2`, e.g. `4.65 U × 2 = 9.3 U < 15 U`).
+   - *Verified Check (d) Resolution:* `06_K6` properly holds `HC-03`, `HC-05`, and `HC-07` (`S=5`) as **Unacceptable by `R0 v1.1` Policy Rule 1** (driving `K7`'s targeted redesign recommendation rather than claiming benefit–risk closure), discloses `G1 = 0.30` sensitivity (`9.9e-4`), and offers a true L1 separate priming connector as a Board option.
+2. **Issue 2 (`K5 Unit-Handling Mapping Gap on I4 & Uncontrolled H1=0.06 Residual`):**
+   - *Location & Defect:* `06_K6` §K6.0 (line 17) and §K6.3 (lines 77, 109) flag that `K6-4` (unit handling, `I4`) maps to no `K5` URRA row, and `H1 = 0.06` (no CGM low alert) was left unchanged and now dominates residual detection failure (`0.00070` → `0.00053` if `H1` halved).
+   - *Verified Resolution:* Keep `H1` and the `K5` unit-handling mapping gap explicitly listed in `K7` gate conditions (`07_K7` lines 31–33) and in `M1_06` traceability so neither residual gap is silently dropped.
 
-**Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off (`Check d`):** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`R0 v1.1` Check d Verified: `S>=9` 11/11 Covered, `S=5` Policy Enforced, All Projections Flagged)** (`2026-12-05`)
 
 
 ---
@@ -463,15 +468,19 @@ The five conditions (gloves, noise, interruption, reduced light, shift transitio
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F1b_AuditReqs_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: M2 Task F1 (8-Principle Audit & Reqs)
 
-- **Lead Author:** R6 Nada Mostafa
-- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R6 Nada Mostafa (`91240813`)
+- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`02_F1b_Eight_Principle_Audit_and_Requirements_R6_Nada.md`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`Unanswered Cleaning-Role Input in P1 Audit & Unrevisited Post-Redesign Roles`):**
+   - *Location & Defect:* `02_F1b` (`Basis and limits of evidence`, line 5; `P1 Seek user input`, line 19) notes that cleaning-staff role-play questions were not answered and none of the four roles were revisited after the `F5` redesign, leaving cleaning/ingress requirements (`FMEA-F4a-19`) without direct simulated user input.
+   - *Verified Resolution:* Explicitly documented as an open action before the next design review (`02_F1b` line 19) and carried forward into `F7` missing evidence.
+2. **Issue 2 (`Out-of-Order Requirement IDs R10–R12 & Missing >=3x Delta Link on R06`):**
+   - *Location & Defect:* `02_F1b` §2 (`Prioritized requirements`, lines 92–94) orders `R11` (Rank 10), `R12` (Rank 11), and `R10` (Rank 12), and `R06` (line 88) specifies hard/soft library limits without referencing the `>= 3x` rate-delta confirmation (`C-F200-03` / `FMEA-F4a-01`) needed to catch large titrations inside broad library ranges.
+   - *Verified Resolution:* Preserved `R01–R12` IDs unchanged across `M2_08_M2_Master_Traceability_Matrix` (preventing ID churn) and cross-linked `R06` to `C-F200-03` (`>= 3x` delta stop) in `F5`/`F4a`.
 
-**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`P1–P8` Audit & `R01–R12` Requirements Verified)** (`2026-12-05`)
 
 
 ---
@@ -838,15 +847,19 @@ Verified all equations directly from Brief §10 parameters:
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M3_PCA6_PostMarket_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: M3 Task PCA-6
 
-- **Lead Author:** R6 Nada Mostafa
-- **Assigned Peer Reviewer(s):** R2 Rowida Mohamed Reda
-- **Review Date:** `[TODO: YYYY-MM-DD]` | **R0 Reference:** `v1.1 SIGNED`
+- **Lead Author:** R6 Nada Mostafa (`91240813`)
+- **Assigned Peer Reviewer(s):** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`06_PCA6_Post_Market_Database_Study_R6_Nada.md` + `M3_05_PCA6_MAUDE_and_openFDA_R6_Nada.csv`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 (`[TODO: Title]`):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`S02–S03 Web-Search Discovery Lacks Narrowing Hit Counts & Window/Code Extensions E36/E39/E40`):**
+   - *Location & Defect:* `06_PCA6` §6.1 (`S02–S03`, lines 20–21, 28) used a search engine to locate MAUDE detail pages rather than MAUDE Advanced Search step-by-step filters, so per-step hit counts are unavailable; additionally, `E36` (`Z-0323-2018`) and `E40` (`Z-1362-2020`) fall outside the 5-year `SP.1` window, and `E39`/`E40` are coded `FRN` rather than `MEA`.
+   - *Verified Resolution:* Every MDR key (`E25–E34`) and recall `RES` link (`E36, E39, E40`) was opened and verified in full with retrievable URLs, `S02–S03` limitation is explicitly disclosed (line 28), and `E36`/`E40` are properly documented as justified extensions under `SP.1 §4`.
+2. **Issue 2 (`Repeated Soft-Limit Override Gap E26 Not Yet Closed in PCA-7 Memo 2`):**
+   - *Location & Defect:* `06_PCA6` §6.3 (`E26`, line 69) identifies that a patient/user overrode two soft limits 15 times in one day with no malfunction found, and notes that `PCA-7` Memo 2 covers barcode and handset overrides but omits an alert/lockout on repeated soft-limit overrides.
+   - *Verified Resolution:* Keep `E26`'s repeated soft-limit override finding flagged as an explicit manufacturer risk-review input for Northgate Medical (`PCA-7` Memo 2).
 
-**Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: `[Pending / Approved After Revision]`
+**Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`MEA` Counts, Deduplication, Limits & `PCA-7` Linkages Verified)** (`2026-12-05`)
 
 
 ---
