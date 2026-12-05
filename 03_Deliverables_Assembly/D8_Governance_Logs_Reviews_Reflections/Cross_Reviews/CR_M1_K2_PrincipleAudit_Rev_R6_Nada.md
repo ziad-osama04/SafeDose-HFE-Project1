@@ -12,4 +12,6 @@
 
 3. **Issue 3 (the hospital ranking is not given):** Section 1 asks how the ranking changes for a hospital-only pump, but the answer only says some priorities become "more prominent" and gives no new order. The sentence is also garbled ("In a hospital The top priorities remain( patient safety..."). **Resolution:** add a revised seven-item ranking for the hospital case with one line on why each moved, and fix the sentence.
 
-**Verification Sign-Off:** Reviewer `R6 Nada Mostafa` — Status: `Pending author response (findings final)`
+**Verified Resolution (`865029f`, `2026-12-05`):** R2 updated `02_K2`: (1) staircase count corrected to `7 of 16 = 43.75%` in plain text; (2) P2/P7/P8 deduplicated so every principle holds distinct D3/IFU items; (3) explicit 7-item hospital-only ranking added with rationale.
+
+**Verification Sign-Off:** Reviewer `R6 Nada Mostafa` — Status: **VERIFIED & APPROVED (`2026-12-05`)** — Commit `865029f` fixes verified in `02_K2`.

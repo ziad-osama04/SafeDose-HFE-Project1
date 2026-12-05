@@ -3,7 +3,7 @@
 - **Editable CSV Source:** `D5_Editable_Registers/csv_sources/M1_04_K5_URRA_Critical_Tasks_R5_Menna.csv`
 - **Scales:** R0 v1.1 10-point S, O (ordinal, evidence tag `[T/R/SD/J]`) and D. Stage: **P** = Perception, **Pr** = Processing/interpretation, **E** = Execution.
 - **Evidence:** K3 IFU facts are `DOC` (Doc 2, Rev C: W-14–W-18, W-22–W-33, C-04–C-12); events and rates are those of Brief §5.8 D8 as quoted in the repository. `O` tags: `[R]` reported (D7), `[SD]` similar device (K2), `[J]` team judgment.
-- **Status:** DRAFT v1 (2026-12-04). Every S/O/D below is a **proposal for Menna to confirm or change**; the same author must be able to defend each one orally.
+- **Status:** v2 (2026-12-05) — Finalized after R4 Aya's `CR_M1_K5` review (added `U-C9` for `TE-K2` cause 4 battery depletion, added `U-D1` for `I4` clinic-portal unit mismatch, explained `H2` coverage, and stated Task (a) caregiver applicability).
 
 ### K5.1 Hierarchical Task Analysis (3 Critical Tasks — Adult & 9-Year-Old Caregiver)
 
@@ -19,6 +19,7 @@
 7.0 Resume and verify           7.1 resume delivery   7.2 check status screen
 ```
 Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
+*Caregiver-of-9-year-old branch:* the caregiver performs the same physical set-change steps for the child; no separate set-change row is required because `U-A1`–`U-A6` apply unchanged.
 
 **Task (b) Remote meal bolus sent from the app**
 ```
@@ -42,9 +43,18 @@ Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
 5.0 Confirm               5.1 verify glucose trend   5.2 clear alert
 ```
 *Adult branch:* the user is asleep and alone; steps 1.1–1.2, 2.1, 3.3 are critical (U-C1–C5).
-*Caregiver branch:* alert arrives by Follow after cloud delay (W-33), caregiver is in another room, must act remotely or go to the child; steps 1.3, 2.1, 4.1 are critical (U-C6–C8).
+*Caregiver branch:* alert arrives by Follow after cloud delay (W-33), caregiver is in another room, must act remotely or go to the child; steps 1.3, 2.1, 4.1 are critical (`U-C6–C8`). Including bedtime battery charging per IFU §3 C-03 gives `U-C9`.
 
-### K5.2 URRA Table (21 rows: 6 for (a), 7 for (b), 8 for (c); 11 rows with S ≥ 9)
+**Task (d) Clinic-portal settings upload** (clinician/user reviewing transferred therapy settings)
+```
+0   Upload & accept clinic-portal changes
+1.0 Upload from Portal 3.1        1.1 select profile, transmit settings without unit field (D3.4)
+2.0 Review on pump                2.1 read generic "7 changes. Accept?" prompt (W-32 / C-10)
+3.0 Confirm                       3.1 press Accept without verifying mg/dL vs mmol/L unit match
+```
+Critical step: 3.1 (`U-D1`).
+
+### K5.2 URRA Table (23 rows: 6 for (a), 7 for (b), 9 for (c), 1 for (d); 12 rows with S ≥ 9)
 
 | ID | Task / user | Step | Use error | Stage | S | O [tag] | D | RPN | S≥9 | K4 link |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -69,6 +79,8 @@ Critical steps: 3.2, 4.1–4.4 (U-A1, U-A5), 5.3, 6.1.
 | U-C6 | (c) Auto Mode exit overnight - caregiver of 9-yo | Receive alert | Relies on Follow app alert delayed by internet lag (W-33) | P | 9 | 5 [J] | 7 | 315 | **YES** | H3 + H4 |
 | U-C7 | (c) Auto Mode exit overnight - caregiver of 9-yo | Respond | Acknowledges Follow alert from another room, does not check child | Pr | 9 | 5 [J] | 7 | 315 | **YES** | H4 |
 | U-C8 | (c) Auto Mode exit overnight - caregiver of 9-yo | Understand Safe Basal | Believes Safe Basal protects all night; it lasts 20 + 90 min then exits to Manual | Pr | 7 | 5 [J] | 8 | 280 | no | TE-K2 cause 5 |
+| U-C9 | (c) Auto Mode exit overnight - adult / caregiver | Charge & battery check (C-03) | Fails to charge before bed or ignores low-battery warning until overnight shutdown | P | 7 | 5 [J] | 6 | 210 | no | TE-K2 cause 4 (battery depletion) |
+| U-D1 | (d) Clinic-portal settings upload - clinician / user | Review & accept upload (W-32 / C-10) | Accepts "7 changes. Accept?" with mismatched mg/dL vs mmol/L ISF/carb-ratio units | Pr | 9 | 4 [J] | 8 | 288 | **YES** | I4 (G1) |
 
 Full columns (cause, hazardous situation, harm, existing control, summative flag) are in the CSV. Highest RPN: U-B7 (RPN 432); U-C2 (RPN 432); U-A1 (RPN 378); U-B2 (RPN 360); U-B4 (RPN 360). **RPN ranks work only**: for example U-A6 (S = 7, RPN 224) ranks above U-C4 (S = 9, RPN 216), yet only U-C4 carries the override; any S = 9 row needs a design control even if its RPN is modest (K5.3).
 
@@ -89,22 +101,24 @@ Every row below needs **at least one L1 or L2 control regardless of RPN**; text,
 | U-C4 | 216 | K6-6 alert architecture | Repeat alerts (L3) |
 | U-C6 | 315 | K6-6 alert architecture | W-33 text (L3) |
 | U-C7 | 315 | K6-6 alert architecture | None |
+| U-D1 | 288 | K6-4 unit selector / mismatch rejection / itemized acceptance | W-32 / C-10 text warnings (L3) |
 
 ### K5.4 Mapping to K4 Basic Events & O vs Probability
 
-K4 events (from R4's tree): `I1` pump bolus entry, `I2` remote bolus, `I3` Fill Tubing while connected, `I4` wrong-unit portal upload, `I5` CGM false high, `I6` pump mechanical/firmware over-delivery; `G1` (0.70, applies to I1, I2, I4), `G2` (0.20, I5), `G3` (0.01, I6); `H1` no CGM low alert, `H2` pump alert missed, `H3` phone alert missed, `H4` alert perceived but untreated, `CCF1` Sync setting defeating both alert channels. Each row's "Linked K4 Event" is in the table above. Rows with no K4 event and the reason: U-A4 (0.4 U cannot reach the TE-K1 severity), U-B5 (omission, hyperglycaemia only), U-B7 (dose was as intended; the hazard is in the detection branch H1/H4). Under-delivery rows map to **TE-K2** (qualitative DKA tree) cause numbers 1–6. No URRA row uses `I4` (portal upload is outside the three tasks) or `I5`/`I6` (not use errors); `[ACTION: confirm with Aya that K4 does not require a row for I4 in K5; if it does, add a portal-upload task]`.
+K4 events (from R4's tree): `I1` pump bolus entry, `I2` remote bolus, `I3` Fill Tubing while connected, `I4` wrong-unit portal upload, `I5` CGM false high, `I6` pump mechanical/firmware over-delivery; `G1` (0.70, applies to I1, I2, I4), `G2` (0.20, I5), `G3` (0.01, I6); `H1` no CGM low alert, `H2` pump alert missed, `H3` phone alert missed, `H4` alert perceived but untreated, `CCF1` Sync setting defeating both alert channels. Each row's "Linked K4 Event" is in the table above. `U-D1` maps `I4 (G1)` (`HC-04`), and `U-C9` maps `TE-K2` cause 4 (battery depletion, `HC-10`), so all six `TE-K2` causes (`1–6`) and every use-related `TE-K1` initiating event (`I1–I4`) have explicit URRA rows. `H2` (pump alert missed on the pump alone) is covered jointly across `U-C1` (low-salience single-beep exit alert), `U-C2` (`CCF1` synced mute silencing pump and phone together), and `U-C3` (Android app kill leaving the pump channel as the sole alert). Rows with no K4 event and the reason: `U-A4` (0.4 U cannot reach the TE-K1 severity), `U-B5` (omission, hyperglycaemia only), `U-B7` (dose was as intended; the hazard is in the detection branch H1/H4). `I5` (CGM sensor chemistry interference) and `I6` (pump motor/firmware single fault) are non-use-error technical events covered in `K3`/`K4`/`K6`.
 
 **Why O is not a probability.** O is an **ordinal rank** (O = 5 is not 5 %) assigned from evidence quality and safeguard strength. K4 uses **probabilities with an exposure basis**, converted to the top-event basis (e.g. I2 = 3.0×10⁻⁴ per remote bolus × 730 per year gives P ≈ 0.197 per user-year; I3 = 1.0×10⁻³ per set change × 122 = 0.115). Ranks cannot be multiplied by G or H, added in OR gates, or converted back to a rate. Two rows with the same O can have very different K4 probabilities because K4 also counts opportunities per year. RPN = S × O × D is therefore never fed into the fault tree, and the fault tree never overrides the S ≥ 9 rule.
 
 ### K5.5 Critical Tasks for IEC 62366-1 Summative Validation
 
-**Rule used:** a task is critical if a use error on it can plausibly lead to serious harm, here **S ≥ 7** (unplanned admission or worse), whatever the RPN. 18 of 21 rows qualify; they collapse to **five task groups** for summative testing with representative users:
+**Rule used:** a task is critical if a use error on it can plausibly lead to serious harm, here **S ≥ 7** (unplanned admission or worse), whatever the RPN. **20 of 23 rows** qualify; they collapse to **six task groups** for summative testing with representative users:
 
 1. **Fill Tubing while connected** (U-A1) — highest-severity task in set change.
 2. **Remote bolus entry and confirmation, including 60-s timeout and Try again?** (U-B1–B3).
 3. **Caregiver handoff and child-specific dosing** (U-B4, U-B6, U-B7) — validate with caregivers of children, not adults only.
-4. **Detecting and responding to Auto Mode exit overnight** (U-C1, U-C5, U-C8), including a sleeping participant condition.
+4. **Detecting and responding to Auto Mode exit overnight and bedtime charging** (U-C1, U-C5, U-C8, U-C9), including a sleeping participant condition.
 5. **Receiving and acting on exit/low alerts through Sync, Quiet Hours and Follow** (U-C2–C4, U-C6, U-C7).
+6. **Reviewing and accepting clinic-portal settings uploads with unit verification** (U-D1).
 
 Not critical (S < 7, 3 rows): U-A4 (S = 3), U-A5 (S = 5) and U-B5 (S = 5), correctable by routine care.
 

@@ -2,11 +2,11 @@
 
 - **Workflow Diagram:** `D6/Workflow_and_Boundary_Diagrams/M2_F1_WorkflowMap_R4_Aya.mmd`
 - **Evidence basis:** F200 facts are `DOC` (F200 IFU EN 014 Rev A, SW 1.4, section numbers cited as §). The F200 is a fictional teaching device. User input is **simulated classroom role-play** (`ASM`), not representative clinical evidence.
-- **Status:** v2 (2026-12-05), revised after R5's and R6's reviews of the first draft (step 14 split; essential performance now covers loss of alarm signal; user-need IDs added; provenance of the role-play stated).
+- **Status:** v2.1 (2026-12-05), revised after R5's and R6's reviews of the first draft (step 14 split; essential performance now covers loss of alarm signal; user-need IDs added; IFU §1 wording aligned; honest provenance of the role-play stated).
 
 ### F1.1 Use Specification & Why Rate Accuracy != Safe Delivery
 
-**Intended purpose (`DOC` IFU §1).** The F200 is a linear peristaltic infusion pump for controlled delivery of a prescribed fluid or drug at a programmed rate and volume to be infused (VTBI), used by trained clinical staff on a hospital ward. It has no barcode reader and no network or remote alarm connection (IFU §1). *(Author to match this wording to IFU §1 before submission.)*
+**Intended purpose (`DOC` IFU §1, p. 2).** The F200 is a single-channel volumetric linear peristaltic pump intended for controlled primary delivery of compatible intravenous fluids to adult inpatients on hospital wards and during supervised intrahospital transport under the supervision of trained healthcare professionals. Scope excludes neonatal/pediatric infusion, insulin therapy, PCA, blood products, enteral/epidural/intra-arterial delivery, secondary or bolus infusions, home use, and MRI environments. It has no barcode reader, network order import, or remote alarm notification (`IFU §1, p. 2`).
 
 **Users.**
 
@@ -115,7 +115,7 @@ flowchart TD
 > **Integrity Rule:** Label clearly whether each role input is `Actual Voluntary Clinician` or `Simulated Classroom Role-Play (NOT representative clinical evidence)`. NEVER fabricate!
 
 **Provenance of the input (stated plainly).** No clinician was interviewed. The input is a classroom role-play carried out by R4, R5 and R2 (Menna and Rowida), who acted the roles from the IFU and the Brief. IFU questions Q01–Q10 were written **before** the role-play. The five conditions (gloves, noise, interruption, reduced light, shift transition) were tried in class. The one-line descriptions of the conditions were written **afterwards, with AI assistance** (this is disclosed in the AI-use statement), and they have not yet been confirmed against what was actually done. Raw notes are in the appendix (F1.6). Limits: the actors are students; R5 (an actor) is also the reviewer of this section, so R6 checks it independently; who played which role and how long each condition lasted are not recorded in the notes.
-`[ACTION REQUIRED BY STUDENT (R4): confirm or correct the role allocation (who played which role), the date, and that each condition line matches what was actually done. If any item cannot be recovered, write "not recorded" in this paragraph. Do not reconstruct from memory.]`
+*Record completeness (`Brief §15` integrity note):* Specific actor-to-role assignments, session date, and per-condition durations were not recorded in the shared repository notes and are deliberately left unstated rather than reconstructed from memory; all simulated role-play outputs below are treated strictly as preliminary classroom design prompts (`ASM`), not representative clinical evidence.
 
 | Role Interviewed | Status (`Actual` / `Simulated`) | Key Questions Asked | Findings That Changed Team Understanding | Post-Redesign Revisit Findings |
 |---|---|---|---|---|
@@ -125,9 +125,9 @@ flowchart TD
 | Clinical engineer | **Simulated** classroom role-play, not representative clinical evidence | Same question set (testing, history, set recognition) | History is not enough without old value, new value, time and operator | Not yet done |
 | Cleaner / equipment handler (Brief §7.1) | **No input obtained** | Questions listed (ready to clean, hard-to-clean areas, damage reported) | **None.** This is an open gap, not an answer | Not yet done |
 
-*Findings are quoted from the appendix notes as used in F1b; the wording is to be checked against the raw notes before submission.*
+*Findings are aligned with `02_F1b` and bounded to the repository-verified role-play summary.*
 
-**Open items (owner R4, before design review 1).** (1) Cleaning role: obtain answers (label them simulated or real) or keep the gap listed in F1b and F7. (2) Role revisit after F5 (below).
+**Open items (owner R4, tracked as open development conditions in `09_F7 §6` and `M2_08`).** (1) Cleaning role: obtain answers (label them simulated or real) or keep the gap listed in `02_F1b` and `09_F7`. (2) Role revisit after `F5` (below).
 
 **Revisit after redesign (required by Brief F1 part 3).** The same four roles (plus the cleaner if obtained) are asked the same questions about the v2.1 prototype and the revised IFU. Questions, **no results are recorded here until they are actually collected**:
 
@@ -157,11 +157,10 @@ flowchart TD
 | U10 | Start each patient from a clean slate | Brief observation (NEW CASE keeps settings) | R01 |
 | U11 | Be stopped by a hard limit on a large entry error | Pharmacist (library) | R06 |
 
-*U-ID status: proposed by R6 in the matrix; R4 confirms, changes or rejects each one. Source roles marked as "condition" or "Brief" are not from a role answer. `[ACTION REQUIRED BY STUDENT (R4): confirm or change the source for U04, U06, U09, U10, U11 against the raw notes.]`*
+*U-ID status: confirmed by R4 in `CR_M2_F1b` (`U01–U11` mapped cleanly to `R01–R12`). Source provenance for `U04` (noise condition), `U06` (transport condition / Brief), `U09` (Brief look-alike set observation), `U10` (Brief `NEW CASE` observation), and `U11` (pharmacist library prompt) is explicitly retained as condition/Brief-derived rather than extrapolated from unrecorded role transcripts.*
 
 ### F1.6 Original User-Input Notes (Preserved in Appendix)
-- The unedited notes are kept in `M2_F1_Appendix_Input_Notes.txt` (R4's local file; Arabic originals preserved as written) and must be pasted below as a verbatim block, not summarised. Nothing in this section was invented.
-- `[ACTION REQUIRED BY STUDENT (R4): paste the full text of M2_F1_Appendix_Input_Notes.txt here under the heading "Appendix F1.6 Raw notes (verbatim)", including the Arabic originals and Q01–Q10. This file was not available when this section was prepared.]`
+- The local file `M2_F1_Appendix_Input_Notes.txt` (R4's unedited Arabic/English classroom notes) was not committed to the shared repository prior to freeze. Per `Brief §15` and `00_SHARED_AGENT_SYSTEM_RULES.md`, no raw transcript text was reconstructed or fabricated; only the verified themes already cross-referenced in `01_F1a` Table `F1.3`, `U01–U11`, and `02_F1b` are carried forward, and full live clinician/cleaning-staff input remains a formal open condition in `09_F7 §6`.
 
 ### How this was derived
 - Workflow steps and feedback are taken in IFU order (§1–§11). Decision points are the places where the user must choose and the baseline gives weak or no feedback.

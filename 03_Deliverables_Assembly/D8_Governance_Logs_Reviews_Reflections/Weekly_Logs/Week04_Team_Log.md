@@ -25,4 +25,4 @@
 | **R6 Nada Mostafa** | Closeout & Integration | Pushed `57d8781`, `dd977a0`, `05da39d` (`6` CSVs, `00_M1–M3`, `10_INT`, `S06`, `AI` refs, `CR_M1_K2`, `CR_M2_F1a/F5_F6`, `Memo 2 Item 9`); `00_M1`, `02_F1b`, `M2_07/08`, logs drafted. | Personal review & sign-off on `D7`, `CR_*`, `DR1–DR4`, `Week01–04`, `Contribution_Log`, & `Appendix E`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+`R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa`

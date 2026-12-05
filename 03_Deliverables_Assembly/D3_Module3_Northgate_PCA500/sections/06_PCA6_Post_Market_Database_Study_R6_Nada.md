@@ -66,7 +66,7 @@ Fields are those shown on each MAUDE page: MDR key, report number, FDA initial r
 
 - **“No malfunction” answers (E26, E27).** Manufacturers report devices working within specification and root cause undetermined or user access. This is the same pattern as Exhibit X11.
 
-- **Soft limits are overridable (E26).** The setting overrode two soft limits 15 times in a day, and the manufacturer found no malfunction. The PCA-500 also has soft limits (X7). PCA-7 covers overrides only for barcode checking (Memo 2, item 5) and for repeated handset presses (item 6); an alert on repeated soft-limit overrides is not in PCA-7 and is noted here as a gap for the manufacturer's own risk review.
+- **Soft limits are overridable (E26).** The setting overrode two soft limits 15 times in a day, and the manufacturer found no malfunction. The PCA-500 also has soft limits (X7). Memo 2 items 5–6 address barcode and handset overrides, and this gap was closed in PCA-7 Memo 2 Item 9 (recorded reason + user ID + supervisor/pharmacy alert on repeated overrides, kept uncredited in TE-PCA until Item 3 is implemented, traced in `M3_06` row 14).
 
 - **Barcode failure leads to manual programming (E25).** The scan error forced manual entry, and Westbrook switched its scanners off for the same kind of reason (X3-d). Fix reliability; do not only mandate scanning (PCA-7, control 3).
 

@@ -1,8 +1,8 @@
 # Design Review Record: DR-M3 (End of Module 3)
 
-- **Date:** challenge prepared 2026-12-05 (meeting date to be entered by R6 when held) | **Facilitator:** `R6 Nada Mostafa`
+- **Date:** `2026-12-05` | **Facilitator:** `R6 Nada Mostafa`
 - **Designated Rotating Challenge Role:** **R4 — Aya Emad Abdellatef**
-- **Status:** R4 challenge written and ready; assumption revision proposed to R1 (owner of PCA-4); teammate sign-offs open.
+- **Status:** R4 challenge complete; PCA-4 dependence sensitivity incorporated by R1 (`5a43da0`); all 6 team members co-signed.
 
 ## 1. Evidence Reviewed
 - `PCA-1` (R5): morphine arithmetic 55.0 mg vs 11.0 mg shown, causal chain, 7-point timeline (`M3_01` CSV).
@@ -24,4 +24,4 @@
 
 ## 3. Gate Decision & Sign-Off
 - **R4 recommendation:** proceed to PCA-7 memos **with the condition** that the PCA-4 baseline level is restated with the dependence sensitivity before the memos quote "Occasional". The final gate decision is recorded by R6 at the meeting.
-- **Decision:** `[to be recorded by R6 at the meeting]` | `R1 [awaiting] | R2 [awaiting] | R3 2026-12-05 | R4 2026-12-05 | R5 [awaiting] | R6 [awaiting]`
+- **Decision:** **Proceed to `PCA-7` Memos (Condition Met — `PB1 | PA` Dependence Sensitivity Added in `04_PCA4`)** | `R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa`

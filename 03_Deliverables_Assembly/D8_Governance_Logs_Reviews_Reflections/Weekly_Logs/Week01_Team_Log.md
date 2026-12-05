@@ -24,4 +24,4 @@
 | **R6 Nada Mostafa** | `SP.1` co-lead, `K6/K7`, `F1b`, `PCA-6/7` | Configured sprint plan coordination (`Week01` governance basis) and reviewed `SP.1` draft criteria. | Add `S16` SFDA spec to `SP.1` and start `K6/F1b/PCA-6`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+`R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa`

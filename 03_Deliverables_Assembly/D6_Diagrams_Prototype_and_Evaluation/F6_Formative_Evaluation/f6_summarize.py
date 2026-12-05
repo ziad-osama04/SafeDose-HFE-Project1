@@ -32,7 +32,7 @@ print(f"Scored trials filled: {len(data)} of {tot} (72 expected)\n")
 def cell(rs, f):
     return f(rs) if rs else "not run"
 
-print("| Task | Cond | n | success / safety err / close call | time median (range) s | ease / confidence mean | IFU lookups |")
+print("| Task | Cond | n | success / safety err / assisted+fail (sum=n) [close call] | time median (range) s | ease / confidence mean | IFU lookups |")
 print("|---|---|---|---|---|---|---|")
 wbc = []
 for t in range(1, 7):
@@ -41,7 +41,8 @@ for t in range(1, 7):
         if not rs:
             print(f"| T{t} | {cond} | 0 | not run | not run | not run | not run |"); continue
         succ = sum(g(r, "Outcome").lower() == "success" for r in rs)
-        se = sum(g(r, "Safety Error").upper().startswith("Y") for r in rs)
+        se = sum(g(r, "Outcome").lower() == "fail" and g(r, "Safety Error").upper().startswith("Y") for r in rs)
+        other_fail = len(rs) - succ - se
         cc = sum(bool(g(r, "Close Call / Recovery")) for r in rs)
         ts = [num(g(r, "Time")) for r in rs if num(g(r, "Time")) is not None]
         ec = [g(r, "Ease / Confidence").replace(" ", "").split("/") for r in rs]
@@ -49,9 +50,9 @@ for t in range(1, 7):
         co = [num(x[1]) for x in ec if len(x) == 2 and num(x[1]) is not None]
         lk = [num(g(r, "Assistance / IFU Lookup")) or 0 for r in rs]
         tm = f"{st.median(ts):.0f} ({min(ts):.0f}-{max(ts):.0f})" if ts else "n/a"
-        print(f"| T{t} | {cond} | {len(rs)} | {succ} / {se} / {cc} | {tm} | "
+        print(f"| T{t} | {cond} | {len(rs)} | {succ} / {se} / {other_fail} ({succ + se + other_fail}) [{cc}] | {tm} | "
               f"{(sum(ea)/len(ea)):.1f} / {(sum(co)/len(co)):.1f} | {int(sum(lk))} |"
-              if ea and co else f"| T{t} | {cond} | {len(rs)} | {succ} / {se} / {cc} | {tm} | n/a | {int(sum(lk))} |")
+              if ea and co else f"| T{t} | {cond} | {len(rs)} | {succ} / {se} / {other_fail} ({succ + se + other_fail}) [{cc}] | {tm} | n/a | {int(sum(lk))} |")
         for r, x in zip(rs, ec):
             bad = g(r, "Outcome").lower() != "success" or g(r, "Safety Error").upper().startswith("Y")
             if bad and len(x) == 2 and (num(x[1]) or 0) >= 4:

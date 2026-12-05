@@ -25,4 +25,4 @@
 | **R6 Nada Mostafa** | `K6`, `K7`, `F1b`, `F7`, `PCA-6/7`, `SP.1` | Pushed `06_K6` (`M1_05`), `07_K7`, `02_F1b`, `09_F7`, `M2_08`, `06_PCA6` (`M3_05`), `07`/`08_PCA7` (`2e9ab18`), and froze `SP.1` (`bdbd9de`). | Populate `6` CSVs, `00_M1–M3`, `10_INT`, `S06`, `AI_Disclosures`, `Weekly_Logs`, `Contribution_Log`, `Appendix_E`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+`R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa`

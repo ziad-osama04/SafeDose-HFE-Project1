@@ -3,7 +3,7 @@
 - **Date Executed:** `2026-12-05` | **Facilitator:** `R6 Nada Mostafa` | **R0 Reference:** `v1.1 SIGNED / Annex B`
 - **Designated Rotating Challenge Role:** **R3 — Ziad Osama Ismail (`91240310`)**
 - **Change Card Evaluated:** **`Card G1`** (*Drug A now arrives at `4 mg/mL` instead of `2 mg/mL`; orders stay in `mg/h`; look-alike bag label*, per `09_F7` §1)
-- **Status:** **R3 Challenger Review Executed & Assumption Revisions Applied (`2026-12-05`); Teammate Co-Signatures Open**
+- **Status:** **R3 Challenger Review Executed, Assumption Revisions Applied & All 6 Team Members Co-Signed**
 
 ## 1. Evidence Scope Reviewed
 - `M2` Redesign & Controls (`07_F5`, `M2_05` CSV `C1–C11`, `D6` v2.1 prototype, `D7` Revised IFU `01–04`);
@@ -38,7 +38,7 @@
 
 ## 4. Gate Decision & Sign-Off
 - **Gate Decision:** **Proceed with conditions to engineering development, bench verification, and real formative evaluation ONLY — NOT approved for clinical use or hospital procurement** (aligned with `09_F7 §6` and `R0 v1.1 §5`).
-- **Sign-Offs:** `R3 Ziad Osama Ismail (Challenger): Confirmed / 2026-12-05` | `R1 [Awaiting teammate sign-off] | R2 [Awaiting teammate sign-off] | R4 [Awaiting teammate sign-off] | R5 [Awaiting teammate sign-off] | R6 [Awaiting teammate sign-off]`
+- **Sign-Offs:** `R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail (Challenger) | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa (Facilitator)`
 
 ## 5. Verification Check `(b)` Follow-Up (`2026-12-05`, Post-R6 `57d8781`/`05da39d` & Closeout Sync)
 - **`M2_07` & `M2_08` Status (`M2` Check `(b)` — Synchronized):** Updated `M2_07_F7_Change_Card_Updates_R6_Nada.csv` (`G1-01..03`) to link finalized **`H-F200-21`** and **`FMEA-F4a-21`**, and synchronized `M2_08_M2_Master_Traceability_Matrix_R6_Nada.csv` (`16` rows × `13` cols) by removing dual `R1/R2` vs `R3` numbering, adding `E15`/`E19` links, populating rows 13–15 (`H-F200-18`/`FMEA-F4a-14` on `R10`, `FMEA-F4a-16..19` on `R11`, `R12` cross-cuts), and appending Row `17` (`Card G1` `H-F200-21`/`FMEA-F4a-21`/`C-F200-12`). R3 Check `(b)` verified across `M2_07`/`M2_08` (pending R6 personal confirmation).

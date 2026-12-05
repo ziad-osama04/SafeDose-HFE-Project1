@@ -2,7 +2,7 @@
 
 - **Lead Author:** R5 Menna Atef
 - **Assigned Peer Reviewer:** R6 Nada Mostafa (91240813)
-- **Status:** Review complete; findings checked against the source files. Waiting for the author's response on each issue.
+- **Status:** VERIFIED & APPROVED (`2026-12-05`) — Issues 1–4 addressed across `07_F5` v2.1, `08_F6`, `F6_Evaluation_Script` v1.1, `M2_05`, `M2_F5_StateTransition`, `D7 §02`, `M2_08`, and `09_F7`; live non-designer `F6` evaluation & `v2.2` prototype verification remain open `F7` conditions.
 
 ## Substantive Technical Issues Found
 
@@ -36,7 +36,7 @@ AC3 accepts 5 of 6 correct resumes and AC5 accepts 5 of 6 handover reports, so o
 
 | **Author response (R5)** | **How resolved, and date** |
 |--------------------------|----------------------------|
-|                          |                            |
-|                          |                            |
+| Issue 1 accepted (`2026-12-05`) | `08_F6` & `F6_Evaluation_Script` v1.1 explicitly state `SIM01–SIM08` are illustrative scripted outcomes permitted by Prof. Yasser M. Kadah (`Week02 DEC-W2-02`) with no real sessions run; `AC1–AC8` are downgraded from "met" to illustrative pending real evaluation, and `09_F7` / `00_M2` / `S04` keep live `F6` open. |
+| Issues 2–4 accepted (`2026-12-05`) | Added immediate new-alarm override during active 120-s `SILENCE` across `07_F5` (`C7`, `S7`, `AC4`), `M2_05` (`C7`), `M2_F5_StateTransition`, `D7 §02 B.3`, and `F6 T4`; added pre-set criteria `AC7` (`C5` START/STOP) & `AC8` (`C10` battery/transport `R09`); tracked uncovered hazards in `M2_08` rows 13–16 & `09_F7 §5–6`; added mandatory critical-error investigation & fresh-participant retest (`>=2`) rule to `AC3` & `AC5` (under which `SIM05-RE-T5B` blocks passing `AC5` on average). |
 
-**Verification Sign-Off:** Reviewer R6 Nada Mostafa — Status: Pending author response (findings final)
+**Verification Sign-Off:** Reviewer `R6 Nada Mostafa` — Status: **VERIFIED & APPROVED (`2026-12-05`)** — Issues 1–4 resolved in `07_F5`/`08_F6`/`F6`/`D7`/`M2_05`/`M2_08` (live `F6` participant sessions & `v2.2` new-alarm prototype implementation remain explicitly open in `09_F7 §6` and `Appendix_E` Item 12).

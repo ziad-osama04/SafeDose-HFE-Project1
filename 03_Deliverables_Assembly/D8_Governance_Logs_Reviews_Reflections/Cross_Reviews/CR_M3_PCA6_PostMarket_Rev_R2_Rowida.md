@@ -10,6 +10,6 @@
    - *Verified Resolution:* Every MDR key (`E25–E34`) and recall `RES` link (`E36, E39, E40`) was opened and verified in full with retrievable URLs, `S02–S03` limitation is explicitly disclosed (line 28), and `E36`/`E40` are properly documented as justified extensions under `SP.1 §4`.
 2. **Issue 2 (`Repeated Soft-Limit Override Gap E26 Not Yet Closed in PCA-7 Memo 2`):**
    - *Location & Defect:* `06_PCA6` §6.3 (`E26`, line 69) identifies that a patient/user overrode two soft limits 15 times in one day with no malfunction found, and notes that `PCA-7` Memo 2 covers barcode and handset overrides but omits an alert/lockout on repeated soft-limit overrides.
-   - *Verified Resolution:* Keep `E26`'s repeated soft-limit override finding flagged as an explicit manufacturer risk-review input for Northgate Medical (`PCA-7` Memo 2).
+   - *Verified Resolution:* Keep `E26`'s repeated soft-limit override finding flagged as an explicit manufacturer risk-review input for Northgate Medical (`PCA-7` Memo 2). *(Closed 2026-12-05 via Memo 2 Item 9 and `M3_06` row 14; kept uncredited in `TE-PCA` until Item 3 is implemented.)*
 
 **Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`MEA` Counts, Deduplication, Limits & `PCA-7` Linkages Verified)** (`2026-12-05`)

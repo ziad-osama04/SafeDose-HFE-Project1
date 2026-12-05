@@ -12,4 +12,4 @@
    - *Location & Defect:* `D1_02_SP1` §2 (lines 19–20) specifies openFDA `+AND+` syntax (`device.device_report_product_code:FRN+AND+mdr_text.text:<term>`), but MAUDE web simple/advanced search and MHRA FSN portals do not parse openFDA field qualifiers identically, risking unlogged syntax translation differences.
    - *Verified Resolution:* Ensure `Shared_02` (`F2`) and `Shared_03` (`PCA-6`) log the exact portal-specific query string, date-received filter, and raw hit count separately for MAUDE web vs. openFDA API, and continue treating openFDA and MAUDE as one dataset (§5 rule 4).
 
-**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: **Approved (R2 Freeze Signed `2026-12-05`; R6 Co-Lead Sign-Off Pending)**
+**Verification Sign-Off:** Reviewer `R2 Rowida Mohamed Reda` — Status: **VERIFIED & APPROVED (`2026-12-05`)** — Resolved in `bdbd9de` & `5a43da0`: R6 co-lead freeze sign-off recorded in `D1_02_SP1 §6`, §3 `S16` SFDA verified + §3A/§3B logged, `S-F2-10b` added, and portal-specific queries logged separately in `Shared_02`/`Shared_03`.

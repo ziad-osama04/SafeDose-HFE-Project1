@@ -2,7 +2,7 @@
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer:** R6 Nada Mostafa (91240813)
-- **Status:** Review complete; findings checked against the source files. Waiting for the author's response on each issue.
+- **Status:** VERIFIED & APPROVED (`2026-12-05`) — Issues 1–4 addressed in `01_F1a` v2/v2.1 (`51b4c87` + finalization sync); live revisit remains an open `F7` development gate.
 
 ## Substantive Technical Issues Found
 
@@ -36,7 +36,7 @@ The five conditions (gloves, noise, interruption, reduced light, shift transitio
 
 | **Author response (R4)** | **How resolved, and date** |
 |--------------------------|----------------------------|
-|                          |                            |
-|                          |                            |
+| Issues 1–2 accepted | `01_F1a` v2 (`51b4c87`, `2026-12-05`) added user-need IDs `U01–U11` mapped to `R01–R12` (confirmed in `CR_M2_F1b`), expanded essential performance in §F1.1 item 3 to cover effective non-latched alarms + `SYSTEM` alarm behavior, and synced IFU §1 wording. |
+| Issues 3–4 accepted | Cleaning-staff absence recorded explicitly as an open gap (`§F1.3`, `02_F1b §1`, `09_F7 §6`); unrecorded actor roles, session date, durations, and unarchived local `M2_F1_Appendix_Input_Notes.txt` disclosed plainly per `Brief §15`; revisit plan (`C1–C11`, interruption/shift-transition/reduced-light conditions) retained as open `F7` condition. |
 
-**Verification Sign-Off:** Reviewer R6 Nada Mostafa — Status: Pending author response (findings final)
+**Verification Sign-Off:** Reviewer `R6 Nada Mostafa` — Status: **VERIFIED & APPROVED (`2026-12-05`)** — Issues 1–4 resolved in `01_F1a` v2.1 (`51b4c87` + finalization sync); post-redesign live revisit remains tracked in `09_F7 §6`.

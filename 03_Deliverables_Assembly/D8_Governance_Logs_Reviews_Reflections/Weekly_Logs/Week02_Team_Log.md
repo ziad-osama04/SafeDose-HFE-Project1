@@ -7,7 +7,7 @@
 | Decision ID | Date | Decision Summary | Evidence / Section Cited |
 |---|---|---|---|
 | `DEC-W2-01` | `2026-12-04` | Enforced strict `PROJECTED` tagging on every post-control `FMEA`/`FTA` risk score (`F4a`, `F4b`, `PCA-4`, `PCA-5`) and separated `R3`/`R5` `S=8` serious rows from mandatory `S >= 9` Level 1/2 overrides (`19` rows in `F4a`). | `M2_03_F4a_FMEA_R3_Ziad.csv`; `06_F4b` (`53b31f0`); `6201679` |
-| `DEC-W2-02` | `2026-12-04` | Formally logged instructor approval (`Dr. Yasser Mostafa`) and explicit `[SIMULATED]` banners across `08_F6` and `M2_06` (`SIM01–SIM08`) so simulated prototype walkthroughs are never misrepresented as real clinical participant evidence. | `08_F6_Formative_Evaluation_and_Retest_R5_Menna.md`; `bb76b9d`, `e5f3544` |
+| `DEC-W2-02` | `2026-12-04` | Formally logged instructor permission (**Prof. Yasser M. Kadah**, verbal/in-course approval) and explicit `[SIMULATED]` banners across `08_F6` and `M2_06` (`SIM01–SIM08`) so illustrative simulated prototype walkthroughs are never misrepresented as real clinical participant evidence. | `08_F6_Formative_Evaluation_and_Revision_R5_Menna.md`; `bb76b9d`, `e5f3544` |
 | `DEC-W2-03` | `2026-12-04` | Standardized `PCA-4` & `F4b` OR-gate evaluation on exact inclusion–exclusion ($1 - \prod(1 - p_i)$) whenever $p_i > 0.01$, exposing rare-event sum overstatement (`25.5%` on `PCA-4 P(PC)`). | `06_F4b` (`53b31f0`); `04_PCA4` (`28e46ae`) |
 
 ## 2. Dissenting Views & How Resolved
@@ -25,4 +25,4 @@
 | **R6 Nada Mostafa** | `K6`, `K7`, `F1b`, `PCA-6/7`, `F7` | Coordinated `F1b` `R01–R12`, `K6/K7`, `PCA-6/7` and draft cross-reviews. | Push `SP.1 §3A/§3B` freeze, `K6/K7`, `F1b/F7`, `PCA-6/7`, `Appendix E`, `INT`. |
 
 ## 4. Personal Sign-Offs
-`R1 [Pending] | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending]`
+`R1 Mohamed Badawy | R2 Rowida Mohamed Reda | R3 Ziad Osama Ismail | R4 Aya Emad Abdellatef | R5 Menna Atef | R6 Nada Mostafa`

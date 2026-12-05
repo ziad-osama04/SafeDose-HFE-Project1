@@ -125,7 +125,7 @@ Ranking rule, applied in this order: (1) worst credible harm; (2) the baseline s
 
 # 4. Open points
 
-- R04 (`H-F200-12` / `FMEA-F4a-12`): requires both a 120 s cap AND that a new alarm sounds even during silence; currently `F5 C7` / `F6 AC4` cover only the 120 s timeout and re-arm. *Owner & Closing Action (`Check b` / `CR_M2_F1b`):* R5 to add the new-alarm-during-silence clause to `F5 C7`, `S7`, `D7 §02`, and `F6 T4` (`AC4`) before real evaluation.
+- R04 (`H-F200-12` / `FMEA-F4a-12`): requires both a 120 s cap AND that a new alarm sounds even during silence. *Resolution (`CR_M2_F1b` / `CR_M2_F5_F6`):* the immediate new-alarm-during-silence clause is now specified across `07_F5` (`C7`, `S7`), `M2_05` (`C7`), `M2_F5_StateTransition_R5_Menna.mmd`, `D7 §02` (`B.3`), and `F6` protocol (`T4` / `AC4`); remaining open development gate is live prototype v2.2 implementation plus bench and real-user `T4` verification (`M2_08` row 7).
 
 - R06 vs. `F5 C6` (`CR_M2_F1b`): R06 sets the minimum requirement (non-overridable hard limits + recorded reason for soft-limit overrides); `F5 C6` adds a stricter second-clinician ID check, tracked as a tighter design implementation to verify in `T1`/`U4`.
 

@@ -10,6 +10,6 @@
    - *Verified Check (d) Resolution:* `06_K6` properly holds `HC-03`, `HC-05`, and `HC-07` (`S=5`) as **Unacceptable by `R0 v1.1` Policy Rule 1** (driving `K7`'s targeted redesign recommendation rather than claiming benefit–risk closure), discloses `G1 = 0.30` sensitivity (`9.9e-4`), and offers a true L1 separate priming connector as a Board option.
 2. **Issue 2 (`K5 Unit-Handling Mapping Gap on I4 & Uncontrolled H1=0.06 Residual`):**
    - *Location & Defect:* `06_K6` §K6.0 (line 17) and §K6.3 (lines 77, 109) flag that `K6-4` (unit handling, `I4`) maps to no `K5` URRA row, and `H1 = 0.06` (no CGM low alert) was left unchanged and now dominates residual detection failure (`0.00070` → `0.00053` if `H1` halved).
-   - *Verified Resolution:* Keep `H1` and the `K5` unit-handling mapping gap explicitly listed in `K7` gate conditions (`07_K7` lines 31–33) and in `M1_06` traceability so neither residual gap is silently dropped.
+   - *Verified Resolution:* Keep `H1` explicitly listed in `K7` gate conditions (`07_K7` lines 31–33) and `M1_06` traceability so it is not silently dropped; `05_K5` v2 subsequently closed the `I4` URRA mapping gap by adding `U-D1` (`S=9`, `K6-4`, `12/12` `S>=9` rows covered in `K6`).
 
-**Verification Sign-Off (`Check d`):** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`R0 v1.1` Check d Verified: `S>=9` 11/11 Covered, `S=5` Policy Enforced, All Projections Flagged)** (`2026-12-05`)
+**Verification Sign-Off (`Check d`):** Reviewer `R2 Rowida Mohamed Reda` — Status: **Approved (`R0 v1.1` Check d Verified: `S>=9` 12/12 Covered after `05_K5` v2, `S=5` Policy Enforced, All Projections Flagged)** (`2026-12-05`)

@@ -24,7 +24,7 @@ stateDiagram-v2
     Running --> PowerInfo : BATTERY view only
     Handover --> Running : BACK
     PowerInfo --> Running : BACK
-    AlarmStopped --> AlarmStopped : SILENCE max 2 min then alarm re-arms
+    AlarmStopped --> AlarmStopped : SILENCE max 2 min; new/different alarm overrides silence immediately; re-arms at 120 s
     AlarmStopped --> Stopped : cause cleared, still not delivering
     AlarmRunning --> Running : acknowledged
     Stopped --> Review : START press leads to review only

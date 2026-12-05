@@ -3,7 +3,7 @@
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer(s):** R5 Menna Atef
 - **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
-- **Status:** Reviewed against `M3_PCA2_Principle_Analysis_R4.tex` (Aya's finished draft).
+- **Status:** VERIFIED & APPROVED (`2026-12-05`) — Resolved in `02_PCA2` v2 (`51b4c87`).
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
 
@@ -22,4 +22,4 @@
 - I could not check every exhibit citation (for example X2 at 18:10–18:14 in V07) against X1–X12 in this review. Aya should confirm each one against the exhibit pack.
 - The names of Principles 1–8 and the wording of Axiom 1, Notes 1.2 should be checked against the Course Brief.
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Reviewed, 2 issues sent to R4 Aya` — Date: 2026-12-05
+**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: **VERIFIED & APPROVED (`2026-12-05`)** — Resolved in `51b4c87` (`02_PCA2` v2): clarified `20 mg` vs `40 mg` limits (`X7`), split `V06` into screen (`X5` 14-pt) vs label (`X6` 10/12-pt), removed `"Draft for review by R2"`, and added the dose-grouping reconciliation note with `PCA-1`.

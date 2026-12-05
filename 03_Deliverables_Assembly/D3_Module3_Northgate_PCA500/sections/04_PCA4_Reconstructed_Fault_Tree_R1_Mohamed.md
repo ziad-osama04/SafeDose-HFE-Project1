@@ -69,7 +69,7 @@ Expanding $(\text{PA}_1 \lor \text{PA}_2 \lor \text{PA}_3 \lor \text{PA}_4) \lan
 
 > **MCS Sum vs. Exact Top-Event Reconciliation Note (`R3 Check (b)`):** Summing the 12 individual cut-set columns above yields a **rare-event sum of $1.0028 \times 10^{-4}/\text{init}$ (`0.6017 events/yr`)**, whereas `§PCA-4.1` computes the exact **$7.989 \times 10^{-5}/\text{init}$ (`0.4794 events/yr`)**. The **$25.5\%$ (`0.1223/yr`) gap** occurs because the rare-event sum double- and triple-counts joint overlaps among non-rare `PC1 (0.35)`, `PC2 (0.20)`, and `PC3 (0.15)`; exact inclusion-exclusion (`1 - \prod(1 - PC_k) = 0.558` vs sum `0.70`) governs all `TE-PCA` reporting, while the MCS sum provides exact relative ranking shares (`PU-01..PU-22`).
 
-**Dominant Contributors:** `PA2` ($52.4\%$ of total mismatch rate) and `PA1` ($41.9\%$) together cause **94.2%** of initiating mismatches; `PC1` ($\text{O}_2$ masking $\text{SpO}_2$) accounts for **50.0%** of the rare-event detection failure share (`0.35 / 0.70`), and `PB2 = PB3 = 1.0` means two of three pre-start barriers offer **zero** protection.
+**Dominant Contributors:** `PA2` ($52.4\%$ of total mismatch rate) and `PA1` ($41.9\%$) together cause **94.2%** of initiating mismatches; `PC1` ($\text{O}_2$ masking $\text{SpO}_2$) accounts for **50.0%** of the rare-event detection failure share (`0.35 / 0.70`), and `PB2 = PB3 = 1.0` means two of three pre-start barriers offer **zero** protection. *(PCA-1 Reconciliation: In incident `IR-2026-04417`, `PA1` (`I-1`, wrong ADC syringe) and `PA2` (`I-2`, pre-highlighted `1 mg/mL` default accepted) occurred together in series; the `PA` OR gate captures their exact union $1 - \prod(1 - \text{PA}_i)$ without double-counting joint realisations.)*
 
 ---
 

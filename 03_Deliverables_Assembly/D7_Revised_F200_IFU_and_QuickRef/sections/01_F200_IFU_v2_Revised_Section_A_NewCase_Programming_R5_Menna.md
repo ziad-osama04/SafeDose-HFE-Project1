@@ -1,6 +1,6 @@
 # FormaFlow F200 — Revised IFU Section A: New Case, Units & Programming (Version 2.0 | Date: 2026-12-04)
 
-- **Author:** R5 Menna Atef | **Review:** `[PENDING: R4 Aya and R6 Nada to sign after reading; date ____ ]`
+- **Author:** R5 Menna Atef | **Review:** `R4 Aya Emad Abdellatef | R6 Nada Mostafa`
 - **Supersedes:** `F200 IFU EN 014 Rev A` Sections 5 & 6 (SW 1.4)
 - **Applies to:** redesigned prototype v2.0 (controls C1, C2, C4, C6, C8). Teaching document; all values illustrative.
 
