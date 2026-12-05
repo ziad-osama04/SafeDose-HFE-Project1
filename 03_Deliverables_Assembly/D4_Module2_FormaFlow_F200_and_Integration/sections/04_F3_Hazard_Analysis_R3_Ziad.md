@@ -5,16 +5,16 @@
 
 ---
 
-### F3.1–F3.3 Complete Hazard Register Summary (`20` Scenarios, `17` Use-Related, `13` Zero-Fault, `10` Critical Tasks)
+### F3.1–F3.3 Complete Hazard Register Summary (`21` Scenarios, `18` Use-Related, `14` Zero-Fault, `10` Critical Tasks)
 
 - **Brief Quota Verification:**
-  - **Total distinct hazardous scenarios:** **`20`** (`H-F200-01`–`H-F200-20`) — exceeds $\ge 18$.
-  - **Use-related scenarios:** **`17`** (`H-F200-01`–`H-F200-13`, `H-F200-15`–`H-F200-18`) — exceeds $\ge 10$.
-  - **Zero component-fault (`Axiom 1`) scenarios:** **`13`** (`H-F200-01`–`H-F200-12`, `H-F200-18`) — exceeds $\ge 3$.
+  - **Total distinct hazardous scenarios:** **`21`** (`H-F200-01`–`H-F200-21`, incl. `F7` Card `G1`) — exceeds $\ge 18$.
+  - **Use-related scenarios:** **`18`** (`H-F200-01`–`H-F200-13`, `H-F200-15`–`H-F200-18`, `H-F200-21`) — exceeds $\ge 10$.
+  - **Zero component-fault (`Axiom 1`) scenarios:** **`14`** (`H-F200-01`–`H-F200-12`, `H-F200-18`, `H-F200-21`) — exceeds $\ge 3$.
   - **All 10 Mandatory Brief Topics Covered:**
     1. *Programming:* `H-F200-01`, `H-F200-02`, `H-F200-03`, `H-F200-04`
     2. *Units:* `H-F200-05`, `H-F200-06`
-    3. *Concentration:* `H-F200-07`, `H-F200-08`
+    3. *Concentration:* `H-F200-07`, `H-F200-08`, `H-F200-21` (`F7` Card `G1`)
     4. *New-case preparation:* `H-F200-09`
     5. *Operating state:* `H-F200-10`, `H-F200-11`
     6. *Alarm response:* `H-F200-12`, `H-F200-13`
@@ -43,9 +43,10 @@
 | `H-F200-15` | Power / Transport (`DOC`: IFU §2–4, §9; `EXT`: `E07`, `E18 §9.1`) | Bedrail covers rear speaker + loose power cord disconnects (`BAT LOW` attenuated $<65\text{ dBA}$ noise) $\to$ Missed low-battery alert $\to$ Unanticipated battery halt $\to$ **Therapy delay / hypotension** | **3 Serious** | `CT-07` | **Further Reduction** |
 | `H-F200-16` | Accessories (`DOC`: Brief Obs. 8, IFU §2, §4; `EXT`: `E11`) | Look-alike non-compatible trolley set seats mechanically in door slot (`fit != compatibility`) $\to$ Wrong bore/durometer compliance $\to$ +/-20–40% inaccuracy or failed clamp $\to$ **Severe mis-dosing** | **4 Critical** | `CT-08` | **Further Reduction** |
 | `H-F200-17` | Accessories / Prep (`DOC`: IFU §2, §4, §10; `EXT`: `E10`, `E11`) | Worn door clamp seat (`E11`), omitted manual clamp, or connected priming $\to$ Unrestricted gravity free-flow of entire bag $\to$ Massive sudden IV bolus $\to$ **Fatal drug overdose / edema** | **5 Catastrophic** | `CT-08` | **Unacceptable** |
-| `H-F200-18` | Handover (`DOC`: Brief Obs. 5, IFU §9, §11; `EXT`: `E05`, `E18`) | State split across 3 menus + opaque 20-event `SET` log without old/new values or user $\to$ Hidden wrong context propagated across shifts $\to$ Prolonged silent mis-infusion $\to$ **Sustained severe harm** | **4 Critical** | `CT-09` | **Further Reduction** |
+| `H-F200-18` | Handover (`DOC`: Brief Obs. 5, IFU §9, §11; `EXT`: `E05`, `E18`) | State split across 3 menus + opaque 20-event `SET` log without old/new values or user (also covers `R10`/`U07`) $\to$ Hidden wrong context propagated across shifts $\to$ Prolonged silent mis-infusion $\to$ **Sustained severe harm** | **4 Critical** | `CT-09` | **Further Reduction** |
 | `H-F200-19` | Maintenance (`DOC`: IFU §2, §10; `EXT`: `E08`, `E13`) | Dropped pump looks intact and passes startup self-test with cracked internal bezel/platen (`E13` Recall `Z-0430-2026`) $\to$ Silent mis-calibration returned to ward $\to$ Wrong flow/free-flow $\to$ **Severe dosing injury** | **4 Critical** | `CT-10` | **Further Reduction** |
 | `H-F200-20` | Maintenance / Cleaning (`DOC`: IFU §2, §10; `EXT`: `E09`) | Spray ingress into speaker/door/inlet OR overdue annual PM (`E09` 63-cycle overdue stop) $\to$ Corroded interlock/speaker or fatigued pack $\to$ Sudden failure mid-drip $\to$ **Severe therapy interruption** | **4 Critical** | `CT-10` | **Further Reduction** |
+| `H-F200-21` | Concentration / Library (`DOC`: Card `G1`, `F7`, IFU §5–6; `EXT`: `E01`, `E03`) | Pharmacy stocks `4 mg/mL` Drug A in look-alike bags while library lists `2 mg/mL` only (or habitual `2.0 mg/mL` entered) $\to$ $2\times$ volumetric calculation error (`10` vs `5 mL/h`) inside Library limits $\to$ Sustained $2\times$ overdose (`40 mg/h`) $\to$ **Toxicity / hypotension / death** | **5 Catastrophic** | `CT-04` | **Unacceptable** |
 
 #### Severity-Based Critical-Task Selection Table (`F3.3` — 10 Tasks, $\ge 8$ Required)
 
@@ -56,12 +57,12 @@ Per **FDA HFE Guidance (`E16`)** and **`R0 v1.1`**, critical tasks are selected 
 | `CT-01` | Numeric rate & decimal entry within Library boundaries | **S5 Catastrophic** (`H-F200-01`, `H-F200-03`) | `F6 T2`, Hard-limit / >=3x delta test |
 | `CT-02` | Safely pausing & resuming rate edit after >=30 s interruption | **S4 Critical** (`H-F200-02`) | `F6 T2` (30 s interruption trial) |
 | `CT-03` | Tactile discrimination and execution of `START` vs `STOP` | **S4 Critical** (`H-F200-04`) | `F5` physical control check / `F6` |
-| `CT-04` | Executing `NEW CASE` reset, setting `mL/h` vs `mg/h` unit & concentration | **S5 Catastrophic** (`H-F200-05`–`09`) | `F6 T1` (`mg/h -> mL/h` sequence) |
+| `CT-04` | Executing `NEW CASE` reset, setting `mL/h` vs `mg/h` unit & concentration (incl. Card `G1` `4 mg/mL`) | **S5 Catastrophic** (`H-F200-05`–`09`, `H-F200-21`) | `F6 T1` (`mg/h -> mL/h` + Card `G1` variant) |
 | `CT-05` | Distinguishing `Live` active infusion from `Demo`, `Stopped`, & `KVO` | **S4 Critical** (`H-F200-10`, `H-F200-11`) | `F6 T3` (delivery-state check) |
 | `CT-06` | Managing `SILENCE`, detecting post-silence `OCCL`, & recovering safely | **S5 Catastrophic** (`H-F200-12`, `H-F200-13`) | `F6 T4` (silence-then-occlusion) |
 | `CT-07` | Preparing pump & assessing remaining runtime before transport | **S4 Critical** (`H-F200-14`, `H-F200-15`) | `F6 T6` (transport preparation) |
 | `CT-08` | Selecting & loading `F200 SET 01` safely without free-flow | **S5 Catastrophic** (`H-F200-16`, `H-F200-17`) | `F7 G5` look-alike rejection & clamp test |
-| `CT-09` | Performing structured nursing shift handover audit | **S4 Critical** (`H-F200-18`) | `F6 T5` (shift handover report) |
+| `CT-09` | Performing structured nursing shift handover & verifying `R10` history log | **S4 Critical** (`H-F200-18`) | `F6 T5` (handover + Card `G1` conc check) |
 | `CT-10` | Inspecting/quarantining dropped or wet pumps & verifying annual PM | **S4 Critical** (`H-F200-19`, `H-F200-20`) | Post-impact shock log & biomed test |
 
 ---

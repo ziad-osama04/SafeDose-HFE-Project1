@@ -2,7 +2,7 @@
 
 - **Lead Author:** R1 Mohamed Badawy (`91240644`)
 - **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
-- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex C` (`04_PCA4...md` + `M3_PCA4...mmd` + `M3_03...csv`)
+- **Review Date:** `2026-12-04` *(Check (b) updated `2026-12-05`)* | **R0 Reference:** `v1.1 SIGNED / Annex C` (`04_PCA4...md` + `M3_PCA4...mmd` + `M3_03...csv`)
 
 ## Independent Arithmetic Verification (Performed by R3, `2026-12-04`)
 Verified all equations directly from Brief §10 parameters:
@@ -20,8 +20,8 @@ Verified all equations directly from Brief §10 parameters:
    - *Location & Defect:* `04_PCA4` lines 93–94 multiplies `PB1' (0.05) × PB2' (0.05) = 0.0025` inside an AND gate assuming statistical independence. Yet Exhibit `X3-d` proves the exact hospital condition that disabled barcoding in 2024 (*shortage replacement labels + high evening ward load*) also induces rushed/rubber-stamped second-nurse checks (`PB1` & `PB2` share common organizational pressure!).
    - *Verified Resolution:* Add a brief sensitivity/CCF note under `§PCA-4.4` stating that `P(PB') = 0.0025` holds strictly **only if `C-PCA-04` enforces a hard barcode scan interlock** (blocking override during label mismatches); if supervisory barcode-bypass workarounds (`CCF_scan`) re-emerge at even `1%`, `P(PB')` rises `5x` to `~0.0125`, reinforcing why Level 1 single-concentration ward stocking (`PA1'`) and `EtCO2` (`PC1'`) are indispensable.
 
-3. **Issue 3 (`PCA-4.2 MCS Table Reconciliation Footnote + Pending Check (b) Links to PCA-5/PCA-6`):**
-   - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) currently verifies clean traceability of all `PA/PB/PC` events back to `DOC` Exhibits (`X1–X9`), while downstream links to R2 `PCA-5` (`URRA-PCA-01+`) and R6 `PCA-6` (`E21+`) await those teammates' commits.
-   - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event), and complete final Check (b) sign-off once `PCA-5` and `PCA-6` land on `main`.
+3. **Issue 3 (`PCA-4.2 MCS Table Reconciliation Footnote + Check (b) Links to PCA-5/PCA-6`):**
+   - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) initially awaited `PCA-5` and `PCA-6` commits on `main`; downstream Check (b) links to R2's `PCA-5` (`PU-01..PU-22` in `M3_04`, commit `53b31f0`) and R6's `PCA-6` (`E21–E40` in `06_PCA6` & `M3_05`, commit `2e9ab18`) are now verified on `main`, while R1's `PCA-4` file still needs the `§PCA-4.2` MCS footnote plus direct citations to `PU-01..PU-22` and `E21–E40`.
+   - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event) alongside the `PCA-5` (`PU-01..PU-22`) and `PCA-6` (`E21–E40`) cross-references.
 
-**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified Exact; Approved Pending `R0 §5` S4/S5 Residual Tag & CCF/MCS Notes** (`2026-12-04`)
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified & `PCA-5`/`PCA-6` Downstream Check (b) Verified; Final Closure Pending R1's `R0 §5` S4/S5 Tag & CCF/MCS Notes** (`2026-12-05`)
