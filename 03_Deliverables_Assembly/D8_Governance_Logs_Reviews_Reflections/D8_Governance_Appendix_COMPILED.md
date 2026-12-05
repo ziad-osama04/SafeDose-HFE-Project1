@@ -446,15 +446,19 @@ The use specification states why +/-5% accuracy does not guarantee safe delivery
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F2_RealEvidence_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: M2 Task F2 (FRN Evidence & Synthesis)
 
-- **Lead Author:** R1 Mohamed Badawy
-- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R1 Mohamed Badawy (`91240644`)
+- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`03_F2_Real_Evidence_and_Synthesis_R1_Mohamed.md` + `Shared_04_Evidence_Register_F2_R1_Mohamed.csv`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`H-F200-xx & R01+ Traceability Drift Between §F2.6 and Finalized F3 Register`):**
+   - *Location & Defect:* `03_F2` §F2.6 translates `E01–E18` into `H-F200-01..08` and `R01–R07`, whereas finalized `F3` (`M2_02_F3_Hazard_Register_R3_Ziad.csv`) uses `H-F200-01..20` (e.g., `E04` maps to `H-F200-01` in `F3` vs. `H-F200-03` in `§F2.6`; `E06/E12` map to `H-F200-12` in `F3` vs. `H-F200-05` in `§F2.6`).
+   - *Verified Resolution:* Sync `§F2.6` and `Shared_04` `Transfer & Traceability` IDs to the canonical `F3` `H-F200-01..20` table (as also flagged in R3's Check (b) review) so `R6`'s `M2_08` traceability matrix has 1-to-1 ID integrity.
+2. **Issue 2 (`Transfer-Limit Explicitness for Pediatric/Multi-Channel Reports E02, E03, E11 & E15 Narrative Depth`):**
+   - *Location & Defect:* `Shared_04` `E02` (pediatric insulin `unit/kg/h`), `E03` (EHR interoperability fallback), and `E11` (Alaris 8100 multi-channel syringe module) involve features outside `F200`'s adult single-channel primary-infusion scope (`IFU §1`), and `E15` (MHRA `38329736`) cites a weekly roundup URL without the specific FSN defect mechanism.
+   - *Verified Resolution:* Retained `E02`/`E03`/`E11` strictly for their justified transferable mechanisms (unit-context confusion, manual concentration fallback, worn clamp seat) as already noted in `§F2.8`, and recommended attaching the specific Baxter EVO IQ FSN defect mechanism to `E15` (and splitting `Z-1019-2025` into `E19`). *(Strong points: `E04` `MDR 23591262` disconfirming soft-limit bias audit and `E18` Plum 360 `IFU0000340` benchmark directly strengthened `F4b` and `F5`.)*
 
-**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: **Approved Pending Canonical `H-F200-xx` Sync & `E15`/`E19` Cleanup** (`2026-12-05`)
 
 
 ---
@@ -508,15 +512,19 @@ The use specification states why +/-5% accuracy does not guarantee safe delivery
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_M2_F3_F4a_HazardsFMEA_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: M2 Tasks F3 & F4a
 
-- **Lead Author:** R3 Ziad Osama Ismail
-- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R3 Ziad Osama Ismail (`91240310`)
+- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`M2_02_F3_Hazard_Register_R3_Ziad.csv` + `M2_03_F4a_FMEA_R3_Ziad.csv`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`Severity Override Consistency & No-Fault Exposure Coverage Across F4a`):**
+   - *Location & Defect:* `M2_03_F4a_FMEA_R3_Ziad.csv` (`FMEA-F4a-01` to `FMEA-F4a-20`) applies the `R0 v1.1` `S >= 9` design-level control override across 18 of 20 rows (even low-RPN rows like `FMEA-F4a-17` `RPN=270` and `FMEA-F4a-20` `RPN=243`), and cleanly marks all revised scores as `[PROJECTED]`. However, two `S=8` rows (`FMEA-F4a-04` adjacent `START`/`STOP` keys, `FMEA-F4a-19` rear speaker attenuation) are marked `No` for `S>=9` override yet still propose Level 1 controls (`C-F200-05`, `C-F200-04/10`) without noting whether `S=8` remains in `Further Reduction Required` pending `F6` verification.
+   - *Verified Resolution:* Keep the `S=8` rows explicitly tagged as `Further Reduction Required — Residual Review` (as already noted in `Residual Decision`) so Check (d) distinguishes `S >= 9` mandatory design overrides from `S=8` serious risks.
+2. **Issue 2 (`F4a-to-F4b Cross-Link Alignment on Handover & Post-Drop Modes`):**
+   - *Location & Defect:* `FMEA-F4a-14` (shift-handover state review) and `FMEA-F4a-18` (post-drop platen crack) represent distinct failure mechanisms; in `F4b`, handover is modeled inside `EX1` while `FMEA-F4a-18` is outside the `F4b` binary top events.
+   - *Verified Resolution:* Reconciled `L1–L11` in `06_F4b` (`FMEA-F4a-01..20` ↔ `H-F200-01..20` ↔ `F4b` events), confirming `FMEA-F4a-14` elaborates `EX1` at the step level while `FMEA-F4a-04`, `17`, and `18` demonstrate genuine FMEA-only coverage.
 
-**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: **Approved (`F3` & `F4a` Verified Consistent with `R0 v1.1` & `F4b`)** (`2026-12-05`)
 
 
 ---
@@ -745,15 +753,19 @@ Verified all equations directly from Brief §10 parameters:
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Cross_Reviews/CR_SP1_SearchProtocol_Rev_R2_Rowida.md -->
 # Half-Page Peer Cross-Review: SP.1 Shared Search Protocol
 
-- **Lead Author:** R1 Mohamed & R6 Nada
-- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda
-- **Review Date:** [TODO: YYYY-MM-DD] | **R0 Reference:** 1.1 SIGNED
+- **Lead Author:** R1 Mohamed Badawy (`91240644`) & R6 Nada Mostafa (`91240813`)
+- **Assigned Peer Reviewer:** R2 Rowida Mohamed Reda (`91240303`)
+- **Review Date:** `2026-12-05` | **R0 Reference:** `v1.1 SIGNED` (`D1_02_SP1_Shared_Search_Protocol_R1_Mohamed_R6_Nada.md`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks P03–P05)
-1. **Issue 1 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
-2. **Issue 2 ([TODO: Title]):** [TODO: Location, defect found, and exact verified resolution]
+1. **Issue 1 (`Section 6 Freeze Sign-Off & Section 3 SFDA Checklist Incomplete`):**
+   - *Location & Defect:* `D1_02_SP1` §6 (lines 69–74) remained in `READY FOR FREEZE` with `[Pending R6 confirmation]`, `[Pending R3]`, and `[Pending R2]` placeholders, while §3 line 32 (`S16/S17/S18/S20`) remained unchecked (`[ ]`) even though `F2` searches were already executed on `2026-12-03`.
+   - *Verified Resolution:* Recorded R2's freeze sign-off (`Confirmed / 2026-12-05`) in §6; R6 should confirm her `PCA-6` co-lead sign-off and check off `S16` once SFDA NCMDR verification is logged.
+2. **Issue 2 (`Boolean Query Behavior Across Interfaces & Unknown-Date Handling`):**
+   - *Location & Defect:* `D1_02_SP1` §2 (lines 19–20) specifies openFDA `+AND+` syntax (`device.device_report_product_code:FRN+AND+mdr_text.text:<term>`), but MAUDE web simple/advanced search and MHRA FSN portals do not parse openFDA field qualifiers identically, risking unlogged syntax translation differences.
+   - *Verified Resolution:* Ensure `Shared_02` (`F2`) and `Shared_03` (`PCA-6`) log the exact portal-specific query string, date-received filter, and raw hit count separately for MAUDE web vs. openFDA API, and continue treating openFDA and MAUDE as one dataset (§5 rule 4).
 
-**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: [Pending / Approved After Revision]
+**Verification Sign-Off:** Reviewer R2 Rowida Mohamed Reda — Status: **Approved (R2 Freeze Signed `2026-12-05`; R6 Co-Lead Sign-Off Pending)**
 
 
 ---
@@ -799,12 +811,13 @@ Verified all equations directly from Brief §10 parameters:
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R2_Rowida_Mohamed_Reda.md -->
 # Individual Reflection — R2 — Rowida Mohamed Reda (Design Principles Analyst) (`91240303`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `[TODO]`
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** `270`
 
-[TODO: Write 250–350 words covering all 3 required items:
-(1) One concrete engineering/risk decision YOU made;
-(2) Its supporting evidence and remaining uncertainty;
-(3) One specific contribution or challenge from ANOTHER teammate that changed your reasoning.]
+A central engineering decision I made as Design Principles Analyst was how to prioritize risk controls in Module 2 (`F4b`) and Module 3 (`PCA-5`) rather than relying solely on raw numerical leverage or RPN rankings. In `F4b`, halving numeric entry error (`A`) or final-check failure (`B|A`) produced identical mathematical reductions in $P(T)$ (`-27.73%`, Rank #1 tied). However, instead of recommending another advisory confirmation dialog to reduce `B|A`, I prioritized Level 1–2 interface redesigns acting on `A` and `C` (clearing unit and concentration context on `NEW CASE`, 3/4-height decimal typography, and non-overridable hard limits). Similarly, in `PCA-5`, I applied the `R0 v1.1` `S >= 9` override across 21 of 22 workflow rows so that lower-RPN but catastrophic steps—such as `PU-01` and `PU-09` (`RPN = 252`)—still required design-level controls.
+
+This decision is supported by `F2` external evidence (`E04`, MAUDE `23591262`), where a clinician overrode a soft smart-pump warning, and by `PCA-5` Exhibits `X4`–`X7`, where a pre-highlighted default and a `1.6 s` `ENTER` press defeated both nurses. The main remaining uncertainty is that `F4b`'s quantitative parameters are an invented teaching dataset, and `PCA-5`'s revised `S'/O'/D'` scores are model projections rather than measured clinical reductions.
+
+Two teammate contributions directly changed my reasoning. During `F4b` peer review, R3 Ziad and R5 Menna challenged my unqualified `"Exact Union"` label (`0.00898`) and pointed out that `EX1` (workload/handover) is a stochastic basic event—not a deterministic house event—that couples Paths $U$ and $V$. Consequently, I converted `EX1` to a circle node, paired `P(T)` with relaxed-independence bounds (`[0.00500, 0.00900]`), and added the `R0 v1.1` `Level 4 Probable` classification showing that even an `-86.08%` projected reduction still demands formal residual-risk review.
 
 
 ---
