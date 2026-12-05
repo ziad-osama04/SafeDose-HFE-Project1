@@ -742,14 +742,27 @@ AC3 accepts 5 of 6 correct resumes and AC5 accepts 5 of 6 handover reports, so o
 
 - **Lead Author:** R4 Aya Emad Abdellatef
 - **Assigned Peer Reviewer(s):** R5 Menna Atef
-- **Review Date:** `[PENDING: date of review of Aya's finished PCA-2]` | **R0 Reference:** `v1.1 SIGNED`
-- **Status:** **PRE-REVIEW CHECKLIST ONLY.** `02_PCA2_Design_Principle_Analysis_R4_Aya.md` is still an unfilled template (3 `[TODO]`). Replace the two items below with real findings.
+- **Review Date:** 2026-12-05 | **R0 Reference:** `v1.1 SIGNED`
+- **Status:** Reviewed against `M3_PCA2_Principle_Analysis_R4.tex` (Aya's finished draft).
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
-1. **Issue 1 (`[PENDING: from Aya's draft]`):** [Check: each principle violation (target 10 or more) cites an exhibit and a Chapter 0 principle P1–P8. PCA-1 facts available for cross-checking: concentration screen accepted in 1.6 s with pre-highlighted default (X4, X5); label on the rear behind an opaque locked door (X3-b, X5); one shared ENTER with no user ID (X4); mass-only review (X5); unlabelled handset (X5).]
-2. **Issue 2 (`[PENDING: from Aya's draft]`):** [Check: violations are attributed to design, not to the nurse, and are consistent with PCA-1 (no device fault, X8). Check that no violation relies on a fact absent from X1–X12.]
 
-**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Pending` (waiting for PCA-2 draft)
+1. **Issue 1 — Two drug limits are quoted, and the reader cannot tell why (V15 vs PCA-2.0).** PCA-2.0 says the pump compared 11 mg with a **20 mg** limit (X4, 22:25:10), while V15 says the drug limits are **3 mg / 40 mg**. Without a sentence saying which is the per-dose limit and which is the period limit, the two look contradictory. *Fix:* name each limit (type and period) and cite where it appears in X7. The conclusion (limits are in mass, so they cannot detect a concentration error) is correct and consistent with PCA-1.
+2. **Issue 2 — V06 mixes up what is printed where.** It says both concentrations appear in "identical 14-point text" and also that the concentration is printed in 10-point (1 mg/mL) and 12-point (5 mg/mL). The reader cannot tell which is the pump screen and which is the syringe label. *Fix:* split it into "screen text (X5)" and "label text (X6)" so each size has one clear source.
+3. **Minor (header).** The draft header says "Draft for review by R2", but the assigned PCA-2 reviewer is R5. Please correct it in the final file.
+
+## Checks that passed
+
+- **Count and coverage:** 15 violations across all 8 principles (requirement: 10 or more across 6). Each row cites exhibits.
+- **Consistency with PCA-1:** the total of 55 mg (5 × 11 mg) and 11.00 mL match my PCA-1 calculation. Aya splits it as loading 10 mg + 9 demands 45 mg, while PCA-1 splits it by event as 10.0 + 30.0 + 15.0 mg. The totals agree, so one line explaining the different grouping would help.
+- **Design, not nurse:** violations V01–V15 and the Nurse A / Nurse B analysis are attributed to design features, and PCA-2.3 correctly states that no device failed (X8).
+
+## Still to verify
+
+- I could not check every exhibit citation (for example X2 at 18:10–18:14 in V07) against X1–X12 in this review. Aya should confirm each one against the exhibit pack.
+- The names of Principles 1–8 and the wording of Axiom 1, Notes 1.2 should be checked against the Course Brief.
+
+**Verification Sign-Off:** Reviewer `R5 Menna Atef` — Status: `Reviewed, 2 issues sent to R4 Aya` — Date: 2026-12-05
 
 
 ---
@@ -944,14 +957,13 @@ My sharpest methodological shift came from R1 Mohamed Badawy's F2.7 disconfirmin
 <!-- Source: 03_Deliverables_Assembly/D8_Governance_Logs_Reviews_Reflections/Individual_Reflections/Reflection_R5_Menna_Atef.md -->
 # Individual Reflection — R5 — Menna Atef (Use-Related FMEA Analyst) (`91240790`)
 
-- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** 344 (body, parts 1-3)
-- **Status:** parts 1-3 complete. Edit into your own words before submitting.
+- **Word Count Target:** **250 to 350 words** (strict!) | **Actual Word Count:** 343 (body, parts 1-3)
 
 **(1) A decision I made.** In the K5 table I treated a row as critical by severity, not by RPN. For example, the caregiver's "meal bolus before the child has eaten" (U-B7) and the missed overnight alert (U-C2) both score S = 9, so I required a design-level control even though other rows had a similar or lower RPN. I also decided that no control may lower severity: in F5 each of my 11 controls only changes the probability of the hazardous situation (P₁), the probability it leads to harm (P₂), or detection. In PCA-1 I decided to compute the morphine dose twice, by event (10.0 + 30.0 + 15.0 mg) and by volume (11.00 mL × 5 mg/mL), because the pump showed 11.0 mg and a single error in either route would change the conclusion that the patient received 55.0 mg.
 
-**(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the source code contains the specified baseline flaws and redesign blocks, and both scripts pass a JavaScript syntax check; a complete browser interaction check is still pending, so the redesign scores remain PROJECTED. F6 has not yet produced data, so I cannot claim the redesign works; six surrogate users are not nurses.
+**(2) Evidence and remaining uncertainty.** The arithmetic rests on exhibits X1, X4 and X6. The K5 occurrence scores are mostly judgment (`[J]`), with only a few supported by reports or a similar device, so they are the weakest part and I would defend them as ordered ranks, not probabilities. For F5 the source code contains the specified baseline flaws and redesign blocks, and both prototypes passed my browser check (26/26), but the redesign scores remain PROJECTED. F6 is an instructor-approved simulated evaluation (codes SIM01-SIM08), so it illustrates the analysis only and I cannot claim the redesign works with real users; surrogate users are not nurses.
 
-**(3) A teammate's contribution that changed my reasoning.** During the project, a discussion with Aya Emad made me reconsider how I evaluated risk controls. I had initially focused on whether a control reduced the overall risk score. The discussion encouraged me to examine whether the control actually prevented the hazardous situation or only made it easier to detect. This changed how I reviewed the F5 controls: I separated probability reduction from detection and avoided claiming that a control reduced severity. I learned that a lower score is not enough unless the design change addresses the cause of the risk.
+**(3) A teammate's contribution that changed my reasoning.** A discussion with Aya Emad made me reconsider how I evaluated risk controls. I had initially focused on whether a control reduced the overall risk score. The discussion encouraged me to examine whether the control actually prevented the hazardous situation or only made it easier to detect. This changed how I reviewed the F5 controls: I separated probability reduction from detection and avoided claiming that a control reduced severity. I learned that a lower score is not enough unless the design change addresses the cause of the risk.
 
 
 ---
