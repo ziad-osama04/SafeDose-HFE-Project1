@@ -203,7 +203,7 @@
   - *After (Updated Files `03_F2` §F2.6, `06_F4b` §F4b.6–11 & `07_F5` §F5.1–5.3):* Relative `-86.08%` reduction is explicitly ruled **insufficient by itself** for `R0 v1.1` acceptability (`1.25e-4` remains `L4 Probable × S4/S5 = Unacceptable`); verification priority shifts from confirmation prompts (`B|A`, `D|C`) toward **Level 1 elimination** (`C1` NEW CASE full clear, `C2` unit-first clear-on-switch, `C3` Demo lockout) and **hard ceiling enforcement** (`C6` hard limits) that prevent errors before habitual `OK`/second-ID bypass (`E04`) occurs.
 
 ## 3. Gate Decision & Sign-Off
-- **Decision:** **Conditional Proceed to Formal `F6` Formative Evaluation & `F7` Change Card** — subject to retaining `L1` architectural controls (`C1–C3`), non-overridable `C6` hard ceilings, and formal `R0 v1.1 §5` residual-risk justification in `F7`/`00_M2` (`R1 2026-12-05 | R2 [Pending] | R3 [Pending] | R4 [Pending] | R5 [Pending] | R6 [Pending Facilitator Meeting Date]`).
+- **Decision:** **Conditional Proceed to Formal `F6` Formative Evaluation & `F7` Change Card** — subject to retaining `L1` architectural controls (`C1–C3`), non-overridable `C6` hard ceilings, and formal `R0 v1.1 §5` residual-risk justification in `F7`/`00_M2` (`R1 2026-12-05 | R2 [Pending] | R3 2026-12-05 | R4 [Pending] | R5 [Pending] | R6 [Pending Facilitator Meeting Date]`).
 
 
 ---
@@ -294,7 +294,7 @@
 
 - **Lead Author:** R1 Mohamed Badawy (`91240644`)
 - **Assigned Peer Reviewer(s):** R3 Ziad Osama Ismail (`91240310`)
-- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex A` (`01_K1...R1_Mohamed.md` + `M1_K1_SystemBoundary_R1_Mohamed.mmd`)
+- **Review Date:** `2026-12-04` *(Verified `2026-12-05`)* | **R0 Reference:** `v1.1 SIGNED / Annex A` (`01_K1...R1_Mohamed.md` + `M1_K1_SystemBoundary_R1_Mohamed.mmd`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05`)
 
@@ -306,7 +306,11 @@
    - *Location & Defect:* `D6_Diagrams_Prototype_and_Evaluation/Workflow_and_Boundary_Diagrams/M1_K1_SystemBoundary_R1_Mohamed.mmd` (lines 14–25) vs. `01_K1 §K1.3` (lines 45–49). The prose table defines five integration tasks (`IT-1`–`IT-5`), yet the Mermaid diagram labels only `IT-1`, `IT-2`, and `IT-3`—omitting **`IT-4`** (`CGM <-> Pump/App`) and **`IT-5`** (`App -> Follow/Training Mode`), omitting a **`User Body / Subcutaneous Site`** external-interface target for `Fill Tubing 30 U` (`IT-3`/`HC-03`), and omitting the `Time-Zone Clock Update (W-34)` interface link (`ENV-05`/`HC-14`).
    - *Verified Resolution:* Update `M1_K1_SystemBoundary_R1_Mohamed.mmd` to tag `IT-4`, `IT-5`, and `Time-Zone Sync (W-34)` explicitly on the corresponding arrows and depict the `User Body (Subcutaneous Tissue)` interface receiving `KestrelFlow Infusion Set` delivery.
 
-**Verification Sign-Off:** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved After Minor Revisions Above (`UG-10` + Mermaid `IT-4/5` Labels)** (`2026-12-04`)
+## Post-Revision Verification (`2026-12-05`, Commit `5a43da0`)
+- **Issue 1 Verified:** `01_K1_Use_Spec_and_User_Profiles_R1_Mohamed.md` (line 18) now includes **`UG-10: Acute-Care Hospital Clinicians & MRI / Radiology Staff`** linking `W-35`, `C-01`, `C-12`, and `HC-13`.
+- **Issue 2 Verified:** `M1_K1_SystemBoundary_R1_Mohamed.mmd` now explicitly labels **`IT-4`**, **`IT-5`**, **`Time-Zone Sync (W-34)`**, and adds **`BODY["User Body / Subcutaneous Site"]`** receiving `KestrelFlow Infusion Set` delivery.
+
+**Verification Sign-Off:** Reviewer `R3 Ziad Osama Ismail` — Status: **VERIFIED & APPROVED (`2026-12-05`)**
 
 
 ---
@@ -558,7 +562,7 @@ All 8 principles are audited with IFU section, evidence, consequence and require
 
 - **Lead Author:** R1 Mohamed Badawy (`91240644`)
 - **Assigned Peer Reviewer & Verification Check (b) Owner:** R3 Ziad Osama Ismail (`91240310`)
-- **Review Date:** `2026-12-04` | **R0 Reference:** `v1.1 FINAL / Annex B` (`03_F2...R1_Mohamed.md` + `Shared_04_Evidence_Register_F2_R1_Mohamed.csv`)
+- **Review Date:** `2026-12-04` *(Verified `2026-12-05`)* | **R0 Reference:** `v1.1 SIGNED / Annex B` (`03_F2...R1_Mohamed.md` + `Shared_04_Evidence_Register_F2_R1_Mohamed.csv`)
 
 ## Substantive Technical Issues Found (Minimum 2 Required — Checks `P03–P05` & `Check (b)`)
 
@@ -575,7 +579,11 @@ All 8 principles are audited with IFU section, evidence, consequence and require
    - *Location & Defect:* `Shared_04_Evidence_Register_F2_R1_Mohamed.csv` row `E15` (MHRA `38329736`, Baxter EVO IQ) and row `E12` (`Z-2223-2026` `RES 98929` bundled with `Z-1019-2025` `RES 96085`). `E15` points to a generic MHRA weekly summary webpage (*"field-safety-notices-26-30-january-2026"*) and states *"requiring device/software corrective actions"* without capturing the specific underlying FSN failure mechanism (violating `SP.1 §5` inclusion criterion #2: *"Full narrative text opened and read"*). Additionally, grouping two distinct Ivenix `RES` recalls (`98929` battery vs. `96085` `Pause Audio` freeze) inside `E12` blurs 1-to-1 Check (b) mapping (`H-F200-14` vs. `H-F200-12`).
    - *Verified Resolution:* Open and excerpt the actual MHRA PDF/FSN notice for `2026/001/019/601/021` (recording exact defect mechanism in `E15`, or swap in an MHRA FSN with complete technical text), and separate `Z-1019-2025` (`RES 96085`) into open F2 slot **`E19`** so every recall carries a single distinct mechanism. *(Note: Disconfirming report `E04` `MDR 23591262` and Plum 360 `E18` `IFU0000340` benchmarks are technically exemplary and integrated directly into `F3`/`F4a`!)*
 
-**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved Pending Canonical ID Sync in `03_F2`/`Shared_04` & `E15`/`E12` Cleanup** (`2026-12-04`)
+## Post-Revision Verification (`2026-12-05`, Commit `5a43da0`)
+- **Issue 1 Verified (`Check (b)`):** `03_F2_Real_Evidence_and_Synthesis_R1_Mohamed.md` (`§F2.6`) and `Shared_04_Evidence_Register_F2_R1_Mohamed.csv` (`Transfer & Traceability`) are now synchronized 1-to-1 with canonical `F3` (`H-F200-01..20`) and `F1b` (`R01–R12`) IDs (with `H-F200-21` `[Post-DR1 F7 Card G1 Addition]` tracked downstream in `F3`/`F4a`/`F7`/`M2_08`).
+- **Issue 2 Verified:** `E15` (UK MHRA `38329736` / `2026/001/019/601/021`, Baxter EVO IQ LVP) now captures the full FSN defect mechanism (opening/closing door without clearing blockage re-baselines upstream/downstream occlusion pressure sensors, delaying/suppressing alarms behind active UI), and Ivenix recall `Z-1019-2025` (`RES 96085`) is split into **`E19`** (`Pause Audio` freeze & secondary-to-primary switch) separate from **`E12`** (`Z-2223-2026` `RES 98929`).
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **VERIFIED & APPROVED (`Check (b)` `03_F2`/`Shared_04` Synced & `E15`/`E19` Closed, `2026-12-05`)**
 
 
 ---
@@ -875,7 +883,12 @@ Verified all equations directly from Brief §10 parameters:
    - *Location & Defect:* `04_PCA4` §PCA-4.2 table (line 54) lists `Rare-Event Sum = 1.0028e-4` (`0.6017 events/yr`), whereas §PCA-4.1 reports exact `7.989e-5` (`0.4794/yr`) without an adjacent reconciliation note explaining the `25.5%` cut-set sum inflation from overlapping `PC1–PC3`. In addition, Check (b) initially awaited `PCA-5` and `PCA-6` commits on `main`; downstream Check (b) links to R2's `PCA-5` (`PU-01..PU-22` in `M3_04`, commit `53b31f0`) and R6's `PCA-6` (`E21–E40` in `06_PCA6` & `M3_05`, commit `2e9ab18`) are now verified on `main`, while R1's `PCA-4` file still needs the `§PCA-4.2` MCS footnote plus direct citations to `PU-01..PU-22` and `E21–E40`.
    - *Verified Resolution:* Add a 1-line footnote below the `§PCA-4.2` table explicitly reconciling `0.6017` (MCS rare-event sum) vs. `0.4794` (exact `1 - \prod(1-PC_k)` top event) alongside the `PCA-5` (`PU-01..PU-22`) and `PCA-6` (`E21–E40`) cross-references.
 
-**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **Quantitative Math Verified & `PCA-5`/`PCA-6` Downstream Check (b) Verified; Final Closure Pending R1's `R0 §5` S4/S5 Tag & CCF/MCS Notes** (`2026-12-05`)
+## Post-Revision Verification (`2026-12-05`, Commit `5a43da0`)
+- **Issue 1 Verified (`R0 v1.1 §5`):** `04_PCA4_Reconstructed_Fault_Tree_R1_Mohamed.md` (lines 104–110) and `M3_03_PCA4_FTA_TE_PCA_Calc_R1_Mohamed.csv` (row 4) now state explicitly that Team `PCA-7` (`L1 Improbable × S4/S5`) requires **Further Reduction (`S4`) / Formal Benefit–Risk & Signed Residual Sign-Off (`S5` policy in `PCA-7`)**, never automatic acceptance.
+- **Issue 2 Verified (`CCF_scan`):** `04_PCA4` (line 108) and `M3_03` (row 4) document the hard non-overridable `C-PCA-04` barcode interlock requirement and show that even a `1%` supervisory shortcut raises `P(PB')` `5x` from `0.0025` to `0.0125`.
+- **Issue 3 & `DR3` Verified:** `04_PCA4` adds the `§PCA-4.2` MCS rare-event reconciliation footnote (`0.6017` vs `0.4794` exact, `25.5%` gap), explicit `PCA-5` (`PU-01..PU-22`) & `PCA-6` (`E21–E40`) cross-links, and the `DR3` conditional `PB1 | PA` dependence sensitivity (`0.376` hits L3/L4 `10^-4`; `0.60 -> 1.60e-4`; `1.0 -> 2.66e-4`).
+
+**Verification Sign-Off (`Check (b)`):** Reviewer `R3 Ziad Osama Ismail` — Status: **VERIFIED & APPROVED (`Quantitative Math, R0 §5 Tags, CCF/MCS Notes & Downstream Check (b) Closed`, `2026-12-05`)**
 
 
 ---
@@ -962,11 +975,11 @@ Verified all equations directly from Brief §10 parameters:
    - *Location & Defect:* `D1_02_SP1_Shared_Search_Protocol_R1_Mohamed_R6_Nada.md` (§1, §3 line 32) & `Shared_01_Protocol_Summary_R1_Mohamed_R6_Nada.csv` (row 5 & row 9). `SP1 §3` leaves `S16` (SFDA NCMDR), `S17`, `S18`, and `S20` unchecked without a pre-defined search string or portal filter for R6's `PCA-6`, and `Shared_01` row 9 does not distinguish `M2` `FRN` registry slots (`E01–E20`) from `M1` (`K3.1`) external diabetes-pump records (`Z-1609-2024`, FDA `2025-02-05`).
    - *Verified Resolution:* Add an explicit `S16` (SFDA NCMDR public FSN / `MDS-REQ 11`) query specification in `SP1 §3` prior to R6 `PCA-6` execution, and confirm in `SP1 §1` that M1 `K3.1` AID sources stay in M1 (`03_K3`) so the shared F2/PCA-6 register strictly maintains unique `E01–E20` (F2 `FRN`) and `E21+` (`PCA-6` `MEA`) IDs with zero collisions.
 
-## Post-Revision Verification (`2026-12-05`, Commit `bdbd9de`)
-- **Issue 2 Resolved:** R6 added `§3A` (`S16` SFDA query spec, search terms, publication-date window, and `S09–S12` log) in `D1_02_SP1` and confirmed `E01–E20` (F2) vs `E21+` (`PCA-6`) register separation (`E21, E23, E25–E34, E36–E44`, withdrawn IDs not reused).
-- **Issue 1 Partially Resolved:** R6 logged the formal freeze-reconciliation note (`§3B` confirming `§2`, `§4`, and `§5` unchanged) and completed all 4 freeze sign-offs (`§6`, protocol `FROZEN`, synced in `Shared_01`), leaving only R1's `S-F2-10` UK MHRA 29-day window note open.
+## Post-Revision Verification (`2026-12-05`, Commits `bdbd9de` & `5a43da0`)
+- **Issue 2 Resolved (`bdbd9de` & `5a43da0`):** R6 added `§3A` (`S16` SFDA query spec, search terms, publication-date window, and `S09–S12` log) in `D1_02_SP1` and confirmed `E01–E20` (F2 `FRN`) vs `E21–E44` (`PCA-6` `MEA`) register separation (`Shared_01`, M1 `03_K3` external records kept separate). R1 also recorded formal F2 triage in `§3A` keeping `WU2540`/`WU2545` as cross-jurisdictional `S16` context without displacing `E01–E20`.
+- **Issue 1 Resolved (`bdbd9de` & `5a43da0`):** R6 logged freeze-reconciliation `§3B` and completed all 4 `§6` sign-offs (`FROZEN`), and in Commit `5a43da0` R1 closed the 29-day UK MHRA gap via logged null search **`S-F2-10b`** (`2021-12-03` to `2021-12-31`, `0` infusion-pump FSNs) in `D1_02_SP1 §4` and `Shared_02`, alongside the retrospective freeze reconciliation note (`§4`) and portal syntax distinction (`§2` / `Shared_01`).
 
-**Verification Sign-Off (`Check (b)` Alignment):** Reviewer `R3 Ziad Osama Ismail` — Status: **Approved & Frozen (R6 `S16` & Freeze Reconciliation Verified `2026-12-05`; Only R1 `S-F2-10` Window Note Open)**
+**Verification Sign-Off (`Check (b)` Alignment):** Reviewer `R3 Ziad Osama Ismail` — Status: **VERIFIED, APPROVED & FROZEN (`All R1 & R6 Issues Resolved`, `2026-12-05`)**
 
 
 ---
